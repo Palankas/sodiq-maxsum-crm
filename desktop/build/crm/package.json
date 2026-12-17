@@ -1,0 +1,1 @@
+{"name":"sodiq-maxsum-local","version":"40.0.0","private":true,"type":"module","engines":{"node":">=24"},"scripts":{"build":"node scripts/build.mjs","start":"node local-server.mjs"}}

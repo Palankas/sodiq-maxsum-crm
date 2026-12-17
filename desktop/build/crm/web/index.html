@@ -1,0 +1,1128 @@
+<!doctype html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sodiq Maxsum v40</title><link rel="icon" href="/favicon.ico">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff;font:1rem "Segoe UI",system-ui,sans-serif;min-height:100vh;background:#333}body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(120deg,#151515bb,#322b2799),url("clinic.webp") center/cover}main{max-width:1500px;margin:auto;padding:24px 3%}h1{margin:0 0 19px;font-size:clamp(26px,4vw,46px)}h1 span{color:#ff8658}nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}button,input,textarea,select{font:inherit;color:inherit;border:1px solid #ffffff60;border-radius:12px;background:#29292955;padding:10px 13px}button{cursor:pointer;font-weight:650}button:hover{filter:brightness(1.15)}button.active,button.primary{background:linear-gradient(#fd895b,#ee572b);color:#21120d;border-color:#ffae8e}article{min-width:0;padding:24px;border:1px solid #ffffff6b;background:#ffffff24;backdrop-filter:blur(15px);border-radius:24px;box-shadow:0 18px 54px #0004}section:not([hidden]){display:grid;grid-template-columns: .92fr 1.08fr;gap:18px}h2{margin:0 0 21px;font-size:1.6875rem}form label{display:grid;grid-template-columns: 145px 1fr;align-items:center;gap:8px;margin-bottom:10px}input,textarea,select{width:100%;min-width:0;color-scheme:dark}option{background:#383433}textarea{resize:vertical}form .primary{width:100%;margin-top:12px}.tools{display:flex;align-items:center;gap:12px;margin-bottom:20px}.tools label{white-space:nowrap;display:flex;gap:6px;align-items:center}.tools input[type=checkbox]{width:20px;accent-color:#fa7547}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #ffffff42}th{background:#fff2}td button{border:0;background:none;padding:0;text-align:left}td button:hover{text-decoration:underline}.scroll{overflow:auto}small,output{display:block;color:#ffe0cf;margin-top:12px}li{padding:10px 0;border-bottom:1px solid #fff4}button:focus-visible,:is(input,textarea,select):focus-visible{outline:2px solid #ffc4a9;outline-offset:2px}@media(max-width:850px){section:not([hidden]){grid-template-columns:1fr}article{padding:16px}}@media(max-width:440px){form label{grid-template-columns:1fr}.tools{flex-wrap:wrap}}
+#debts{appearance:none;flex:none;width:42px;height:24px;padding:0;margin:0;cursor:pointer;border-radius:20px;background:#ffffff29;position:relative}#debts:checked{background:#f66b38;border-color:#ffab88}#debts:before{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:white;transition:transform .15s}#debts:checked:before{transform:translateX(18px)}#search::placeholder{color:#e4dfda}#profile p{white-space:pre-wrap;overflow-wrap:anywhere}#profile h3{border-bottom:1px solid #fff4;padding-bottom:8px}
+
+/* Sodiq Maxsum — moviy va oq shisha interfeys */
+body{background:#e2f3ff;color:#103455}
+body:before{background:radial-gradient(ellipse at 8% 0%,#fff 0%,transparent 44%),radial-gradient(ellipse at 95% 12%,#82c8f7a8,transparent 49%),linear-gradient(145deg,#edfaff,#c5e5ff 55%,#ecfbff)}
+h1{color:#123b65;letter-spacing:-.045em}
+h1 span{display:inline-grid;place-items:center;vertical-align:middle;width:1.55em;height:1.55em;border-radius:.48em;background:#ffffffb8;border:1px solid white;margin-right:.12em}
+article{background:#ffffff91;border:1px solid white;box-shadow:0 16px 50px #17548917}
+button,input,textarea,select{border-color:#6a9bc36b;background:#ffffff8f;color:#123b65}
+input,textarea,select{color-scheme:light}
+option{background:#f3faff}
+button.active,button.primary{background:linear-gradient(#197bc5,#0b5eaa);color:white;border-color:#0961a9}
+th{background:#a6d8ff60}
+th,td,li{border-color:#5188b23b}
+small,output{color:#285777}
+#search::placeholder{color:#496c8e}
+#debts{background:#a6bcd1;border-color:#7c99b4}
+#debts:checked{background:#106bb6;border-color:#0961a9}
+#profile h3{border-color:#5188b23b}
+button:focus-visible,:is(input,textarea,select):focus-visible{outline-color:#086cb6}
+nav button{background:#ffffffa6}
+
+body:before{background:radial-gradient(ellipse at top left,#fff 0%,transparent 48%),radial-gradient(ellipse at 92% 8%,#9dd3f3,transparent 62%),linear-gradient(145deg,#f6fcff,#c8e7fa 58%,#e4f6fc)}
+h1 span{color:#fff;background:linear-gradient(145deg,#50b1e8,#1166ac);box-shadow:0 6px 18px #1465a43b}
+h1 svg{width:65%;height:65%}
+fieldset{margin:0 0 14px;padding:10px;border:1px solid #6a9bc36b;border-radius:12px;min-inline-size:0}
+#teeth{display:grid;gap:6px;overflow:auto}
+.tooth-row{display:grid;grid-template-columns:repeat(16,minmax(26px,1fr));gap:2px}
+.tooth-row button{padding:4px 0;font-size:.75rem;display:grid;justify-items:center;color:#246394}
+.tooth-row svg{width:17px;height:20px}.tooth-row button[aria-pressed=true]{background:#126db5;color:white}
+#records a{color:#103455;display:block;text-decoration:none}#records a:hover{text-decoration:underline}
+form label[hidden]{display:none}
+.visit-entry{background:#ffffff80;border:1px solid #b3d5eb;border-radius:14px;padding:12px 16px;margin:12px 0}.visit-entry h3{margin:0}.visit-entry p{margin:8px 0}#new{margin-top:12px}#profileName{margin-top:0}#patients td:nth-child(3){white-space:nowrap}#patients td:nth-child(4){overflow-wrap:anywhere}dialog{color:#103455;background:#eef8ff;border:1px solid #b3d5eb;border-radius:18px;max-width:min(95vw,440px)}dialog::backdrop{background:#123b6550}#yearGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#yearNav:not(:empty){margin-bottom:8px}.visit-entry details{margin-top:10px}.visit-entry summary{cursor:pointer;font-weight:600}.visit-entry form{margin-top:8px}[data-date]{cursor:pointer}.calendar-nav{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:14px 0;text-align:center}.calendar-grid button{padding:6px 3px}#paymentList a{color:inherit}#appointments li{display:flex;justify-content:space-between;align-items:center;gap:10px}.delete-appointment{padding:3px 7px;flex:none;font-size:1rem}#implantSizes[hidden]{display:none}#recordKind{margin:6px 0 14px}.form-actions{display:flex;gap:8px;margin-top:12px}.form-actions .primary{margin:0;flex:1}#expenseTotals{margin:14px 0}#chooseYear{margin-top:5px}#registration:not([hidden]){grid-template-columns:minmax(0,680px)}#patients:not([hidden]){grid-template-columns:minmax(0,1fr)}#card #new{margin-top:0}#calendar article:nth-of-type(2)>label{display:flex;flex-direction:column;gap:10px}#paymentList table{table-layout:fixed;width:100%;min-width:450px}#paymentList th:nth-child(1){width:45%}#paymentList th:nth-child(2){width:30%}#paymentList th:nth-child(3){width:25%}#paymentList td{overflow-wrap:anywhere}#paymentList th:last-child,#paymentList td:last-child{text-align:right}.record-detail{margin:4px 0;white-space:pre-wrap;color:#285777;overflow-wrap:anywhere}.delete-patient{color:#a41c32;border-color:#d697a3;margin-left:8px}#deletePatientDialog p{line-height:1.5}.confirm-actions{display:flex;justify-content:flex-end;gap:8px}.appointment-link{flex:1;text-align:left;background:none;border:0;padding:4px 0;font-weight:400}.appointment-link:hover{text-decoration:underline}#patients th[hidden]{display:none}#paymentList th:nth-child(1){width:35%}#paymentList th:nth-child(2){width:25%}#paymentList th:nth-child(3),#paymentList th:nth-child(4){width:20%;text-align:right}#paymentList td:nth-child(3){text-align:right}#orthoDialog{width:min(94vw,1060px);max-width:none;max-height:90vh;padding:24px}#orthoDialog .ortho-head{display:flex;justify-content:space-between;align-items:start;gap:12px}#orthoDialog h2{margin-bottom:4px}.ortho-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}.ortho-grid>div{min-width:0}#orthoChart{display:grid;gap:12px;padding:14px 8px;border-radius:16px;background:#d5e8f5}#orthoChart .arch{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}#orthoChart button{display:grid;justify-items:center;gap:3px;padding:5px 0;font-size:.75rem}#orthoChart svg{width:24px;height:29px}#orthoChart button[aria-pressed=true]{background:#126db5;color:white}#orthoPhotos{display:flex;flex-wrap:wrap;gap:8px}#orthoPhotos img{width:120px;height:90px;object-fit:contain;background:white;border-radius:8px}#orthoPhotos figure{margin:0}#orthoPhotos button{display:block;padding:4px 8px}#orthoForm label{grid-template-columns:115px 1fr}@media(max-width:720px){.ortho-grid{grid-template-columns:1fr}#orthoForm label{grid-template-columns:1fr}}#sendToTech{width:100%;margin-top:10px;border-color:#1980b9;color:#1266a1;background:#ffffff65}#sendToTech[hidden]{display:none}#orthoChart{gap:0;padding:8px;background:radial-gradient(ellipse,#cde5f4,#b6d5e9);border-radius:48% 48% 44% 44%}#orthoChart .mouth-arch{position:relative;height:175px;width:100%;display:block}#orthoChart .mouth-arch button{position:absolute;transform:translate(-50%,-50%);width:clamp(22px,7%,36px);padding:3px 0;border-radius:10px;background:#f6fcff}#orthoChart .mouth-arch button[aria-pressed=true]{background:#126db5;color:white}#orthoChart .mouth-arch.lower svg{transform:rotate(180deg)}#orthoChart .mouth-arch svg{width:17px;height:22px}#orthoDownloads a{display:block;color:#126db5;margin:5px 0}</style>
+<style>.clinic-header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:16px}.clinic-header nav{grid-column:1/-1}.clinic-header h1{margin-bottom:16px}#staffHeader{grid-column:2;grid-row:1;margin:0 0 16px;flex-wrap:wrap}#staffLogout{background:#c62f42!important;color:white!important;border-color:#a92032!important}.report-actions{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-bottom:12px}.report-actions label{display:grid;gap:5px;min-width:180px}.report-actions button{white-space:nowrap}#reportPrint[hidden]{display:none}@media(max-width:680px){.clinic-header{grid-template-columns:1fr}.clinic-header #staffHeader{grid-column:1;grid-row:2}.clinic-header nav{grid-row:3}}@media print{body.print-report{background:white!important;color:#111!important}body.print-report:before{display:none!important}body.print-report > :not(#reportPrint){display:none!important}body.print-report #reportPrint{display:block!important;padding:0;color:#111;background:white}#reportPrint h1{font-size:24pt;color:#111}#reportPrint h2{font-size:15pt;margin:20px 0 8px;break-after:avoid}#reportPrint table{border-collapse:collapse;width:100%;font-size:10pt}#reportPrint th,#reportPrint td{padding:6px;border:1px solid #bbb;text-align:left;overflow-wrap:anywhere}#reportPrint th{background:#e7eef5}#reportPrint thead{display:table-header-group}#reportPrint tr{break-inside:avoid}@page{size:A4;margin:13mm}}#staffLogin{max-width:440px;margin:50px auto;padding:24px}#staffLogin form{display:grid;gap:12px}#staffLogin label{display:grid;gap:6px}#staffLogin input{width:100%}#staffHeader{display:flex;align-items:center;gap:12px;justify-content:flex-end;margin:0 0 16px}#staffAccounts form{display:grid;gap:10px}#staffAccounts:not([hidden]){grid-template-columns:1fr 1fr}#staffAccounts label{display:grid;gap:6px}#staffLogin[hidden],main[hidden],#settings button[hidden],nav button[hidden],#staffHeader[hidden],#refreshFinance[hidden]{display:none!important}#staffLogin output{color:#9a2233} @media(max-width:700px){#staffAccounts:not([hidden]){grid-template-columns:1fr}}</style>
+<!-- ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ -->
+<div class="sm-sky" aria-hidden="true"><i></i><i></i><i></i></div>
+<article id="staffLogin"><img class="sm-brand" src="/favicon.ico" alt=""><h2>Sodiq Maxsum</h2><p>Xodimlar uchun kirish</p><label id="loginLanguage">Interfeys tili<select id="loginLocale"><option value="uz">O‘zbekcha</option><option value="ru">Русский</option><option value="en">English</option></select></label><p><a id="loginRemote" hidden target="_blank" rel="noopener noreferrer">SM serverini ochish</a></p><form id="loginForm"><label>Login<input name="username" autocomplete="username" required></label><label>Parol<input name="password" type="password" autocomplete="current-password" required></label><button class="primary" type="submit">Kirish<svg class="sm-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button><output id="loginStatus" aria-live="polite"></output></form></article>
+<main hidden id="clinicMain"><header class="clinic-header"><h1><img src="/favicon.ico" class="sm-brand" alt="">Sodiq Maxsum</h1><div id="staffHeader"><strong id="staffIdentity"></strong><button type="button" id="refreshFinance" hidden><svg class="sm-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Yangilash</button><button type="button" id="staffLogout"><svg class="sm-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>Chiqish</button></div><nav aria-label="Bo‘limlar"><button data-tab="registration"><svg class="sm-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21a8 8 0 0 1 13.292-6"/><circle cx="10" cy="8" r="5"/><path d="M19 16v6"/><path d="M22 19h-6"/></svg>Ro‘yxatga olish</button><button class="active" data-tab="patients"><svg class="sm-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></svg>Bemorlar</button><button data-tab="calendar"><svg class="sm-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>Qabul</button><button data-tab="dental"><svg class="sm-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg>Davolash</button><button data-tab="payments"><svg class="sm-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>To‘lovlar</button><button data-tab="expenses"><svg class="sm-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 16H8"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></svg>Chiqimlar</button><button data-tab="reports"><svg class="sm-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></svg>Hisobot</button><button data-tab="settings"><svg class="sm-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 17H5"/><path d="M19 7h-9"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>Sozlamalar</button></nav></header>
+<section id="settings" hidden>
+ <nav id="settingsNav" aria-label="Sozlamalar">
+<button type="button" data-settings-tab="catalog" data-admin-settings hidden>Davo rejalari</button>
+  <button type="button" data-settings-tab="appearance">Ekran va til</button>
+  <button type="button" data-settings-tab="accounts">Xodimlar</button>
+  <button type="button" data-settings-tab="bots" data-admin-settings hidden>Telegram botlari</button>
+  <button type="button" data-settings-tab="connection" data-admin-settings data-desktop-settings hidden>Server</button>
+ </nav>
+ <div data-settings-panel="catalog" hidden id="plans40"></div><div data-settings-panel="appearance">
+  <article><h2>Ekran va til</h2>
+   <form id="appearanceForm">
+    <label>Yozuv o‘lchami<input id="fontSize" name="fontSize" type="range" min="12" max="32" step="1" value="16"></label><output id="fontSizeValue" for="fontSize">16 px</output>
+    <label>Rang<select name="theme"><option value="blue">Sodiq Maxsum ko‘k</option><option value="teal">Yashil</option><option value="violet">Binafsha</option><option value="contrast">Yuqori kontrast</option></select></label>
+    <label>Interfeys tili<select name="language"><option value="uz">O‘zbekcha</option><option value="ru">Русский</option><option value="en">English</option></select></label>
+    <label>Ekran kengligi<select name="width"><option value="normal">Standart</option><option value="wide">Keng ekran</option></select></label>
+    <label>Oraliqlar<select name="density"><option value="comfortable">Odatiy</option><option value="compact">Ixcham</option></select></label>
+    <div class="form-actions"><button class="primary">Saqlash</button><button type="button" id="resetAppearance">Standartga qaytarish</button></div>
+    <output aria-live="polite"></output>
+   </form>
+  </article>
+ </div>
+ <div data-settings-panel="accounts" hidden>
+  <article><h2>Mening hisobim</h2>
+   <form id="credentialsForm">
+    <label>Login<input name="username" required minlength="3" maxlength="40" pattern="[a-zA-Z0-9_.\-]+" autocomplete="username"></label>
+    <label>Joriy parol<input name="currentPassword" type="password" required maxlength="128" autocomplete="current-password"></label>
+    <label>Yangi parol<input name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password"></label>
+    <p>Faqat loginni almashtirish uchun yangi parol maydonini bo‘sh qoldiring.</p>
+    <div class="form-actions"><button class="primary">Saqlash va qayta kirish</button></div>
+    <output aria-live="polite"></output>
+   </form>
+  </article>
+  <section id="staffAccounts" hidden><article><h2 id="accountTitle">Xodim yaratish</h2><form id="accountForm"><input type="hidden" name="originalUsername"><label>Login<input name="username" required minlength="3" maxlength="40" pattern="[a-zA-Z0-9_.\-]+"></label><label>Rol<select name="role"><option value="registrar">Registrator</option><option value="doctor">Vrach</option><option value="admin">Administrator</option></select></label><label>Parol<input name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required></label><div class="form-actions"><button class="primary">Saqlash</button><button type="button" id="cancelAccountEdit" hidden>Bekor qilish</button></div><output id="accountStatus" aria-live="polite"></output></form><p>Xodimni tahrirlash uchun ro‘yxatdagi «Tahrirlash»ni bosing. Yangi parol kamida 12 belgidan iborat; bo‘sh qoldirilsa, avvalgi parol saqlanadi.</p></article><article><h2>Xodimlar</h2><ul id="accountList"></ul></article></section>
+ </div>
+ <div data-settings-panel="bots" hidden>
+  <article><h2>Bemorlar boti</h2><p class="botIdentity" data-bot-identity="patient" aria-live="polite"></p>
+   <form data-bot="patient" autocomplete="off">
+    <label>Bot tokeni<input name="token" type="password" autocomplete="new-password" spellcheck="false" maxlength="150"></label>
+    <small>Avvalgi tokenni saqlash uchun maydonni bo‘sh qoldiring.</small>
+    <label>Administrator chat ID<input name="chat" inputmode="numeric" pattern="[0-9]{1,20}"></label>
+    <label>Mini App HTTPS manzili<input name="miniApp" type="url" maxlength="2048" placeholder="https://"></label>
+    <div class="form-actions"><button class="primary">Saqlash</button><button type="button" data-remove-bot>Tokenni uzish</button></div>
+    <output aria-live="polite"></output>
+   </form>
+  </article>
+  <article><h2>Laboratoriya boti</h2><p class="botIdentity" data-bot-identity="lab" aria-live="polite"></p>
+   <form data-bot="lab" autocomplete="off">
+    <label>Bot tokeni<input name="token" type="password" autocomplete="new-password" spellcheck="false" maxlength="150"></label>
+    <small>Avvalgi tokenni saqlash uchun maydonni bo‘sh qoldiring.</small>
+    <label>Texnik 1 chat ID<input name="chat" inputmode="numeric" pattern="[0-9]{1,20}"></label>
+    <label>Texnik 2 chat ID<input name="extraChat" inputmode="numeric" pattern="[0-9]{1,20}"></label>
+    <div class="form-actions"><button class="primary">Saqlash</button><button type="button" data-remove-bot>Tokenni uzish</button></div>
+    <output aria-live="polite"></output>
+   </form>
+  </article>
+ </div>
+ <div data-settings-panel="connection" hidden>
+  <article><h2>Server ulanishi</h2>
+   <form id="connectionForm">
+    <label>Ish rejimi<select name="mode"><option value="local">Lokal kompyuter</option><option value="remote">Tarmoq yoki internet</option></select></label>
+    <label id="remoteUrlLabel" hidden>SM serverining HTTPS manzili<input name="url" type="url" placeholder="https://sm.example.uz/" maxlength="2048"></label>
+    <p>Lokal rejim shu kompyuterdagi bazani ochadi. Tarmoq rejimida tanlangan SM serverida ishlaysiz.</p>
+    <div class="form-actions"><button class="primary">Saqlash</button><a id="openRemote" hidden target="_blank" rel="noopener noreferrer">SM serverini ochish</a></div>
+    <output aria-live="polite"></output>
+   </form>
+  </article>
+ </div>
+</section>
+<section id="registration" hidden><article><h2>Ro‘yxatga olish</h2><form id="card"><datalist id="savedAddresses"></datalist><label>Ism-sharifi<input name="name" required></label><label>Tug‘ilgan yili<input name="year" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="Masalan, 1998"></label><label>Telefon<input name="phone" type="tel" inputmode="numeric" pattern="[+]998( [0-9]{3} [0-9]{2} [0-9]{2}| [0-9]{2} [0-9]{3} [0-9]{2} [0-9]{2})?" value="+998" placeholder="+998 90 123 45 67"></label><label>Passport<input name="passport" pattern="[A-Z]{2}[0-9]{7}" placeholder="AA1234567" title="Ikki bosh lotin harfi va yetti raqam" autocapitalize="characters" spellcheck="false"></label><label>Manzil<input name="address" list="savedAddresses" autocomplete="off"></label><label id="patientDoctorLabel" hidden>Biriktirilgan vrach<select name="registeredDoctor" disabled><option value="">Vrachni tanlang</option></select></label><label>Bemor rasmi <span class="patient-photo-picker"><button type="button" id="addPatientPhoto">Rasm qo‘shish</button><input id="patientPhotoInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden><img id="patientPhotoPreview" alt="Bemor rasmi" hidden><button type="button" id="removePatientPhoto" hidden>Rasmni olib tashlash</button><output id="patientPhotoStatus" aria-live="polite"></output></span></label><div class="form-actions"><button class="primary">Saqlash</button><button type="button" id="new">Yangi karta</button></div><output id="message" aria-live="polite"></output></form></article></section>
+<section id="patients"><article><h2>Bemorlar</h2><div class="tools"><div class="sm-search"><svg class="sm-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input id="search" type="search" aria-label="Bemorlarni qidirish" placeholder="ID, ism, manzil, yil yoki telefon…"></div><label><input type="checkbox" id="debts" role="switch"> Qarzi borlar</label></div><div class="scroll"><table><thead><tr><th>ID</th><th>F.I.O</th><th>Tug‘ilgan yil</th><th>Telefon raqam</th><th>Manzil</th><th id="debtHeading" hidden>Umumiy qarz</th></tr></thead><tbody id="rows"></tbody></table></div><small id="patientDemoNote">Sinov rejimi · Faqat namunaviy ma’lumot kiriting.</small><small id="sharedPatientNote" hidden>Umumiy klinika bazasi · Ro‘yxat avtomatik yangilanadi.</small></article></section>
+<section id="calendar" hidden><article id="recalls40" hidden></article><article id="bookingPanel"><h2>Qabulga yozish</h2><form id="booking"><label>Vrach<select id="bookingDoctor" name="doctor" required><option value="">Vrachni tanlang</option></select></label><label>Bemor<select name="patient" required></select></label><label>Sana<input name="date" type="text" data-date inputmode="numeric" placeholder="kk.oo.yyyy" maxlength="10" required></label><label>Vaqt<input name="time" type="time" required></label><label>Izoh<input name="note"></label><div class="form-actions"><button class="primary">Qabulni saqlash</button><button type="button" id="clearBooking">Tozalash</button></div></form></article><article><h2>Qabullar</h2><label>Sana bo‘yicha <input type="text" data-date inputmode="numeric" placeholder="kk.oo.yyyy" maxlength="10" id="day"></label><ul id="appointments"></ul></article></section>
+<section id="telegram" hidden><article><h2>Bemorlar boti · @smdental_bot</h2><p>Bemor botdan ism, telefon, xizmat turi va istagan qabul vaqti bilan so‘rov yuboradi. Klinikadagi xodim bu yerda so‘rovni ko‘rib, bemor va qabul yozuviga qo‘shadi.</p><p id="telegramStatus" aria-live="polite">Bot holati tekshirilmoqda…</p><button type="button" id="telegramSetup" class="primary">Botni ulash</button><small>So‘rovlar kelishi uchun dastur oynasini ochiq tuting. Sinov rejimi: faqat namunaviy ma’lumot ishlating.</small><hr><h2>Texnik boti · @smdentallab_bot</h2><p>Ortopediya ish kartasining PDF nusxasi texnikka shu bot orqali yuboriladi.</p><p id="technicianStatus" aria-live="polite">Bot holati tekshirilmoqda…</p><button type="button" id="technicianSetup" class="primary">Laboratoriya botini ulash</button><small>Sinov rejimi · Faqat namunaviy PDF ishlating.</small></article><article><div class="calendar-nav"><h2>Kelgan so‘rovlar</h2><button type="button" id="refreshTelegram">Yangilash</button></div><output id="telegramMessage" aria-live="polite"></output><div id="telegramRequests"></div></article></section>
+<section id="dental" hidden><article><h2>Davolash yozuvi</h2><form id="treatment"><label>Vrach<select name="doctor" id="treatmentDoctor" required><option value="">Vrachni tanlang</option></select></label><label>Bemor<select name="patient" required></select></label><label>Bo‘lim<select name="kind"><option>Terapiya</option><option>Ortopediya</option><option>Implantatsiya</option><option>Xirurgiya</option></select></label><label class="prosthesis">Texnik<select name="lab"><option value="">Belgilanmagan</option><option value="Texnik 1">Texnik 1</option><option value="Texnik 2">Texnik 2</option></select></label><fieldset><legend>Tish formulasi (FDI)</legend><div id="teeth"></div><output id="chosen">Tishni belgilang</output><input type="hidden" name="tooth"></fieldset><div id="constructionFields" hidden></div><div id="implantSizes" hidden></div><div id="toothDetailsFields" hidden></div><label id="brandLabel">Implant turi<select name="brand" required><option value="">Firmani tanlang</option><option>Osstem</option><option>MegaGen</option><option>DIO</option><option>Dentium</option><option>Straumann</option><option>Neobiotech</option></select></label><label id="visitDateLabel"><span id="visitDateTitle">Davolangan sana</span><input name="date" type="text" data-date inputmode="numeric" placeholder="kk.oo.yyyy" maxlength="10" required></label><label class="prosthesis">Qolip olingan<input name="impression" type="text" data-date readonly required></label><label>Narx<input name="cost" type="number" min="0" readonly></label><label>To‘lov<input name="paid" type="number" min="0"></label><label id="initialDateLabel" hidden>To‘lov sanasi<input name="paymentDate" type="text" data-date readonly required disabled></label><label>Qarz<output id="visitDebt">0 so‘m</output></label><label>Izoh<textarea name="note" rows="2"></textarea></label><div class="form-actions"><button class="primary">Yozuvni saqlash</button><button type="button" id="clearTreatment">Tozalash</button></div><button type="button" id="sendToTech" hidden>Texnikka jo‘natish</button><output id="visitStatus" aria-live="polite"></output></form></article><article><h2>Davolash yozuvlari</h2><label>Bo‘lim bo‘yicha <select id="recordKind"><option value="">Barcha bo‘limlar</option><option>Terapiya</option><option>Ortopediya</option><option>Implantatsiya</option><option>Xirurgiya</option></select></label><div id="records"></div></article></section><section id="payments" hidden><article style="grid-column:1/-1"><h2>To‘lovlar</h2><div class="payment-filters"><label>Sana bo‘yicha <input id="paymentDay" data-date readonly placeholder="Barcha sanalar"></label><label>Vrach bo‘yicha <select id="paymentDoctor"><option value="">Barcha vrachlar</option></select></label></div><div id="paymentList"></div><div id="unpaidPanel"><h2 style="margin-top:24px">To‘lanmagan va qisman to‘langan davolashlar</h2><p>Qarzlar joriy qoldiq bo‘yicha hisoblanadi; sana filtri davolash sanasiga qo‘llanadi.</p><div id="unpaidList"></div></div></article></section><section id="expenses" hidden><article><h2>Chiqim kiritish</h2><form id="expenseForm"><label>Sana<input name="date" data-date required></label><label>Summa (so‘m)<input name="amount" type="number" min="1" required></label><label>Nimaga sarflandi?<textarea name="purpose" required></textarea></label><button class="primary">Chiqimni saqlash</button></form></article></section><section id="reports" hidden><article style="grid-column:1/-1"><h2>Hisobot</h2><div class="report-filters"><label>Hisobot davri<select id="reportMode"><option value="day">Kunlik</option><option value="month">Oylik</option><option value="year">Yillik</option></select></label><label id="reportDayLabel">Sana<input id="reportDay" type="date"></label><label id="reportMonthLabel" hidden>Oy<input id="reportMonth" type="month"></label><label id="reportYearLabel" hidden>Yil<input id="reportYear" type="number" min="1900" max="9999" step="1"></label></div><div class="report-actions"><label>Fayl formati<select id="reportFormat"><option value="docx">Word (.docx)</option><option value="xlsx">Excel (.xlsx)</option><option value="pdf">PDF (.pdf)</option></select></label><button type="button" id="reportDownload" class="primary">Yuklab olish</button><button type="button" id="reportPrintButton">Chop etish</button><button type="button" id="reportShare">Ulashish</button></div><output id="reportExportStatus" aria-live="polite"></output><div id="reportSummary" class="report-summary" aria-live="polite"></div><h3>Vrachlar bo‘yicha hisobot</h3><p>Bemor soni davolash sanasi bo‘yicha, tushum esa haqiqiy to‘lov sanasi bo‘yicha hisoblanadi.</p><div class="scroll"><table><thead><tr><th>Vrach</th><th>Davolangan bemorlar</th><th>Davolash yozuvlari</th><th>Topshirilgan pul (so‘m)</th></tr></thead><tbody id="reportDoctors"></tbody><tfoot id="reportDoctorTotal"></tfoot></table></div><h3>Chiqimlar</h3><div class="scroll"><table><thead><tr><th>Sana</th><th>Nimaga sarflandi</th><th>Summa (so‘m)</th></tr></thead><tbody id="reportExpenses"></tbody><tfoot id="reportExpenseTotal"></tfoot></table></div></article></section><section id="profile" hidden><article><h2>Bemor ma’lumotlari</h2><img id="profilePhoto" class="patient-profile-photo" alt="Bemor rasmi" hidden><h3 id="profileName"></h3><div id="profileInfo"></div><div id="card40"></div><h3>Tashrif sanalari</h3><ul id="profileBookings"></ul><button id="editCard" class="primary">Kartani tahrirlash</button><button type="button" id="deletePatient" class="delete-patient">O‘chirish</button></article><article><h2 id="profileHistoryTitle">Kasallik tarixi</h2><div id="history"></div></article></section><dialog id="deletePatientDialog"><h2>Bemorni o‘chirish</h2><p id="deletePrompt"></p><p>Bemor kartasi, qabullari, davolash va to‘lov yozuvlari o‘chiriladi.</p><form method="dialog" class="confirm-actions"><button value="no" autofocus>Yo‘q</button><button value="yes" class="delete-patient">Ha</button></form></dialog><dialog id="attendanceDialog"><h2>Qabul holati</h2><p id="attendanceName"></p><div class="confirm-actions"><button type="button" id="attended" class="primary">Keldi</button><button type="button" id="missed">Kelmadi</button><button type="button" id="cancelAttendance">Yopish</button></div></dialog><dialog id="orthoDialog"><div class="ortho-head"><div><h2>Ortopediya ish kartasi</h2><p id="orthoPatient"></p></div><button type="button" id="orthoClose">Yopish</button></div><form id="orthoForm"><div class="ortho-grid"><div><h3>Tish formulasi</h3><div id="orthoChart"></div><p id="orthoSelected"></p><div id="orthoConstruct"></div></div><div><h3>Texnik ma’lumotlar</h3><label>Tish rangi<input name="shade" placeholder="Masalan A2"></label><label>Texnik / laboratoriya<select name="lab" required><option value="">Texnikni tanlang</option><option value="Texnik 1">Texnik 1</option><option value="Texnik 2">Texnik 2</option></select></label><label>Qo‘shimcha ma’lumot<textarea name="technical" rows="3"></textarea></label><label>Rasmlar<input type="file" id="orthoFiles" accept="image/png,image/jpeg,image/webp" multiple></label><div id="orthoPhotos"></div><p>PDF faqat tanlangan texnikka Telegram bot orqali yuboriladi. Sinov rejimi: faqat namunaviy ma’lumot va rasmlardan foydalaning.</p><div id="orthoDownloads"></div><output id="orthoStatus" aria-live="polite"></output></div></div><div class="form-actions"><button class="primary">Texnikka jo‘natish</button></div></form></dialog></main>
+<style>.patient-photo-picker{display:grid;gap:8px}.patient-photo-picker img,.patient-profile-photo{width:120px;height:120px;object-fit:cover;border:1px solid #aacbdc;border-radius:12px}.patient-photo-picker [hidden],.patient-profile-photo[hidden]{display:none!important}#orthoChart{display:block!important;background:#f9fcfd!important;border:1px solid #c4d9e6;border-radius:14px!important;padding:8px!important;text-align:center}#orthoChart>svg{width:min(100%,350px)!important;height:auto!important;display:block;margin:auto}.ortho-tooth-target{cursor:pointer;outline:none}.ortho-tooth-target:hover .ortho-tooth-outline,.ortho-tooth-target:focus .ortho-tooth-outline{stroke:#126db5;stroke-width:4}.payment-filters,.report-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:12px 0 20px}.payment-filters label,.report-filters label{display:grid;gap:6px;min-width:0}.report-filters label[hidden]{display:none!important}.report-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 24px}.report-summary>div{padding:16px;border:1px solid #b5d3e5;border-radius:12px;background:#ffffff78}.report-summary strong,.report-summary small{display:block}.report-summary strong{margin-top:8px;font-size:1.2rem;overflow-wrap:anywhere}#reports table{min-width:560px;width:100%}#reports tfoot{font-weight:700;background:#cce6f7}#reports th:not(:first-child),#reportDoctors td:not(:first-child),#reportDoctorTotal td:not(:first-child){text-align:right}#reportExpenses td:last-child,#reportExpenseTotal td:last-child{text-align:right}#expenses:not([hidden]){grid-template-columns:minmax(0,680px)}#accountList li{display:flex;align-items:center;justify-content:space-between;gap:12px}#accountList small{display:block;margin-top:4px}#cancelAccountEdit[hidden]{display:none!important}@media(max-width:650px){.payment-filters,.report-filters{grid-template-columns:1fr}.report-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}.record-detail.tooth-heading,.tooth-heading{font-weight:700;margin-top:10px}.tooth-row-detail{padding-left:12px}.attendance-action{white-space:nowrap;flex:none}@media(max-width:600px){#appointments li{flex-wrap:wrap}.attendance-action{margin-left:auto}}.tooth-detail{margin:10px 0;padding:12px;border:1px solid #b5d3e5;border-radius:12px}.tooth-detail label{margin:8px 0}.tooth-detail legend{font-weight:700}.tooth-subtotal{font-weight:650;text-align:right;margin:8px 0 0}.payment-status{display:inline-block;padding:3px 8px;border-radius:7px;font-weight:650;font-size:.9em;color:#334e63;background:#e5edf4}.payment-status.paid,.payment-status.free{background:#d6f3df;color:#17643a}.payment-status.partial{background:#fff0bd;color:#785600}.payment-status.unpaid{background:#fbe0e1;color:#a1192b}#toothDetailsFields[hidden]{display:none!important}#bookingPanel[hidden]{display:none!important}#calendar:has(#bookingPanel[hidden]):not([hidden]){grid-template-columns:1fr}#paymentList table{min-width:650px}#paymentList th:nth-child(1){width:28%}#paymentList th:nth-child(2){width:19%}#paymentList th:nth-child(3){width:19%;text-align:left}#paymentList td:nth-child(3){text-align:left}#paymentList th:nth-child(4),#paymentList th:nth-child(5){width:17%;text-align:right}#paymentList td:nth-child(4){text-align:right}#unpaidList table{min-width:870px;width:100%}#unpaidList a{color:inherit}#unpaidList td:nth-child(n+5):nth-child(-n+7){text-align:right}#telegram:not([hidden]){grid-template-columns:1fr 1.3fr}#telegramRequests .visit-entry{margin:10px 0}#telegramRequests .request-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#telegramRequests .request-actions button{font-size:.875rem}@media(max-width:850px){#telegram:not([hidden]){grid-template-columns:1fr}}
+@media screen {
+  #orthoDialog {
+    max-height: min(90dvh, calc(100dvh - 20px));
+    overflow: auto;
+  }
+}
+
+@media screen and (max-width: 1120px) {
+  #dental:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media screen and (max-width: 540px) {
+  #clinicMain {
+    padding: 14px 3%;
+  }
+  #clinicMain article,
+  #orthoDialog {
+    padding: 14px;
+  }
+  .clinic-header nav {
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .clinic-header nav button {
+    padding: 7px 9px;
+  }
+  .tooth-row {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 4px;
+  }
+}
+</style>
+<link rel="stylesheet" href="/settings.css">
+<div id="reportPrint" hidden></div><script src="ortho-chart.js"></script><script src="ortho-pdf.js"></script><script src="report-export.js"></script>
+<script src="/translations.js"></script><script src="/settings.js"></script><script src="/v40.js"></script>
+<script>
+const ui=SMSettings.text, el=id=>document.getElementById(id), card=el('card'), booking=el('booking'), treatment=el('treatment');
+const today=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+const number=v=>Number(v)||0, format=v=>number(v).toLocaleString(SMSettings.locale()), date=v=>v?v.split('-').reverse().join('.'):'—';
+const seed=Array.from({length:8},(_,i)=>[`Demo Bemor ${i+1}`,1990+i,100000*(i+1),i%2*50000]);
+const key='sodiq-maxsum-demo-v1';
+let state={patients:[],bookings:[],records:[],expenses:[],attendance:[]}, selected=null, staffRole=null, staffUsername=null, doctorRoster=[], revision=null, saving=false;
+const roleNames={admin:'Administrator',registrar:'Registrator',doctor:'Vrach'};
+const access={admin:['registration','patients','calendar','dental','payments','expenses','reports','profile','settings'],registrar:['registration','patients','calendar','payments','expenses','reports','profile','settings'],doctor:['registration','patients','calendar','dental','profile','settings']};
+const allowed=page=>!!access[staffRole]?.includes(page);
+const canFinance=()=>staffRole==='admin'||staffRole==='registrar';
+function nextPatientNumber(){return state.patients.reduce((max,p)=>Math.max(max,Number(p.patientNumber)||0),state.lastPatientNumber||0)+1}
+function normalizeState(){for(const k of ['patients','bookings','records','expenses','attendance'])state[k]??=[];for(const p of state.patients){if(!p.patientNumber)p.patientNumber=nextPatientNumber();}for(const k of ['patients','bookings','records','expenses'])for(const r of state[k])r.id??=crypto.randomUUID();}
+async function save(){
+ if(saving||!staffRole)return false;saving=true;el('clinicMain').inert=true;
+ try{normalizeState();const result=await telegramCall('/api/staff/state',{method:'PUT',body:JSON.stringify({version:revision,state})});revision=result.version;doctorRoster=result.doctors||doctorRoster;state.lastPatientNumber=result.state?.lastPatientNumber??state.lastPatientNumber;const persistedPatients=new Map((result.state?.patients||[]).map(p=>[p.id,p]));for(const p of state.patients){if(persistedPatients.has(p.id))p.patientNumber=persistedPatients.get(p.id).patientNumber;}const persistedRecords=new Map((result.state?.records||[]).map(r=>[r.id,r]));for(const r of state.records){const persisted=persistedRecords.get(r.id);if(persisted){r.doctor=persisted.doctor;r.doctorSource=persisted.doctorSource;r.cost=persisted.cost;if(staffRole==='doctor')r.paymentStatus=persisted.paymentStatus;}}return true;}
+ catch(error){alert(error.message+' Saqlash amalga oshmadi.');return false;}
+ finally{saving=false;el('clinicMain').inert=false;}
+}
+function name(id){return state.patients.find(p=>p.id===id)?.name||'—'}
+function paidTotal(r){return number(r.paid)+(r.payments||[]).reduce((sum,p)=>sum+number(p.amount),0)}
+function balance(r){return Math.max(0,number(r.cost)-paidTotal(r))}
+function total(p){return state.records.filter(r=>r.patient===p.id).reduce((sum,r)=>sum+balance(r),0)}
+const currentYear=new Date().getFullYear();
+const yearField=card.elements.year;
+function validateYear(){yearField.value=yearField.value.replace(/[^0-9]/g,'').slice(0,4);const v=yearField.value;yearField.setCustomValidity(v&&(!/^\d{4}$/.test(v)||Number(v)<1900||Number(v)>currentYear)?'Tug‘ilgan yilni 4 xonada kiriting (1900–'+currentYear+').':'');}
+yearField.addEventListener('input',validateYear);
+function yearButton(label,action){const b=document.createElement('button');b.type='button';b.textContent=ui(label);b.onclick=action;return b}
+const passportField=card.elements.passport;
+function normalizePassport(){
+ const raw=passportField.value.toUpperCase().replace(/\s+/g,'');
+ const letters=raw.slice(0,2).replace(/[^A-Z]/g,'');
+ const digits=letters.length===2?raw.slice(2).replace(/[^0-9]/g,'').slice(0,7):'';
+ const value=letters+digits;
+ if(passportField.value!==value)passportField.value=value;
+}
+passportField.addEventListener('input',normalizePassport);
+const phoneField=card.elements.phone;
+function formatPhone(){
+ let digits=phoneField.value.replace(/[^0-9]/g,'');
+ if(digits.startsWith('998'))digits=digits.slice(3);
+ digits=digits.slice(0,9);
+ const parts=(digits.length<=7?[digits.slice(0,3),digits.slice(3,5),digits.slice(5,7)]:[digits.slice(0,2),digits.slice(2,5),digits.slice(5,7),digits.slice(7,9)]).filter(Boolean);
+ phoneField.value='+998'+(parts.length?' '+parts.join(' '):'');
+}
+phoneField.addEventListener('input',formatPhone);
+let patientPhotoDraft='',patientPhotoBusy=false,patientPhotoGeneration=0;
+function renderPatientPhoto(){el('addPatientPhoto').textContent=patientPhotoDraft?(ui('Rasmni almashtirish')):(ui('Rasm qo‘shish'));const img=el('patientPhotoPreview');img.hidden=!patientPhotoDraft;el('removePatientPhoto').hidden=!patientPhotoDraft;if(patientPhotoDraft)img.src=patientPhotoDraft;else img.removeAttribute('src');}
+function resetPatientPhoto(photo=''){patientPhotoGeneration++;patientPhotoBusy=false;patientPhotoDraft=photo||'';el('patientPhotoInput').value='';el('patientPhotoStatus').textContent='';renderPatientPhoto();}
+el('removePatientPhoto').onclick=()=>resetPatientPhoto();el('addPatientPhoto').onclick=()=>el('patientPhotoInput').click();
+el('patientPhotoInput').onchange=async()=>{
+ const file=el('patientPhotoInput').files[0];if(!file)return;
+ const generation=++patientPhotoGeneration;patientPhotoBusy=true;el('patientPhotoStatus').textContent='Rasm tayyorlanmoqda…';
+ const url=URL.createObjectURL(file);
+ try{
+   if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)||file.size>10000000)throw Error('JPG, PNG, WEBP yoki GIF formatida 10 MB gacha rasm tanlang.');
+   const img=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error('Rasmni ochib bo‘lmadi.'));im.src=url;});
+   const canvas=document.createElement('canvas'),ratio=Math.min(1,300/Math.max(img.naturalWidth,img.naturalHeight));canvas.width=Math.max(1,Math.round(img.naturalWidth*ratio));canvas.height=Math.max(1,Math.round(img.naturalHeight*ratio));
+   const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+   let quality=.83,data=canvas.toDataURL('image/jpeg',quality);while(data.length>60000&&quality>.3){quality-=.1;data=canvas.toDataURL('image/jpeg',quality);}
+   if(data.length>60000)throw Error('Rasm juda katta. Kichikroq rasm tanlang.');
+   if(generation===patientPhotoGeneration){patientPhotoDraft=data;renderPatientPhoto();el('patientPhotoStatus').textContent='Rasm tayyor. Kartani saqlang.';}
+ }catch(error){if(generation===patientPhotoGeneration)el('patientPhotoStatus').textContent=error.message;}
+ finally{URL.revokeObjectURL(url);if(generation===patientPhotoGeneration){patientPhotoBusy=false;el('patientPhotoInput').value='';}}
+};
+function load(p){selected=p?.id??null;card.reset();resetPatientPhoto(p?.photo);for(const input of card.elements){if(input.name&&p?.[input.name]!=null){
+ if(input.name==='registeredDoctor'&&p.registeredDoctor&&![...input.options].some(o=>o.value===p.registeredDoctor))input.add(new Option(p.registeredDoctor,p.registeredDoctor));
+ input.value=p[input.name];
+ }}normalizePassport();formatPhone();validateYear();el('message').textContent=''}
+function rows(){const showDebt=el("debts").checked;el("debtHeading").hidden=!showDebt;const body=el('rows');body.replaceChildren();const normalize=s=>s.toLowerCase().replace(/[‘’ʻʼ`]/g,"'").trim();const q=normalize(el('search').value).split(/\s+/);for(const p of state.patients){if(!q.every(word=>normalize([p.patientNumber,p.name,p.year,p.phone,p.address].join(' ')).includes(word))||(el('debts').checked&&!total(p)))continue;
+const tr=body.insertRow(), b=document.createElement('button');b.textContent=p.name;b.onclick=()=>{location.hash="bemor/"+encodeURIComponent(p.id)};tr.insertCell().textContent=p.patientNumber;tr.insertCell().append(b);for(const v of [p.year||'—',p.phone?.trim() && p.phone.trim()!=='+998'?p.phone:'—',p.address?.trim()||'—'])tr.insertCell().textContent=v;if(showDebt)tr.insertCell().textContent=format(total(p))+' so‘m'}
+if(!body.rows.length){const td=body.insertRow().insertCell();td.colSpan=showDebt?6:5;td.textContent=(ui('Bemor topilmadi.'))}}
+function list(id,items){el(id).replaceChildren(...(items.length?items:['Hozircha yozuv yo‘q.']).map(text=>{const li=document.createElement('li');li.textContent=text;return li}))}
+function syncPatientDoctor(){
+ const field=card.elements.registeredDoctor;
+ const assign=SMSettings.isShared()&&staffRole!=='doctor'&&!!staffRole;
+ const current=field.value;
+ field.closest('label').hidden=!assign;
+ field.disabled=!assign;
+ field.replaceChildren(new Option(ui('Vrachni tanlang'),''),...doctorRoster.map(doctor=>new Option(doctor.name,doctor.username)));
+ if(current&&!doctorRoster.some(doctor=>doctor.username===current)){
+  field.add(new Option(current,current));
+ }
+ field.value=current;
+}
+function refresh(){
+ const reminders=(state.recalls40||[]).filter(b=>!el('day').value||b.date===iso(el('day').value));
+ const rc=el('recalls40');rc.hidden=!reminders.length;rc.replaceChildren();
+ for(const b of reminders){const a=document.createElement('button');a.type='button';a.textContent='Nazorat · '+date(b.date)+' · '+name(b.patient);a.onclick=()=>location.hash='bemor/'+encodeURIComponent(b.patient);rc.append(a)}
+ syncPatientDoctor();
+ const addresses=[...new Set(state.patients.map(p=>p.address?.trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'uz'));
+ el('savedAddresses').replaceChildren(...addresses.map(value=>new Option(value,value)));
+ rows();for(const form of [booking,treatment]){const select=form.elements.patient,previous=select.value;select.replaceChildren(new Option((ui('Bemorni tanlang')),''),...state.patients.map(p=>new Option(p.name+" · ID "+p.patientNumber,p.id)));select.value=state.patients.some(p=>p.id===previous)?previous:''}
+const appointments=el('appointments');appointments.replaceChildren();
+const bookings=state.bookings.filter(a=>!el('day').value||a.date===iso(el('day').value)).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+for(const a of bookings){
+ const li=document.createElement('li');
+ const open=yearButton(date(a.date)+' · '+a.time+' · '+name(a.patient)+' · '+ui('Vrach')+': '+doctorName(a.doctor)+(a.note?' · '+a.note:'')+(a.status?' · '+ui(a.status):''),()=>openAttendance(a));
+ open.className='appointment-link';open.disabled=staffRole==='registrar';li.append(open);
+ const remove=yearButton('🗑',async()=>{
+   if(!confirm((ui('Ushbu qabulni o‘chirasizmi?'))))return;
+   const previous=state.bookings;
+   state.bookings=previous.filter(item=>item!==a);
+   if(!await save()){state.bookings=previous;alert((ui('Qabulni o‘chirib bo‘lmadi.')));return}refresh();
+ });
+ remove.className='delete-appointment';remove.setAttribute('aria-label',(ui('Qabulni o‘chirish')));remove.title=(ui('Qabulni o‘chirish'));if(staffRole==='admin')li.append(remove);
+ appointments.append(li);
+}
+if(!bookings.length)list('appointments',[]);
+renderPayments();
+renderReports();
+renderRecords();
+}
+function openAttendance(bookingItem){
+ if(staffRole!=='admin'&&(staffRole!=='doctor'||bookingItem.doctor!==staffUsername))return;
+ const dialog=el('attendanceDialog');
+ el('attendanceName').textContent=name(bookingItem.patient)+' · '+date(bookingItem.date)+' · '+bookingItem.time+(bookingItem.status?' · '+ui(bookingItem.status):'');
+ async function mark(status){
+   const before=JSON.stringify(state);
+   bookingItem.id ||= crypto.randomUUID();
+   bookingItem.status=status;
+   state.attendance=state.attendance.filter(x=>x.booking!==bookingItem.id);
+   if(status==='Kelmadi')state.attendance.push({booking:bookingItem.id,patient:bookingItem.patient,date:bookingItem.date});
+   if(!await save()){state=JSON.parse(before);alert((ui('Qabul holati saqlanmadi.')));refresh();dialog.close();return}
+   dialog.close();refresh();
+   if(status==='Keldi'){treatment.elements.patient.value=bookingItem.patient;if(bookingItem.doctor)treatment.elements.doctor.value=bookingItem.doctor;treatment.elements.date.value=date(today);location.hash='dental';show('dental')}
+ }
+ el('attended').onclick=()=>mark('Keldi');
+ el('missed').onclick=()=>mark('Kelmadi');
+ el('cancelAttendance').onclick=()=>dialog.close();
+ dialog.showModal();
+}
+function doctorName(id){return doctorRoster.find(d=>d.username===id)?.name||id||'Belgilanmagan';}
+function doctorDisplay(record){return doctorName(record.doctor)+(record.doctorSource==='legacy-random'?' (sinov: tasodifiy biriktirilgan)':'');}
+function syncDoctor(){
+ for(const id of ['bookingDoctor','paymentDoctor']){
+   const filter=el(id),previous=filter.value;
+   filter.replaceChildren(new Option(id==='bookingDoctor'?(ui('Vrachni tanlang')):(ui('Barcha vrachlar')),''),...doctorRoster.map(d=>new Option(d.name,d.username)));
+   if(id==='paymentDoctor')filter.add(new Option((ui('Vrach belgilanmagan')),'__unassigned'));
+   if([...filter.options].some(o=>o.value===previous))filter.value=previous;
+ }
+ const select=el('treatmentDoctor'), previous=select.value;
+ select.replaceChildren(new Option((ui('Vrachni tanlang')),''),...doctorRoster.map(d=>new Option(d.name,d.username)));
+ if(staffRole==='doctor'){
+   if(!doctorRoster.some(d=>d.username===staffUsername))select.add(new Option(staffUsername,staffUsername));
+   select.value=staffUsername;select.disabled=true;
+ }else{select.disabled=false;select.value=doctorRoster.some(d=>d.username===previous)?previous:'';}
+}
+function statusLabel(r){return ui(({paid:'To‘landi',partial:'Qisman to‘landi',unpaid:'To‘lanmadi',free:'Bepul'})[r.paymentStatus]||'To‘lov holati aniqlanmagan');}
+let statusRefreshBusy=false;
+async function refreshDoctorPaymentStatuses(){
+ if(staffRole!=='doctor'||document.hidden||saving||statusRefreshBusy)return;
+ statusRefreshBusy=true;
+ try{const data=await telegramCall('/api/staff/payment-status');const statuses=new Map(data.statuses.map(r=>[r.id,r.paymentStatus]));
+ for(const r of state.records)if(statuses.has(r.id))r.paymentStatus=statuses.get(r.id);
+ for(const badge of document.querySelectorAll('[data-payment-record]'))if(statuses.has(badge.dataset.paymentRecord)){const status=statuses.get(badge.dataset.paymentRecord);badge.className='payment-status '+status;badge.textContent=statusLabel({paymentStatus:status});}
+ }catch{}finally{statusRefreshBusy=false;}
+}
+setInterval(refreshDoctorPaymentStatuses,15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDoctorPaymentStatuses();});
+function paymentBadge(r){const span=document.createElement('span');span.className='payment-status '+(r.paymentStatus||'');span.dataset.paymentRecord=r.id;span.textContent=statusLabel(r);return span;}
+function toothDetailRows(r){
+ if(r.toothDetails)return Object.entries(r.toothDetails).flatMap(([tooth,d])=>[[tooth+'-tish','','tooth-heading'],['Shikoyati',d.complaint,'tooth-row-detail'],['Davo rejasi',d.plan,'tooth-row-detail']]);
+ return [['Shikoyati',r.complaint],['Davo rejasi',r.plan]];
+}
+function renderRecords(){
+const host=el('records');host.replaceChildren();
+const days=new Map();
+const kind=el('recordKind').value;
+for(const r of state.records.filter(r=>!kind||r.kind===kind).sort((a,b)=>(b.date||'').localeCompare(a.date||''))){
+ const key=r.date||'';
+ if(!days.has(key)){
+   const heading=document.createElement('h3'), group=document.createElement('ul');
+   heading.textContent=key?date(key):(ui('Sana ko‘rsatilmagan'));host.append(heading,group);days.set(key,group);
+ }
+ const li=document.createElement('li'),link=document.createElement('a');
+ link.href='#bemor/'+encodeURIComponent(r.patient);
+ link.textContent=name(r.patient)+' · '+ui(r.kind);
+ const fields=[['Vrach',doctorDisplay(r)],['Tish formulasi',r.tooth]];if(staffRole==='doctor')fields.push(['Narx',format(r.cost)+' so‘m']);
+ if(r.kind==='Terapiya'||r.kind==='Xirurgiya')fields.push(...toothDetailRows(r));
+ if(r.kind==='Ortopediya')fields.push(['Konstruksiya',r.constructions?Object.entries(r.constructions).map(([t,c])=>t+': '+c).join(', '):r.work],['Texnik',r.lab||'Belgilanmagan']);
+ if(r.kind==='Implantatsiya')fields.push(['Implant o‘lchami',r.implantSizes?Object.entries(r.implantSizes).map(([t,v])=>t+': '+v).join(', '):r.work],['Implant firmasi',r.brand]);
+ li.append(link);for(const [label,value,style] of fields){const line=document.createElement("div");line.className="record-detail"+(style?" "+style:"");line.textContent=style==="tooth-heading"?label:ui(label)+" · "+(value||"—");if(label==='Narx'&&staffRole==='doctor')line.append(document.createTextNode('  '),paymentBadge(r));li.append(line)}days.get(key).append(li);
+}
+if(!days.size)host.textContent=(ui('Davolash yozuvlari hali yo‘q.'));
+}
+el('recordKind').onchange=renderRecords;
+card.onsubmit=async e=>{e.preventDefault();if(patientPhotoBusy){el('message').textContent='Rasm tayyor bo‘lishini kuting.';return;}validateYear();if(!yearField.reportValidity())return;const p=Object.fromEntries(new FormData(card));
+ if(SMSettings.isShared()&&staffRole!=='doctor'&&!selected&&!p.registeredDoctor){
+  el('message').textContent=ui(doctorRoster.length?'Bemor uchun vrachni tanlang.':'Avval Sozlamalar bo‘limida vrach hisobini yarating.');
+  card.elements.registeredDoctor.focus();
+  return;
+ }
+ p.photo=patientPhotoDraft;p.name=p.name.trim();if(!p.name){el('message').textContent=(ui('Ism-sharifini kiriting.'));return}p.id=(staffRole==='admin'?selected:null)??crypto.randomUUID();const i=state.patients.findIndex(x=>x.id===p.id);if(i<0){p.patientNumber=nextPatientNumber();state.patients.push(p)}else state.patients[i]={...state.patients[i],...p};selected=p.id;if(await save()){el('message').textContent=(ui('Karta saqlandi.'));if(staffRole!=='admin'){selected=null;resetPatientPhoto();}}else{el('message').textContent=(ui('Karta saqlanmadi.'));await reloadClinic();}refresh()};
+function iso(value){
+ const m=/^(\d{2})\.(\d{2})\.(\d{4})$/.exec(value);if(!m)return '';
+ const v=m[3]+'-'+m[2]+'-'+m[1], d=new Date(v+'T00:00:00Z');
+ return !Number.isNaN(+d)&&d.toISOString().slice(0,10)===v?v:'';
+}
+for(const input of document.querySelectorAll('[data-date]'))input.oninput=()=>input.setCustomValidity(input.value&&!iso(input.value)?'Sanani kk.oo.yyyy shaklida kiriting.':'');
+function paymentEntries(){
+ return state.records.flatMap(r=>[
+   ...(number(r.paid)?[{date:r.paymentDate,amount:r.paid}]:[]),...(r.payments||[])
+ ].map(p=>({...p,patient:r.patient,kind:r.kind,doctor:r.doctor,debt:balance(r)})));
+}
+function renderPayments(){
+ const target=el('paymentList');target.replaceChildren();
+ const filter=iso(el('paymentDay').value),doc=el('paymentDoctor').value, groups=new Map();
+ const matchDoctor=r=>!doc||(doc==='__unassigned'?!r.doctor:r.doctor===doc);
+ for(const p of paymentEntries().sort((a,b)=>(b.date||'').localeCompare(a.date||''))){
+   if((filter&&filter!==p.date)||!matchDoctor(p))continue;
+   const day=p.date||'';if(!groups.has(day))groups.set(day,[]);groups.get(day).push(p);
+ }
+ for(const [day,entries] of groups){
+   const title=document.createElement('h3');title.textContent=(day?date(day):'Sanasi qayd qilinmagan')+' · Jami '+format(entries.reduce((sum,p)=>sum+number(p.amount),0))+' so‘m';
+   const table=document.createElement('table');
+   const head=table.createTHead().insertRow();
+   for(const label of ['Bemor','Vrach','Bo‘lim','Qarz (so‘m)','To‘lov (so‘m)']){const th=document.createElement('th');th.scope='col';th.textContent=ui(label);head.append(th)}
+   const body=table.createTBody();
+   for(const p of entries){const row=body.insertRow(), link=document.createElement('a');link.href='#bemor/'+encodeURIComponent(p.patient);link.textContent=name(p.patient);row.insertCell().append(link);row.insertCell().textContent=doctorName(p.doctor);row.insertCell().textContent=ui(p.kind);row.insertCell().textContent=format(p.debt);row.insertCell().textContent=format(p.amount)}
+   const wrap=document.createElement('div');wrap.className='scroll';wrap.append(table);target.append(title,wrap);
+ }
+ if(!groups.size)target.textContent=(ui('To‘lov topilmadi.'));
+ const outstanding=el('unpaidList');outstanding.replaceChildren();
+ const debts=state.records.filter(r=>balance(r)>0&&matchDoctor(r)&&(!filter||r.date===filter)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ if(!debts.length){outstanding.textContent=(ui('Qarzdor davolashlar topilmadi.'));return;}
+ const total=document.createElement('h3');total.textContent=(""+ui("Jami qarz:")+" ")+format(debts.reduce((sum,r)=>sum+balance(r),0))+' so‘m';outstanding.append(total);
+ const table=document.createElement('table'),head=table.createTHead().insertRow(),body=table.createTBody();
+ for(const label of ['Bemor','Vrach','Davolash sanasi','Bo‘lim','Narx (so‘m)','To‘langan','Qarz (so‘m)','Holat']){const th=document.createElement('th');th.scope='col';th.textContent=ui(label);head.append(th);}
+ for(const r of debts){const row=body.insertRow(),link=document.createElement('a');link.href='#bemor/'+encodeURIComponent(r.patient);link.textContent=name(r.patient);row.insertCell().append(link);
+   for(const value of [doctorName(r.doctor),date(r.date),ui(r.kind),format(r.cost),format(paidTotal(r)),format(balance(r)),paidTotal(r)>0?'Qisman to‘langan':'To‘lanmagan'])row.insertCell().textContent=value;
+ }
+ const wrap=document.createElement('div');wrap.className='scroll';wrap.append(table);outstanding.append(wrap);
+}
+function reportData(records,expenses,period,roster){
+ const matches=value=>typeof value==='string'&&value.startsWith(period)&&(period.length===10?value===period:true);
+ const groups=new Map(roster.map(d=>[d.username,{doctor:d.username,patients:new Set(),visits:0,income:0}]));
+ const ensure=key=>{key=key||'';if(!groups.has(key))groups.set(key,{doctor:key,patients:new Set(),visits:0,income:0});return groups.get(key);};
+ const allPatients=new Set();let visits=0,income=0;
+ for(const r of records){
+   if(matches(r.date)){const g=ensure(r.doctor);g.patients.add(r.patient);g.visits++;allPatients.add(r.patient);visits++;}
+   const receipts=[...(number(r.paid)?[{date:r.paymentDate,amount:r.paid}]:[]),...(r.payments||[])];
+   for(const p of receipts)if(matches(p.date)){const amount=number(p.amount);ensure(r.doctor).income+=amount;income+=amount;}
+ }
+ const entries=expenses.filter(e=>matches(e.date)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ const expense=entries.reduce((sum,e)=>sum+number(e.amount),0);
+ return {groups:[...groups.values()],patients:allPatients.size,visits,income,expense,entries};
+}
+function renderReports(){
+ const mode=el('reportMode').value;
+ for(const [id,m] of [['reportDayLabel','day'],['reportMonthLabel','month'],['reportYearLabel','year']])el(id).hidden=mode!==m;
+ const period=mode==='day'?el('reportDay').value:mode==='month'?el('reportMonth').value:el('reportYear').value;
+ const summary=el('reportSummary'),doctors=el('reportDoctors'),totals=el('reportDoctorTotal'),expenses=el('reportExpenses'),expTotal=el('reportExpenseTotal');
+ for(const target of [summary,doctors,totals,expenses,expTotal])target.replaceChildren();
+ if(!canFinance())return;
+ if(!period||!(mode==='day'?/^\d{4}-\d{2}-\d{2}$/:mode==='month'?/^\d{4}-\d{2}$/:/^\d{4}$/).test(period)){summary.textContent=(ui('Hisobot davrini tanlang.'));return;}
+ const data=reportData(state.records,state.expenses,period,doctorRoster);
+ for(const [label,value] of [['Davolangan bemorlar',format(data.patients)],['Jami tushum',format(data.income)+' so‘m'],['Jami chiqim',format(data.expense)+' so‘m'],['Qolgan foyda',format(data.income-data.expense)+' so‘m']]){
+   const card=document.createElement('div'),title=document.createElement('small'),val=document.createElement('strong');title.textContent=ui(label);val.textContent=value;card.append(title,val);summary.append(card);
+ }
+ for(const g of data.groups){const row=doctors.insertRow();for(const v of [doctorName(g.doctor),format(g.patients.size),format(g.visits),format(g.income)])row.insertCell().textContent=v;}
+ const total=totals.insertRow();for(const v of ['Jami (takrorlanmagan bemorlar)',format(data.patients),format(data.visits),format(data.income)])total.insertCell().textContent=v;
+ for(const e of data.entries){const row=expenses.insertRow();for(const v of [date(e.date),e.purpose,format(e.amount)])row.insertCell().textContent=v;}
+ if(!data.entries.length){const cell=expenses.insertRow().insertCell();cell.colSpan=3;cell.textContent='Bu davrda chiqim qayd qilinmagan.';}
+ const er=expTotal.insertRow();const label=er.insertCell();label.colSpan=2;label.textContent=(ui('Jami chiqim'));er.insertCell().textContent=format(data.expense);
+}
+function exportReportData(){
+ if(!canFinance())throw Error('Hisobot uchun ruxsat yo‘q.');
+ const mode=el('reportMode').value,period=mode==='day'?el('reportDay').value:mode==='month'?el('reportMonth').value:el('reportYear').value;
+ if(!period||!(mode==='day'?/^\d{4}-\d{2}-\d{2}$/:mode==='month'?/^\d{4}-\d{2}$/:/^\d{4}$/).test(period))throw Error((ui('Hisobot davrini tanlang.')));
+ const d=reportData(state.records,state.expenses,period,doctorRoster);
+ const label=({day:'Kunlik',month:'Oylik',year:'Yillik'})[mode]+' hisobot · '+(mode==='day'?date(period):mode==='month'?period.split('-').reverse().join('.'):period);
+ return {filename:'Sodiq-Maxsum-hisobot-'+period,period:label,sections:[
+  {title:'Umumiy natijalar',widths:[.6,.4],rows:[['Ko‘rsatkich','Qiymat'],['Davolangan bemorlar',d.patients],['Jami tushum (so‘m)',d.income],['Jami chiqim (so‘m)',d.expense],['Qolgan foyda (so‘m)',d.income-d.expense]]},
+  {title:'Vrachlar bo‘yicha hisobot',widths:[.27,.23,.23,.27],rows:[['Vrach','Davolangan bemorlar','Davolash yozuvlari','Topshirilgan pul (so‘m)'],...d.groups.map(g=>[doctorName(g.doctor),g.patients.size,g.visits,g.income]),['Jami (takrorlanmagan bemorlar)',d.patients,d.visits,d.income]]},
+  {title:'Chiqimlar',widths:[.2,.58,.22],rows:[['Sana','Nimaga sarflandi','Summa (so‘m)'],...d.entries.map(e=>[date(e.date),e.purpose,number(e.amount)]),['','Jami chiqim',d.expense]]}
+ ]};
+}
+function downloadReport(file){const link=document.createElement('a'),url=URL.createObjectURL(file);link.href=url;link.download=file.name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
+function makeReportFile(report){const ext=el('reportFormat').value,blob=ReportExport[ext](report);return new File([blob],report.filename+'.'+ext,{type:blob.type});}
+el('reportDownload').onclick=()=>{const status=el('reportExportStatus');try{const file=makeReportFile(exportReportData());downloadReport(file);status.textContent='Hisobot fayli tayyor: '+file.name;}catch(error){status.textContent=error.message;}};
+el('reportShare').onclick=async()=>{const status=el('reportExportStatus');try{
+ const file=makeReportFile(exportReportData());
+ if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:'Sodiq Maxsum hisobot'});status.textContent='Ulashish oynasi yakunlandi.';}
+ else{downloadReport(file);status.textContent='Bu brauzer faylni bevosita ulasha olmaydi. Yuklangan faylni Telegram yoki boshqa ilovaga biriktiring.';}
+ }catch(error){status.textContent=error.name==='AbortError'?'Ulashish bekor qilindi.':error.message;}};
+el('reportPrintButton').onclick=()=>{try{
+ const report=exportReportData(),host=el('reportPrint');host.replaceChildren();const title=document.createElement('h1'),subtitle=document.createElement('p');title.textContent='Sodiq Maxsum · Hisobot';subtitle.textContent=report.period;host.append(title,subtitle);
+ for(const section of report.sections){const heading=document.createElement('h2'),table=document.createElement('table');heading.textContent=section.title;for(const [i,row] of section.rows.entries()){const tr=(i===0?table.createTHead():table.tBodies[0]||table.createTBody()).insertRow();for(const val of row){const cell=document.createElement(i===0?'th':'td');cell.textContent=typeof val==='number'?format(val):val;tr.append(cell);}}host.append(heading,table);}
+ document.body.classList.add('print-report');window.print();
+ }catch(error){el('reportExportStatus').textContent=error.message;}finally{document.body.classList.remove('print-report');}};
+const expenseForm=el('expenseForm');
+expenseForm.elements.date.value=date(today);el('reportDay').value=today;el('reportMonth').value=today.slice(0,7);el('reportYear').value=today.slice(0,4);
+for(const id of ['reportMode','reportDay','reportMonth','reportYear'])el(id).onchange=renderReports;
+expenseForm.onsubmit=async e=>{
+ e.preventDefault();const item=collect(expenseForm);if(!item)return;
+ item.purpose=item.purpose.trim();if(!item.purpose){alert('Chiqim maqsadini yozing.');return}
+ state.expenses.push(item);
+ if(!await save()){state.expenses.pop();alert('Chiqim saqlanmadi.');return}
+ expenseForm.reset();expenseForm.elements.date.value=date(today);renderReports();
+};
+el('paymentDay').onchange=renderPayments;el('paymentDoctor').onchange=renderPayments;
+const calendarDialog=document.createElement('dialog');
+calendarDialog.setAttribute('aria-label',(ui('Sana tanlash')));document.body.append(calendarDialog);
+const months=['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'];
+function attachCalendar(input){
+ input.readOnly=true;input.setAttribute('data-date','');input.placeholder ||= (ui('kk.oo.yyyy'));
+ function open(){
+   if(input.disabled||calendarDialog.open)return;
+   const selected=iso(input.value);
+   const start=new Date((selected||today)+'T00:00:00');
+   let year=start.getFullYear(), month=start.getMonth();
+   const set=value=>{
+     input.value=value;input.dispatchEvent(new Event('change',{bubbles:true}));
+     calendarDialog.close();
+     if(input.isConnected)input.focus();
+   };
+   function draw(){
+     const nav=document.createElement('div'), grid=document.createElement('div'), actions=document.createElement('div');
+     nav.className='calendar-nav';grid.className='calendar-grid';actions.className='calendar-nav';
+     const title=document.createElement('strong');title.textContent=ui(months[month])+' '+year;
+     function shift(step){const d=new Date(year,month+step,1);year=d.getFullYear();month=d.getMonth();draw()}
+     nav.append(yearButton('Oldingi oy',()=>shift(-1)),title,yearButton('Keyingi oy',()=>shift(1)));
+     for(const label of ['Du','Se','Ch','Pa','Ju','Sh','Ya']){const day=document.createElement('span');day.textContent=ui(label);grid.append(day)}
+     for(let i=0;i<(new Date(year,month,1).getDay()+6)%7;i++)grid.append(document.createElement('span'));
+     for(let day=1;day<=new Date(year,month+1,0).getDate();day++){
+       const value=[year,String(month+1).padStart(2,'0'),String(day).padStart(2,'0')].join('-');
+       const b=yearButton(day,()=>set(date(value)));
+       if(value===selected)b.className='primary';
+       grid.append(b);
+     }
+     actions.append(yearButton('Bugun',()=>set(date(today))));
+     if(!input.required)actions.append(yearButton('Tozalash',()=>set('')));
+     actions.append(yearButton('Yopish',()=>calendarDialog.close()));
+     calendarDialog.replaceChildren(nav,grid,actions);
+   }
+   draw();calendarDialog.showModal();
+ }
+ input.addEventListener('click',open);
+ input.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();open()}});
+}
+for(const input of document.querySelectorAll('[data-date]'))attachCalendar(input);
+function collect(form){const values=Object.fromEntries(new FormData(form));for(const field of form.querySelectorAll('[data-date]')){if(field.disabled)continue;const value=iso(field.value);if((field.required||field.value)&&!value){field.setCustomValidity((ui('Haqiqiy sanani kk.oo.yyyy shaklida kiriting.')));field.reportValidity();return null}values[field.name]=value}return values}
+booking.onsubmit=async e=>{e.preventDefault();if(staffRole==='doctor')return;const a=collect(booking);if(!a||!a.doctor)return;state.bookings.push(a);if(!await save()){state.bookings.pop();return;}el('day').value=date(a.date);refresh()};
+const chart=el('teeth'), picked=new Set();
+function showTeeth(){treatment.elements.tooth.value=[...picked].sort().join(' ');el('chosen').textContent=treatment.elements.tooth.value||'Tishni belgilang';for(const b of chart.querySelectorAll('button'))b.setAttribute('aria-pressed',picked.has(b.dataset.tooth));visitFields()}
+for(const numbers of [[18,17,16,15,14,13,12,11,21,22,23,24,25,26,27,28],[48,47,46,45,44,43,42,41,31,32,33,34,35,36,37,38]]){
+ const row=document.createElement('div');row.className='tooth-row';for(const n of numbers){const b=document.createElement('button');b.type='button';b.dataset.tooth=n;b.innerHTML='<svg viewBox="0 0 24 26" width="24" height="26" aria-hidden="true"><path d="M12 5C8 2 3 4 3 9c0 5 3 7 4 12 .7 3 2.3 3 3 0l1-5c.4-1 1.6-1 2 0l1 5c.7 3 2.3 3 3 0 1-5 4-7 4-12 0-5-5-7-9-4Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>'+n;b.onclick=()=>{const k=String(n);if(picked.has(k))picked.delete(k);else picked.add(k);showTeeth()};row.append(b)}chart.append(row)
+}
+let lastSavedOrtho=null;
+function updateTechButton(){
+ const button=el('sendToTech');
+ button.hidden=treatment.elements.kind.value!=='Ortopediya';
+}
+function visitFields(){
+ updateTechButton();
+ const kind=treatment.elements.kind.value, implant=kind==='Implantatsiya', ortho=kind==='Ortopediya';
+ updateImplantSizes();
+ updateConstructionFields();
+ updateToothDetails(kind);
+ updatePricing(kind);
+ el('visitDateTitle').textContent=implant?(ui('Implant qo‘yilgan sana')):(ui('Davolangan sana'));
+ for(const [selector,hidden] of [['.prosthesis',!ortho],['#brandLabel',!implant],['#visitDateLabel',ortho],['#initialDateLabel',staffRole!=='admin'||!number(treatment.elements.paid.value)]])for(const label of treatment.querySelectorAll(selector)){
+   label.hidden=hidden;
+   label.querySelector('input,select,textarea').disabled=hidden;
+ }
+ el('visitDebt').textContent=format(balance(Object.fromEntries(new FormData(treatment))))+' so‘m';
+}
+const procedurePrices={
+ Terapiya:{'kp tiedent':150000,'kp kalsiy':50000,ottok:100000,'vp dent':0,'pp sits':150000,'pp kompozit':200000},
+ Xirurgiya:{udaleniya:150000,'slojniy udaleniya':200000,'milk rezeksiyasi':200000,'perikaronarit kyuretaj':100000,'detskiy udaleniya':100000}
+};
+const constructionPrices={'metallokeramika':600000,'fulsirkon':1200000,'sirkon naneseniya':1200000,'shtampovka titan':200000,'shtampovka supergold':250000,'litoy titan':250000,'litoy supergold':300000,'oltin':1500000,'vremenniy pmma':100000,'vremenniy trantemp':100000};
+function priceOptions(prices,placeholder){
+ return [new Option(ui(placeholder),''),...Object.entries(prices).map(([key,value])=>new Option(ui(key)+(staffRole==='admin'||staffRole==='doctor'?' · '+format(value)+' so‘m':''),key))];
+}
+function updateConstructionFields(){
+ const host=el('constructionFields'), active=treatment.elements.kind.value==='Ortopediya';host.hidden=!active;
+ for(const row of [...host.children])if(!picked.has(row.dataset.tooth))row.remove();
+ for(const tooth of [...picked].sort()){
+   let row=host.querySelector('[data-tooth="'+tooth+'"]');
+   if(!row){
+     row=document.createElement('label');row.dataset.tooth=tooth;
+     const select=document.createElement('select');select.name='construction'+tooth;select.required=true;
+     select.replaceChildren(...priceOptions(constructionPrices,'Konstruksiyani tanlang'));
+     row.append('Konstruksiya · '+tooth,select);host.append(row);
+   }
+   row.lastElementChild.disabled=!active;
+ }
+}
+function toothPlanCost(kind,plan){
+ const options=procedurePrices[kind]||{},procedures=new Set(String(plan||'').toLowerCase().split(/[,;\n]/).map(x=>x.trim().replace(/^vp dentin$/,'vp dent')));
+ return [...procedures].reduce((sum,key)=>sum+(Object.hasOwn(options,key)?options[key]:0),0);
+}
+function updateToothDetails(kind){
+ const host=el('toothDetailsFields'), active=['Terapiya','Xirurgiya'].includes(kind);
+ host.hidden=!active;
+ if(host.dataset.kind!==kind){host.replaceChildren();host.dataset.kind=kind;}
+ if(!active)return;
+ if(!picked.size){host.replaceChildren();return;}
+ for(const row of [...host.children])if(row.dataset.tooth&&!picked.has(row.dataset.tooth))row.remove();
+ for(const tooth of [...picked].sort()){
+   if(host.querySelector('[data-tooth="'+tooth+'"]'))continue;
+   const fieldset=document.createElement('fieldset');fieldset.dataset.tooth=tooth;fieldset.className='tooth-detail';
+   const legend=document.createElement('legend');legend.textContent='Tish '+tooth;fieldset.append(legend);
+   const complaint=document.createElement('textarea');complaint.dataset.field='complaint';complaint.rows=2;complaint.maxLength=4000;
+   const plan=document.createElement('textarea');plan.dataset.field='plan';plan.rows=2;plan.maxLength=4000;
+   const preset=document.createElement('select');preset.replaceChildren(...priceOptions(procedurePrices[kind],'Tanlang va rejaga qo‘shing'));
+   for(const [title,field] of [['Shikoyati',complaint],['Davolash rejasi',plan],['Reja variantlari',preset]]){const label=document.createElement('label');label.append(ui(title),field);fieldset.append(label);}
+   const subtotal=document.createElement('p');subtotal.className='tooth-subtotal';subtotal.textContent='Tish narxi: 0 so‘m';fieldset.append(subtotal);
+   preset.onchange=()=>{const value=preset.value;const existing=plan.value.toLowerCase().split(/[,;\n]/).map(x=>x.trim());if(value&&!existing.includes(value))plan.value=[plan.value.trim(),value].filter(Boolean).join(', ');preset.value='';updatePricing(kind);};
+   host.append(fieldset);
+ }
+}
+function collectToothDetails(){
+ return Object.fromEntries([...el('toothDetailsFields').querySelectorAll('[data-tooth]')].map(row=>[row.dataset.tooth,{complaint:row.querySelector('[data-field="complaint"]').value.trim(),plan:row.querySelector('[data-field="plan"]').value.trim()}]));
+}
+function updatePricing(kind){
+ let total=0;
+ if(kind==='Implantatsiya')total=picked.size*SM40.implant();
+ else if(kind==='Ortopediya')for(const tooth of picked)total+=constructionPrices[treatment.elements['construction'+tooth]?.value]||0;
+ else if(['Terapiya','Xirurgiya'].includes(kind)){
+   for(const row of el('toothDetailsFields').querySelectorAll('[data-tooth]')){
+     const sub=toothPlanCost(kind,row.querySelector('[data-field="plan"]').value);total+=sub;row.querySelector('.tooth-subtotal').textContent='Tish narxi: '+format(sub)+' so‘m';
+   }
+ }
+ treatment.elements.cost.value=total;
+}
+function updateImplantSizes(){
+ const host=el('implantSizes');
+ const isImplant=treatment.elements.kind.value==='Implantatsiya';
+ host.hidden=!isImplant;
+ for(const row of [...host.children])if(!picked.has(row.dataset.tooth))row.remove();
+ for(const tooth of [...picked].sort()){
+   let row=host.querySelector('[data-tooth="'+tooth+'"]');
+   if(!row){
+     row=document.createElement('label');row.dataset.tooth=tooth;
+     const field=document.createElement('input');
+     field.name='implantSize'+tooth;field.placeholder='4,5-8,5';field.required=true;
+     field.pattern='[0-9]+,[0-9]+-[0-9]+,[0-9]+';field.inputMode='decimal';field.addEventListener('input',()=>{let value=field.value.replace(/[^0-9,-]/g,'');if(!value.includes('-'))value=value.replace(/^([0-9]+,[0-9])([0-9][0-9,]*)$/,'$1-$2');field.value=value});
+     field.title='Vergul bilan yozilgan ikkita o‘lcham, masalan 4,5-8,5';
+     row.append('Implant o‘lchami · '+tooth,field);host.append(row);
+   }
+   row.lastElementChild.disabled=!isImplant;
+ }
+}
+treatment.oninput=visitFields;
+treatment.elements.kind.onchange=visitFields;
+function visitDefaults(){treatment.elements.impression.value=date(today);treatment.elements.paymentDate.value=date(today)}
+visitDefaults();
+function openOrtho(record){
+ const dialog=el('orthoDialog'), form=el('orthoForm'), chart=el('orthoChart'), container=el('orthoConstruct');
+ form.reset();el('orthoStatus').textContent='';
+ el('orthoPatient').textContent=name(record.patient)+' · '+date(record.date);
+ const selectedTeeth=new Set(String(record.tooth||'').split(/\s+/).filter(Boolean));
+ const constructions={...record.constructions};
+ const original=JSON.stringify(record.constructions||{});
+ for(const t of selectedTeeth)if(!constructions[t])constructions[t]=record.work||'';
+ let photos=[...(record.photos||[])], busy=false;
+ for(const field of ['shade','lab','technical'])form.elements[field].value=record[field]||'';if(record.lab&&!['Texnik 1','Texnik 2'].includes(record.lab))form.elements.lab.value=''
+ function renderPhotos(){
+   const host=el('orthoPhotos'), downloads=el('orthoDownloads');host.replaceChildren();downloads.replaceChildren();
+   photos.forEach((photo,i)=>{const fig=document.createElement('figure'), img=document.createElement('img');img.src=photo.data;img.alt=photo.name;const remove=yearButton('O‘chirish',()=>{photos.splice(i,1);renderPhotos()});fig.append(img,remove);host.append(fig);const link=document.createElement('a');link.href=photo.data;link.download=photo.name;link.textContent='Rasm '+(i+1)+' ni yuklab olish';downloads.append(link)});
+ }
+ function cost(){return [...selectedTeeth].reduce((sum,t)=>sum+(constructionPrices[constructions[t]]||0),0)}
+ function render(){
+   chart.replaceChildren();container.replaceChildren();
+   OrthoChart.render(chart,selectedTeeth,t=>{if(selectedTeeth.has(t))selectedTeeth.delete(t);else selectedTeeth.add(t);render();});
+   el('orthoSelected').textContent=(""+ui("Tanlangan tishlar:")+" ")+([...selectedTeeth].sort().join(', ')||'—');
+   for(const t of [...selectedTeeth].sort()){
+     const label=document.createElement('label'), select=document.createElement('select');
+     select.required=true;select.replaceChildren(new Option((ui('Konstruksiyani tanlang')),''),...Object.keys(constructionPrices).map(v=>new Option(v,v)));
+     if(constructions[t]&&!Object.hasOwn(constructionPrices,constructions[t]))select.add(new Option(constructions[t],constructions[t]));
+     select.value=constructions[t]||'';select.onchange=()=>{constructions[t]=select.value};
+     label.append('Tish '+t,select);container.append(label);
+   }
+
+ }
+ el('orthoFiles').onchange=async e=>{
+   busy=true;
+   try{
+     for(const file of e.target.files){
+       if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>1000000||photos.length>=6){el('orthoStatus').textContent='6 tagacha rasm, har biri 1 MB gacha.';continue;}
+       const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});
+       photos.push({name:file.name,data});
+     }
+     renderPhotos();
+   }catch{el('orthoStatus').textContent='Rasmni o‘qib bo‘lmadi.'}finally{busy=false;e.target.value=''}
+ };
+ form.onsubmit=async e=>{
+   e.preventDefault();if(busy)return;if(!selectedTeeth.size){el('orthoStatus').textContent=(ui('Tishni tanlang.'));return}
+   const next=Object.fromEntries([...selectedTeeth].sort().map(t=>[t,constructions[t]]));
+   const before={...record};
+   Object.assign(record,{tooth:[...selectedTeeth].sort().join(' '),constructions:next,shade:form.elements.shade.value,lab:form.elements.lab.value,technical:form.elements.technical.value,photos});
+   if(JSON.stringify(next)!==original){if(Object.values(next).every(v=>Object.hasOwn(constructionPrices,v)))record.cost=cost();else {Object.assign(record,before);el('orthoStatus').textContent='Narx hisoblash uchun ro‘yxatdan konstruksiya tanlang.';return}}
+   if(!await save()){for(const k of Object.keys(record))delete record[k];Object.assign(record,before);el('orthoStatus').textContent='Saqlanmadi. Rasm hajmini kamaytiring.';return}
+   const patient=state.patients.find(p=>p.id===record.patient);
+   const status=el('orthoStatus'), button=form.querySelector('button.primary');
+   busy=true;button.disabled=true;status.textContent=(ui('PDF tayyorlanmoqda…'));
+   try{
+     const pdf=await makeOrthoPdf(record,name(record.patient),patient?.patientNumber,date(record.date));
+     const filename='Sodiq-Maxsum-ortopediya-'+(patient?.patientNumber||'bemor')+'-'+date(record.date)+'.pdf';
+     const href=URL.createObjectURL(pdf);
+     const download=document.createElement('a');download.href=href;download.download=filename;download.textContent=(ui('PDFni yuklab olish'));
+     const chat=document.createElement('a');chat.href='https://web.telegram.org/';chat.target='_blank';chat.rel='noopener noreferrer';chat.textContent='Telegramni ochish';
+     status.textContent='PDF '+record.lab+'ga @smdentallab_bot orqali yuborilmoqda…';
+     try{
+       const payload=new FormData();payload.append('document',pdf,filename);payload.append('technician',record.lab);
+       const response=await fetch('/api/technician/send',{method:'POST',body:payload});
+       const result=await response.json();
+       if(!response.ok||!result.ok)throw new Error(result.message||'Yuborilmadi.');
+       status.replaceChildren(document.createTextNode('PDF '+result.technician+'ga Telegram orqali yuborildi.'),document.createElement('br'),download);
+     }catch(error){
+       status.replaceChildren(document.createTextNode('Avtomatik yuborish tasdiqlanmadi. '+(error.message||'')+' PDFni saqlab, tanlangan texnikka qo‘lda yuborishingiz mumkin.'),document.createElement('br'),download);if(record.lab==='Texnik 1')status.append(document.createElement('br'),chat);
+     }
+     setTimeout(()=>URL.revokeObjectURL(href),600000);
+   }catch(error){status.textContent='Ish kartasi saqlandi, lekin PDF yaratilmadi. Qayta urinib ko‘ring.';}
+   finally{busy=false;button.disabled=false;refresh();}
+ };
+ el('orthoClose').onclick=()=>dialog.close();
+ render();renderPhotos();dialog.showModal();
+}
+treatment.onsubmit=async e=>{e.preventDefault();visitFields();const r=collect(treatment);if(!r)return;r.doctor=staffRole==='doctor'?staffUsername:el('treatmentDoctor').value;if(!r.doctor){el('visitStatus').textContent=(ui('Vrachni tanlang.'));return;}r.doctorSource='assigned';if(staffRole==='doctor'){delete r.paid;delete r.paymentDate;}if(!picked.size){el('visitStatus').textContent='Tish formulasidan kamida bitta tishni tanlang.';return}if(['Terapiya','Xirurgiya'].includes(r.kind))r.toothDetails=collectToothDetails();
+if(r.kind==='Ortopediya'){
+ r.date=r.impression;r.constructions=Object.fromEntries([...picked].sort().map(tooth=>[tooth,r['construction'+tooth]]));
+ for(const tooth of picked)delete r['construction'+tooth];
+}if(r.kind==='Implantatsiya'){
+ r.implantSizes=Object.fromEntries([...picked].sort().map(tooth=>[tooth,r['implantSize'+tooth]]));
+ for(const tooth of picked)delete r['implantSize'+tooth];
+}state.records.unshift(r);const stored=await save();if(!stored){state.records=state.records.filter(item=>item!==r);return;}treatment.reset();syncDoctor();if(staffRole==='admin')el('treatmentDoctor').value=r.doctor;visitDefaults();treatment.elements.patient.value=r.patient;treatment.elements.kind.value=r.kind;treatment.elements.date.value=date(today);picked.clear();showTeeth();visitFields();refresh();el('visitStatus').textContent=stored?(ui('Tashrif tarixga qo‘shildi.')):'Tashrif faqat joriy oynada saqlandi.';if(stored&&r.kind==='Ortopediya'){lastSavedOrtho=r;el('visitStatus').textContent='Tashrif saqlandi. Texnikka jo‘natish tugmasidan ish kartasini oching.'}else lastSavedOrtho=null};
+el('sendToTech').onclick=()=>{
+ const patient=treatment.elements.patient.value;
+ if(!patient){el('visitStatus').textContent=(ui('Bemorni tanlang.'));return}
+ if(picked.size){el('visitStatus').textContent='Avval davolash yozuvini saqlang.';return}
+ const record=lastSavedOrtho&&lastSavedOrtho.patient===patient&&state.records.includes(lastSavedOrtho)?lastSavedOrtho:state.records.find(r=>r.patient===patient&&r.kind==='Ortopediya');
+ if(!record){el('visitStatus').textContent='Avval ortopediya yozuvini saqlang.';return}
+ openOrtho(record);
+};
+el('new').onclick=()=>{load(null);card.elements.name.focus()};el('search').oninput=rows;el('debts').onchange=rows;el('day').onchange=refresh;
+el('clearBooking').onclick=()=>{booking.reset();booking.elements.date.value=date(today);booking.elements.patient.focus()};
+el('clearTreatment').onclick=()=>{lastSavedOrtho=null;treatment.reset();syncDoctor();picked.clear();visitDefaults();treatment.elements.date.value=date(today);showTeeth();el('visitStatus').textContent='';treatment.elements.patient.focus()};
+function show(page){
+ if(!allowed(page))page='registration';
+ for(const id of ['registration','patients','calendar','dental','payments','expenses','reports','profile','settings'])el(id).hidden=id!==page;
+ for(const b of document.querySelectorAll('[data-tab]')){b.hidden=!allowed(b.dataset.tab);const active=b.dataset.tab===page||(page==='profile'&&b.dataset.tab==='patients');b.classList.toggle('active',active);b.setAttribute('aria-pressed',active)}
+}
+async function telegramCall(path,options={}){
+ const response=await fetch(path,{credentials:'same-origin',...options,headers:{...(options.body?{'Content-Type':'application/json'}:{}),...(options.headers||{})}});
+ let body={};try{body=await response.json()}catch{}
+ if(!response.ok)throw new Error(SMSettings.text(body.message||'So‘rovni bajarib bo‘lmadi.'));
+ return body;
+}
+let patientPolling=false,patientTimer=null;
+function stopPatientPolling(){patientPolling=false;clearTimeout(patientTimer);patientTimer=null;}
+async function pollPatientBot(){
+ if(!patientPolling)return;
+ try{
+   const data=await telegramCall('/api/telegram/poll',{method:'POST'});
+   if(!data.ok)throw new Error(data.message||'So‘rovlarni olib bo‘lmadi.');
+   el('telegramStatus').textContent='So‘rovlar qabul qilinmoqda (dastur ochiq turganda)';
+   if(data.processed&&!el('telegram').hidden)await loadTelegramRequests();
+ }catch(error){el('telegramStatus').textContent='Bot aloqasi: '+error.message;el('telegramSetup').hidden=false;}
+ finally{if(patientPolling)patientTimer=setTimeout(pollPatientBot,3500);}
+}
+function startPatientPolling(){if(staffRole!=='admin'||patientPolling)return;patientPolling=true;pollPatientBot();}
+async function telegramStatus(){
+ const status=el('telegramStatus'),button=el('telegramSetup');
+ try{
+   let data=await telegramCall('/api/telegram/status');
+   if(data.mode==='site_webhook'){
+     status.textContent='Yopiq saytda so‘rovlarni olish usuli yangilanmoqda…';button.disabled=true;
+     await telegramCall('/api/telegram/setup',{method:'POST'});
+     data=await telegramCall('/api/telegram/status');
+   }
+   if(data.mode==='polling'&&data.configured){button.hidden=true;status.textContent='Bot: @'+data.bot+' · So‘rovlarni tekshirish boshlanmoqda…';startPatientPolling();}
+   else {stopPatientPolling();status.textContent='Botni ulash kerak. Boshqa webhook mavjud bo‘lsa, avval uni tekshiring.';button.hidden=false;}
+ }catch(error){stopPatientPolling();status.textContent=error.message;button.hidden=false;}
+ finally{button.disabled=false;}
+}
+async function technicianStatus(setup=false){
+ const status=el('technicianStatus'),button=el('technicianSetup');
+ button.disabled=true;
+ try{
+   const data=await telegramCall('/api/technician/'+(setup?'setup':'status'),{method:setup?'POST':'GET'});
+   status.textContent='Bot: @'+data.bot+' · '+(!data.webhook_removed?'Avvalgi webhookni ajratish kerak':'PDF yuborish uchun sozlangan')+' · '+data.recipients.map(t=>t.name+': '+(t.ready?'chat tayyor':'botda Start bosishi kerak')).join(' · ');
+   button.hidden=data.webhook_removed&&data.recipients.every(t=>t.ready);
+ }catch(error){status.textContent=error.message;button.hidden=false;}
+ finally{button.disabled=false;}
+}
+el('technicianSetup').onclick=()=>technicianStatus(true);
+async function loadTelegramRequests(){
+ const host=el('telegramRequests'),message=el('telegramMessage');
+ host.replaceChildren();message.textContent='So‘rovlar yuklanmoqda…';
+ try{
+   const data=await telegramCall('/api/telegram/requests');
+   message.textContent=data.requests.length?(""+ui("Jami:")+" ")+data.requests.length:'Yangi so‘rov yo‘q.';
+   for(const item of data.requests){
+     const card=document.createElement('div');card.className='visit-entry';
+     const title=document.createElement('h3');title.textContent=item.name;card.append(title);
+     const info=document.createElement('p');info.textContent=item.phone+' · '+item.service+' · '+date(item.preferred_date)+' · '+item.preferred_time;card.append(info);
+     const stateLabel=document.createElement('small');stateLabel.textContent=item.status==='contacted'?'Klinika bog‘langan':'Yangi so‘rov';card.append(stateLabel);
+     const actions=document.createElement('div');actions.className='request-actions';
+     if(item.status!=='contacted'){
+       const contacted=yearButton('Bog‘landim',async()=>{contacted.disabled=true;try{await telegramCall('/api/telegram/requests/'+item.request_id,{method:'PATCH',body:JSON.stringify({status:'contacted'})});await loadTelegramRequests()}catch(error){contacted.disabled=false;message.textContent=error.message}});actions.append(contacted);
+     }
+     const doctorChoice=document.createElement('select');doctorChoice.setAttribute('aria-label','Qabul uchun vrach');doctorChoice.append(new Option((ui('Vrachni tanlang')),''),...doctorRoster.map(d=>new Option(d.name,d.username)));const demoDoctor=item.service.startsWith('Mini App · ')?item.service.slice(11).trim():'';if(demoDoctor){const preferred=doctorRoster.find(d=>d.name.toLowerCase().split(/\s+/).includes(demoDoctor.toLowerCase())||d.username.toLowerCase()===demoDoctor.toLowerCase());if(preferred)doctorChoice.value=preferred.username;}actions.append(doctorChoice);
+     const add=yearButton('Bemor va qabulga qo‘shish',async()=>{
+       if(!doctorChoice.value){message.textContent='Qabul uchun vrachni tanlang.';return;}add.disabled=true;const previous=structuredClone(state);
+       try{
+         const normalized=digits=>String(digits||'').replace(/\D/g,'').slice(-9);
+         let patient=demoDoctor?state.patients.find(p=>p.telegramRequestId===item.request_id):state.patients.find(p=>normalized(p.phone)===normalized(item.phone));
+         if(!patient){patient={id:crypto.randomUUID(),patientNumber:nextPatientNumber(),name:item.name,phone:item.phone,year:'',passport:'',address:'',telegramRequestId:item.request_id};state.patients.push(patient)}
+         const existing=state.bookings.find(a=>a.telegramRequestId===item.request_id);
+         if(!existing)state.bookings.push({patient:patient.id,doctor:doctorChoice.value,date:item.preferred_date,time:item.preferred_time,note:'Telegram · '+item.service,telegramRequestId:item.request_id});
+         if(!await save()){state=previous;throw new Error('Bemor/qabul brauzerga saqlanmadi.');}
+         refresh();
+         await telegramCall('/api/telegram/requests/'+item.request_id,{method:'PATCH',body:JSON.stringify({status:'imported'})});
+         message.textContent='Bemor va qabul yozuvi dasturga qo‘shildi.';await loadTelegramRequests();
+       }catch(error){
+         if(!state.bookings.some(a=>a.telegramRequestId===item.request_id)){state=previous;refresh();}
+         add.disabled=false;message.textContent=error.message+' Agar yozuv qo‘shilgan bo‘lsa, ikkinchi marta bosish takroriy qabul yaratmaydi.';
+       }
+     });actions.append(add);
+     const cancel=yearButton('Yopish',async()=>{cancel.disabled=true;try{await telegramCall('/api/telegram/requests/'+item.request_id,{method:'PATCH',body:JSON.stringify({status:'cancelled'})});await loadTelegramRequests()}catch(error){cancel.disabled=false;message.textContent=error.message}});actions.append(cancel);
+     card.append(actions);host.append(card);
+   }
+ }catch(error){message.textContent=error.message;}
+}
+el('refreshTelegram').onclick=loadTelegramRequests;
+el('telegramSetup').onclick=async()=>{
+ const button=el('telegramSetup');button.disabled=true;stopPatientPolling();el('telegramStatus').textContent='Bot ulanmoqda…';
+ try{await telegramCall('/api/telegram/setup',{method:'POST'});await telegramStatus();}
+ catch(error){el('telegramStatus').textContent=error.message;}
+ finally{button.disabled=false;}
+};
+window.addEventListener('pagehide',stopPatientPolling);
+window.addEventListener('pageshow',e=>{if(e.persisted&&staffRole==='admin')telegramStatus();});
+function details(id,fields){const host=el(id);host.replaceChildren();for(const [label,value,style] of fields){const p=document.createElement('p'),b=document.createElement('strong');if(style)p.className=style;b.textContent=style==='tooth-heading'?label:ui(label)+' · ';p.append(b);if(style!=='tooth-heading')p.append(value==null||value===''?'—':String(value));host.append(p)}}
+const visitEditDialog=document.createElement('dialog');
+visitEditDialog.id='visitEditDialog';
+document.body.append(visitEditDialog);
+
+async function saveHistoryVisit(visit,method,changes){
+ if(saving)return false;
+ saving=true;
+ try{
+   const result=await telegramCall('/api/staff/treatment-history',{
+     method,body:JSON.stringify({id:visit.id,patient:visit.patient,version:revision,changes})
+   });
+   state=result.state;revision=result.version;normalizeState();
+   if(visitEditDialog.open)visitEditDialog.close();
+   refresh();route(false);
+   return true;
+ }finally{saving=false;}
+}
+function editHistoryVisit(visit){
+ const title=document.createElement('h2'),form=document.createElement('form');
+ const mapped=document.createElement('div'), status=document.createElement('output');
+ const fields=new Map();
+ title.textContent=ui('Kasallik tarixini tahrirlash');
+ status.setAttribute('aria-live','polite');
+ function field(host,label,value,kind='text'){
+   const row=document.createElement('label');
+   const input=document.createElement(kind==='textarea'?'textarea':kind==='construction'?'select':'input');
+   if(kind==='construction'){
+     input.replaceChildren(...priceOptions(constructionPrices,'Konstruksiyani tanlang'));
+     if(value&&!Object.hasOwn(constructionPrices,value))input.add(new Option(value,value));
+   }else if(kind==='textarea'){
+     input.rows=3;input.maxLength=4000;
+   }else if(kind==='date'){
+     input.placeholder=ui('kk.oo.yyyy');
+     attachCalendar(input);
+   }else input.maxLength=kind==='tooth'?100:4000;
+   input.value=kind==='date'?value?date(value):'':value||'';
+   row.append(ui(label),input);host.append(row);
+   return input;
+ }
+ const add=(key,label,kind)=>fields.set(key,{kind,input:field(form,label,visit[key],kind)});
+ add('date','Davolangan sana','date');
+ if(visit.kind==='Ortopediya')add('impression','Qolip olingan sana','date');
+ add('tooth','Tish raqami','tooth');
+ if(!visit.toothDetails){
+   add('complaint','Shikoyati','textarea');
+   add('plan','Davolash rejasi','textarea');
+ }
+ if(visit.kind==='Implantatsiya')add('brand','Implant firmasi');
+ if(visit.work&&!visit.constructions&&!visit.implantSizes){
+   add('work',visit.kind==='Implantatsiya'?'Implant o‘lchami':'Konstruksiya');
+ }
+ add('note','Izoh','textarea');
+ form.append(mapped);
+ const mapKey=['toothDetails','constructions','implantSizes'].find(key=>visit[key]);
+ const toothField=fields.get('tooth').input;
+ const draft=structuredClone(visit[mapKey]||{});
+ let rows=new Map();
+ function retainRows(){
+   for(const [tooth,controls] of rows){
+     draft[tooth]=mapKey==='toothDetails'
+       ? {complaint:controls.complaint.value,plan:controls.plan.value}
+       : controls.value;
+   }
+ }
+ function showHistoryTeeth(){
+   retainRows();rows=new Map();mapped.replaceChildren();
+   if(!mapKey)return;
+   const ids=[...new Set(toothField.value.trim().split(/[\s,]+/).filter(t=>/^[1-4][1-8]$/.test(t)))];
+   for(const tooth of ids){
+     const box=document.createElement('fieldset'),legend=document.createElement('legend');
+     legend.textContent=ui('Tish raqami')+' '+tooth;box.append(legend);mapped.append(box);
+     const existing=draft[tooth];
+     if(mapKey==='toothDetails')rows.set(tooth,{
+       complaint:field(box,'Shikoyati',existing?.complaint,'textarea'),
+       plan:field(box,'Davolash rejasi',existing?.plan,'textarea')
+     });
+     else rows.set(tooth,field(box,mapKey==='constructions'?'Konstruksiya':'Implant o‘lchami',existing,mapKey==='constructions'?'construction':'text'));
+   }
+ }
+ toothField.onchange=showHistoryTeeth;
+ showHistoryTeeth();
+ const controls=document.createElement('div'), submit=document.createElement('button');
+ controls.className='form-actions';submit.className='primary';submit.textContent=ui('Saqlash');
+ controls.append(submit,yearButton('Bekor qilish',()=>visitEditDialog.close()));form.append(controls,status);
+ form.onsubmit=async event=>{
+   event.preventDefault();
+   const changes={};
+   for(const [key,{kind,input}] of fields){
+     const raw=input.value.trim();
+     const value=kind==='date'?iso(raw):kind==='tooth'?raw.replace(/[\s,]+/g,' '):raw;
+     if(kind==='date'&&raw&&!value){status.textContent=ui('Haqiqiy sanani kk.oo.yyyy shaklida kiriting.');return;}
+     if(value!==(visit[key]||''))changes[key]=value;
+   }
+   if(mapKey){
+     showHistoryTeeth();retainRows();
+     const values=Object.fromEntries([...rows.keys()].map(tooth=>[tooth,draft[tooth]]));
+     const old=visit[mapKey];
+     if(Object.keys(values).length!==Object.keys(old).length||Object.keys(values).some(tooth=>{
+       if(mapKey!=='toothDetails')return values[tooth]!==old[tooth];
+       return values[tooth].complaint!==(old[tooth]?.complaint||'')||values[tooth].plan!==(old[tooth]?.plan||'');
+     }))changes[mapKey]=values;
+   }
+   if(!Object.keys(changes).length){visitEditDialog.close();return;}
+   submit.disabled=true;status.textContent='';
+   try{await saveHistoryVisit(visit,'PATCH',changes);}
+   catch(error){status.textContent=error.message;}
+   finally{submit.disabled=false;}
+ };
+ visitEditDialog.replaceChildren(title,form);visitEditDialog.showModal();
+}
+
+function historyVisitControls(panel,visit){
+ if(staffRole!=='admin'&&(staffRole!=='doctor'||visit.doctor!==staffUsername))return;
+ const tools=document.createElement('div');
+ tools.className='visit-controls';
+ tools.append(yearButton('Tahrirlash',()=>editHistoryVisit(visit)));
+ if(staffRole==='admin'){
+   const button=yearButton('Davolash yozuvini o‘chirish',async()=>{
+     if(saving||!confirm(ui(number(visit.paid)||visit.payments?.length
+       ? 'Ushbu davolash yozuvi va unga tegishli to‘lovlar o‘chirilsinmi?'
+       : 'Ushbu davolash yozuvi o‘chirilsinmi?')))return;
+     button.disabled=true;
+     try{await saveHistoryVisit(visit,'DELETE');}
+     catch(error){alert(error.message);}
+     finally{button.disabled=false;}
+   });
+   button.classList.add('delete-patient');
+   tools.append(button);
+ }
+ panel.append(tools);
+}
+
+function visitActions(panel,visit){
+ const payments=[...(visit.payments||[])];
+ if(!canFinance())payments.length=0;
+ if(canFinance()&&number(visit.paid))payments.unshift({amount:visit.paid,date:visit.paymentDate});
+ for(const p of payments){
+   const line=document.createElement('p');
+   line.textContent=(p.date?date(p.date):(ui('Sana qayd qilinmagan')))+' · '+format(p.amount)+' so‘m';
+   panel.append(line);
+ }
+ function editor(summary, fields, submit){
+   const inline=summary==='Taqilgan sana', box=document.createElement(inline?'div':'details'), form=document.createElement('form');
+   if(!inline){const title=document.createElement('summary');title.textContent=ui(summary);box.append(title)}box.append(form);
+   const inputs=fields.map(([label,type,value,min,required])=>{
+     const row=document.createElement('label'), input=document.createElement('input');
+     row.append(ui(label),input);input.type=type==='date'?'text':type;input.value=type==='date'&&value?date(value):value;input.required=required;if(type==='date')attachCalendar(input);
+     if(min!=null)input.min=min;form.append(row);return input;
+   });
+   const button=document.createElement('button');button.textContent=(ui('Saqlash'));if(!inline)form.append(button);
+   form.onsubmit=async e=>{e.preventDefault();if(inputs.some(i=>i.required&&i.hasAttribute('data-date')&&!iso(i.value))){alert((ui('Sanani tanlang.')));return}submit(...inputs.map(i=>i.hasAttribute('data-date')?iso(i.value):i.value));if(!await save())await reloadClinic();refresh();route(false)};
+   if(inline)inputs[0].onchange=()=>form.requestSubmit();
+   panel.append(box);
+ }
+ if(staffRole!=='registrar'&&visit.kind==='Ortopediya')editor('Taqilgan sana',[['Taqilgan sana','date',visit.fitted||'',null,false]],value=>visit.fitted=value);
+ if(canFinance())editor('To‘lov qo‘shish',[['Summa (so‘m)','number','',1,true],['To‘lov sanasi','date',today,null,true]],(amount,day)=>{(visit.payments??=[]).push({amount:Number(amount),date:day})});
+}
+function route(scroll=true){
+ if(!staffRole)return;const path=location.hash.slice(1);
+ if(!path.startsWith('bemor/')){
+   const page=path==='staffAccounts'||path.startsWith('settings')?'settings':
+     ['registration','calendar','dental','payments','expenses','reports'].includes(path)?path:'patients';
+   show(page);
+   if(page==='dental')SM40.load().then(()=>visitFields()).catch(e=>el('visitStatus').textContent=e.message);if(page==='settings')SMSettings.open(path==='staffAccounts'?'accounts':path.split('/')[1]);
+   return;
+ }
+ if(!allowed('profile')){show('registration');return;}
+ const p=state.patients.find(x=>'bemor/'+encodeURIComponent(x.id)===path);
+ if(!p){show('patients');return}
+ show('profile');SM40.profile(p).catch(e=>el('card40').textContent=e.message);el('profileName').textContent=p.name;const photo=el('profilePhoto');photo.hidden=!p.photo;if(p.photo)photo.src=p.photo;else photo.removeAttribute('src');el('profileHistoryTitle').textContent=staffRole==='registrar'?(ui('Davolash to‘lovlari')):(ui('Kasallik tarixi'));
+ details('profileInfo',[['ID',p.patientNumber],['Tug‘ilgan yili',p.year],['Telefon',p.phone],['Passport',p.passport],['Manzil',p.address]]);
+ const visits=[...state.records.filter(r=>r.patient===p.id),...state.attendance.filter(a=>a.patient===p.id).map(a=>({...a,kind:'Qabulga kelmadi'}))];
+ visits.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ list('profileBookings',visits.filter(v=>v.date).map(v=>date(v.date)));
+ const history=el('history');history.replaceChildren();
+ if(!visits.length)history.textContent=(ui('Davolash yozuvlari hali yo‘q.'));
+ for(const [index,v] of visits.entries()){
+   const panel=document.createElement('div'), title=document.createElement('h3'), fields=document.createElement('div');
+   panel.className='visit-entry';title.textContent=date(v.date)+' · '+ui(v.kind);
+   fields.id='visit-detail-'+index;panel.append(title,fields);history.append(panel);if(v.kind==='Qabulga kelmadi')continue;
+   const rows=[['Vrach',doctorDisplay(v)]];
+   if(staffRole!=='registrar'){if(v.toothDetails)rows.push(...toothDetailRows(v));else if(v.complaint||v.plan||!['Ortopediya','Implantatsiya'].includes(v.kind))rows.push(['Shikoyati',v.complaint],['Davolash rejasi',v.plan]);if(v.brand)rows.push(['Implant turi',v.brand]);
+   if(v.tooth)rows.push(['Tish raqami',v.tooth]);
+   if(v.implantSizes)for(const [tooth,size] of Object.entries(v.implantSizes))rows.push(['Implant o‘lchami · '+tooth,size]);
+   if(v.note)rows.push(['Izoh',v.note]);
+   if(v.constructions)for(const [tooth,construction] of Object.entries(v.constructions))rows.push(['Konstruksiya · '+tooth,construction]);
+   if(v.work)rows.push([v.kind==='Implantatsiya'?'Implant o‘lchami':'Konstruksiya',v.work]);
+   if(v.kind==='Ortopediya')rows.push(['Qolip olingan sana',date(v.impression)]);
+   
+   if(v.shade)rows.push(['Tish rangi',v.shade]);if(v.kind==='Ortopediya')rows.push(['Texnik',v.lab||'Belgilanmagan']);if(v.technical)rows.push(['Texnik ma’lumotlar',v.technical]);}
+   rows.push(['Narx',format(v.cost)+' so‘m']);if(canFinance())rows.push(['To‘langan',format(paidTotal(v))+' so‘m'],['Qarz',format(balance(v))+' so‘m']);
+   details(fields.id,rows);if(staffRole==='doctor'){const priceLine=[...fields.children].find(e=>e.querySelector('strong')?.textContent.startsWith('Narx'));if(priceLine)priceLine.append(document.createTextNode('  '),paymentBadge(v));}
+   if(staffRole!=='registrar'&&v.kind==='Ortopediya'){
+     panel.append(yearButton('Ortopediya ish kartasi',()=>openOrtho(v)));
+     for(const photo of v.photos||[]){const img=document.createElement('img');img.src=photo.data;img.alt=photo.name;img.style.cssText='width:120px;height:90px;object-fit:contain;margin:8px';panel.append(img)}
+   }
+   historyVisitControls(panel,v);
+   visitActions(panel,v);
+ }
+ el('deletePatient').hidden=staffRole!=='admin';el('editCard').hidden=staffRole!=='admin';
+ el('deletePatient').onclick=()=>{
+   const dialog=el('deletePatientDialog');
+   el('deletePrompt').textContent=p.name+' — rostdan ham ma’lumotlarni o‘chirmoqchimisiz?';
+   dialog.returnValue='no';
+   dialog.onclose=async()=>{
+     if(dialog.returnValue!=='yes')return;
+     const previous=state;
+     state={...state,patients:state.patients.filter(x=>x.id!==p.id),bookings:state.bookings.filter(x=>x.patient!==p.id),records:state.records.filter(x=>x.patient!==p.id),attendance:state.attendance.filter(x=>x.patient!==p.id),lastPatientNumber:Math.max(state.lastPatientNumber||0,...state.patients.map(x=>Number(x.patientNumber)||0))};
+     if(!await save()){state=previous;alert('Ma’lumotlarni o‘chirib bo‘lmadi.');return}
+     if(selected===p.id)load(null);
+     refresh();location.hash='patients';show('patients');
+   };
+   dialog.showModal();
+ };
+ el('editCard').onclick=()=>{load(p);location.hash='registration';show('registration');window.scrollTo(0,0);card.elements.name.focus()};if(scroll)window.scrollTo(0,0);
+}
+
+for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{location.hash=b.dataset.tab;window.scrollTo(0,0)};
+window.addEventListener('hashchange',async()=>{if((staffRole==='registrar'||staffRole==='doctor')&&!saving){el('clinicMain').inert=true;try{await reloadClinic();refresh();}catch(error){alert(error.message);}finally{el('clinicMain').inert=false;}}route();});
+for(const f of [booking,treatment])f.elements.date.value=date(today);showTeeth();visitFields();load(null);
+async function reloadClinic(){const result=await telegramCall('/api/staff/state');state=result.state;revision=result.version;doctorRoster=result.doctors||[];normalizeState();syncDoctor();}
+let syncingPatientList=false;
+function patientListIdle(){
+ return SMSettings.isShared()&&staffRole&&revision&&!saving&&!document.hidden&&
+   !el('clinicMain').inert&&!el('patients').hidden&&!document.querySelector('dialog[open]');
+}
+async function syncSharedPatients(){
+ if(syncingPatientList||!patientListIdle())return;
+ syncingPatientList=true;
+ const before=revision;
+ try{
+  const latest=await telegramCall('/api/staff/state-version');
+  if(latest.version===before||revision!==before||!patientListIdle())return;
+  const result=await telegramCall('/api/staff/state');
+  if(revision!==before||!patientListIdle())return;
+  state=result.state;
+  revision=result.version;
+  doctorRoster=result.doctors||[];
+  normalizeState();syncDoctor();refresh();
+ }catch{
+  // The next interval checks again when the connection returns.
+ }finally{syncingPatientList=false;}
+}
+setInterval(syncSharedPatients,6000);
+document.addEventListener('visibilitychange',syncSharedPatients);
+function renderStaffLanguage(user){
+ el('staffIdentity').textContent=user.username+' · '+ui(roleNames[user.role]);
+ if(user.role==='doctor'){
+   document.querySelector('#patients h2').textContent=ui('Mening bemorlarim');
+   document.querySelector('#calendar article:nth-of-type(2) h2').textContent=ui('Mening qabullarim');
+ }
+}
+async function startStaff(user){
+ staffRole=user.role;staffUsername=user.staff_key||user.username;await SMSettings.init(user);await reloadClinic();await SM40.load();
+ if(!revision){
+   if(staffRole!=='admin')throw Error('Avval administrator dasturga kirishi kerak.');
+   let legacy=null;try{legacy=JSON.parse(localStorage.getItem(key));}catch{}
+   state=SMSettings.isShared()?{patients:[],bookings:[],records:[],expenses:[],attendance:[]}:legacy&&Array.isArray(legacy.patients)?legacy:{patients:seed.map(([name,year,paid,debt],id)=>({id:String(id),name,year,paid,debt,date:today})),bookings:[],records:[],expenses:[],attendance:[]};
+   normalizeState();if(!await save())throw Error('Dastlabki ma’lumotlar bazaga saqlanmadi. Qayta urinib ko‘ring.');
+   try{localStorage.removeItem(key)}catch{}
+ }
+ renderStaffLanguage(user);el('refreshFinance').hidden=staffRole==='admin';el('bookingPanel').hidden=staffRole==='doctor';if(staffRole==='registrar')el('paymentList').before(el('unpaidPanel'));
+ el('debts').closest('label').hidden=!canFinance();el('debts').checked=false;
+ treatment.elements.paid.closest('label').hidden=staffRole!=='admin';treatment.elements.cost.closest('label').hidden=staffRole==='registrar';
+ el('visitDebt').closest('label').hidden=staffRole!=='admin';
+ for(const select of el('constructionFields').querySelectorAll('select'))select.replaceChildren(...priceOptions(constructionPrices,'Konstruksiyani tanlang'));visitFields();
+ el('staffLogin').hidden=true;el('clinicMain').hidden=false;
+ el('patientDemoNote').hidden=SMSettings.isShared();
+ el('sharedPatientNote').hidden=!SMSettings.isShared();
+ refresh();route();if(staffRole==='admin')telegramStatus();
+}
+const loginForm=el('loginForm');
+loginForm.onsubmit=async e=>{e.preventDefault();const btn=loginForm.querySelector('button');btn.disabled=true;el('loginStatus').textContent=(ui('Tekshirilmoqda…'));
+ try{const user=await telegramCall('/api/staff/login',{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(loginForm)))});loginForm.reset();await startStaff(user);}
+ catch(error){staffRole=null;el('loginStatus').textContent=error.message;}finally{btn.disabled=false;}};
+el('refreshFinance').onclick=async()=>{if(saving)return;el('clinicMain').inert=true;try{await reloadClinic();refresh();route(false);}catch(error){alert(error.message);}finally{el('clinicMain').inert=false;}};
+el('staffLogout').onclick=async()=>{stopPatientPolling();try{await telegramCall('/api/staff/logout',{method:'POST'});location.reload()}catch(error){alert(error.message)}};
+function resetAccountForm(){
+ const form=el('accountForm');form.reset();form.elements.originalUsername.value='';form.elements.password.required=true;el('accountTitle').textContent=(ui('Xodim yaratish'));el('cancelAccountEdit').hidden=true;
+}
+function editAccount(user){
+ const form=el('accountForm');form.elements.originalUsername.value=user.username;form.elements.username.value=user.username;form.elements.role.value=user.role;form.elements.password.value='';form.elements.password.required=false;
+ el('accountTitle').textContent=user.staff_key.toUpperCase()+' · '+ui('Tahrirlash');el('cancelAccountEdit').hidden=false;el('accountStatus').textContent='';form.elements.username.focus();
+}
+el('cancelAccountEdit').onclick=()=>{resetAccountForm();el('accountStatus').textContent='';};
+async function loadAccounts(){
+ try{
+   const result=await telegramCall('/api/staff/accounts'),host=el('accountList');host.replaceChildren();
+   for(const u of result.users){u.staff_key??=u.username;const li=document.createElement('li'),body=document.createElement('div'),title=document.createElement('strong'),meta=document.createElement('small');
+     title.textContent=u.staff_key.toUpperCase()+' · '+ui(roleNames[u.role]);meta.textContent=ui('Login')+': '+u.username;body.append(title,meta);li.append(body,yearButton('Tahrirlash',()=>editAccount(u)));host.append(li);}
+ }catch(error){el('accountStatus').textContent=error.message;}
+}
+el('accountForm').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget,btn=form.querySelector('button');btn.disabled=true;try{const values=Object.fromEntries(new FormData(form));const result=await telegramCall('/api/staff/accounts',{method:'POST',body:JSON.stringify(values)});resetAccountForm();if(result.relogin){location.reload();return;}el('accountStatus').textContent=(ui('Xodim saqlandi.'));await loadAccounts();await reloadClinic();refresh();}catch(error){el('accountStatus').textContent=error.message}finally{btn.disabled=false}};
+(async()=>{try{const user=await telegramCall('/api/staff/me');await startStaff(user);}catch(error){staffRole=null;el('clinicMain').hidden=true;el('staffLogin').hidden=false;}})();
+</script></html>
