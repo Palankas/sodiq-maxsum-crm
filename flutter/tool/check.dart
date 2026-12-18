@@ -88,10 +88,10 @@ Future<void> main() async {
     await a.refresh();
     final v = a.copy();
     v['records'][0]['payments'] = [
-      {'date': '2026-12-15', 'amount': 10000},
+      {'date': '2026-12-15', 'amount': 10000, 'discount': 2000},
     ];
     await a.save(v);
-    if (debt(a.rows('records').single) != 140000) throw StateError('debt');
+    if (debt(a.rows('records').single) != 138000) throw StateError('debt');
     await a.revise(r, null);
     await a.call(
       '/api/staff/settings/appearance',

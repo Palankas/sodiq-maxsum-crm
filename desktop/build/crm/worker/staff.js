@@ -82,7 +82,7 @@ function doctorPatientIds(s,username,shared){
  for(const b of s.bookings)if(b.doctor===username)ids.add(b.patient);
  return ids;
 }
-function paymentStatus(r){const price=Math.max(0,Number(r.cost)||0),paid=(Number(r.paid)||0)+(r.payments||[]).reduce((sum,p)=>sum+(Number(p.amount)||0),0);return price===0&&paid===0?'free':paid>=price?'paid':paid>0?'partial':'unpaid';}
+function paymentStatus(r){const price=Math.max(0,Number(r.cost)||0),paid=(Number(r.paid)||0)+(r.payments||[]).reduce((sum,p)=>sum+(Number(p.amount)||0)+(Number(p.discount)||0),0);return price===0&&paid===0?'free':paid>=price?'paid':paid>0?'partial':'unpaid';}
 function roleView(s,role,username,shared){
  const view=basicView(s,role,username,shared);
  const ids=new Set(view.patients.map(p=>p.id));
@@ -122,8 +122,25 @@ function validBirthYear(value){
 }
 function validFinancialDate(value){return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value;}
 function validAmount(value){const n=Number(value);return Number.isSafeInteger(n)&&n>0;}
+function checkReceipts(old,record){
+ const before=old.payments||[],after=record.payments??[];
+ if(!Array.isArray(after)||after.length<before.length||JSON.stringify(after.slice(0,before.length))!==JSON.stringify(before))throw Error('changed receipts');
+ let due=Number(old.cost||0)-Number(old.paid||0)-before.reduce((s,p)=>s+Number(p.amount||0)+Number(p.discount||0),0);
+ for(const p of after.slice(before.length)){
+   const off=p.discount===undefined?0:p.discount;
+   if(!validFinancialDate(p.date)||!validAmount(p.amount)||!Number.isSafeInteger(off)||off<0||!Number.isSafeInteger(due)||Number(p.amount)+off>due)throw Error('invalid receipt');
+   due-=Number(p.amount)+off;
+ }
+}
 function combineClinic(current,submitted,role,username,shared){
- if(role==='admin'){delete submitted.recalls40;return {...submitted,extra40:structuredClone(current.extra40)};}
+ if(role==='admin'){
+ const byId=new Map(current.records.map(r=>[r.id,r]));
+ for(const r of submitted.records){
+   const old=byId.get(r.id);
+   if(old)checkReceipts(old,r);
+   else if(r.payments?.length&&current.records.length)throw Error('new receipt without visit');
+ }
+ delete submitted.recalls40;return {...submitted,extra40:structuredClone(current.extra40)};}
  const next=structuredClone(current), ids=new Set(current.patients.map(p=>p.id));
  const own=role==='doctor'?doctorPatientIds(current,username,shared):null;
  let max=Math.max(current.lastPatientNumber||0,...current.patients.map(p=>Number(p.patientNumber)||0));
@@ -145,10 +162,10 @@ function combineClinic(current,submitted,role,username,shared){
    for(const r of submitted.records){
      const old=records.get(r.id);if(!old||seen.has(r.id))throw Error('invalid receipt record');seen.add(r.id);
      const before=old.payments||[], after=r.payments??[];
-     if(!Array.isArray(after)||after.length<before.length||JSON.stringify(after.slice(0,before.length))!==JSON.stringify(before))throw Error('existing payment changed');
+     checkReceipts(old,r);
      for(const payment of after.slice(before.length)){
-       if(!payment||!validAmount(payment.amount)||!validFinancialDate(payment.date))throw Error('invalid payment');
-       (old.payments??=[]).push({amount:Number(payment.amount),date:payment.date});
+       
+       (old.payments??=[]).push({amount:Number(payment.amount),date:payment.date,...(payment.discount!==undefined?{discount:payment.discount}:{})});
      }
    }
    const expenses=new Set(next.expenses.map(e=>e.id));

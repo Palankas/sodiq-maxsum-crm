@@ -31,8 +31,8 @@ try {
     }
     if ($Address -notin $candidates) { throw 'Tanlangan manzil ushbu kompyuterning klinika tarmogiga tegishli emas.' }
 
-    $exe = Join-Path $PSScriptRoot 'sm_v40.exe'
-    if (!(Test-Path -LiteralPath $exe)) { throw 'sm_v40.exe topilmadi. ZIPni toliq chiqaring.' }
+    $exe = Join-Path $PSScriptRoot 'sm_v42.exe'
+    if (!(Test-Path -LiteralPath $exe)) { throw 'sm_v42.exe topilmadi. ZIPni toliq chiqaring.' }
     $rule = "Sodiq-Maxsum-LAN-$Address-$Port"
     if (!(Get-NetFirewallRule -Name $rule -Enabled True -ErrorAction SilentlyContinue)) {
         Write-Host 'Windows klinika tarmogiga ruxsat berish uchun administrator tasdigini soraydi.'

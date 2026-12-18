@@ -25,7 +25,15 @@ int paid(RowData r) =>
       0,
       (sum, p) => sum + amount(p['amount']),
     );
-int debt(RowData r) => max(0, amount(r['cost']) - paid(r));
+int discount41(RowData r) => (r['payments'] as List? ?? []).fold<int>(
+  0, (sum, p) => sum + amount(p['discount']),
+);
+int debt(RowData r) => max(0, amount(r['cost']) - paid(r) - discount41(r));
+bool matches41(RowData p, String text) {
+  String clean(String s) => s.toLowerCase().replaceAll(RegExp("[‘’'ʻʼ]"), '');
+  final value = clean("${p['name']} ${p['patientNumber']}");
+  return clean(text.trim()).split(RegExp(r'\s+')).every((word) => value.contains(word));
+}
 String money(int n) =>
     n.toString().replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => ' ');
 

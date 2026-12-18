@@ -61,5 +61,32 @@ const snapshot=(await a('state')).state;
 assert.equal(snapshot.records.find(x=>x.id==='second').cost,345000);
 assert.equal(snapshot.records.find(x=>x.id==='r').cost,123000);
 assert.equal(snapshot.recalls40[0].date,'2027-01-30');
+const regState=async()=>(await reg('state')).state;
+const target=s=>s.records.find(x=>x.id==='r');
+const charge=(amount,discount)=>({amount,discount,date:'2026-12-17'});
+for(const f of [a,reg]){
+ for(const bad of [charge(100,-1),charge(100,1.5),charge(103000,1),charge(0,123)]){
+  const state=(await f('state')).state;
+  target(state).payments=[bad];await f('state',{state},403,'PUT');
+ }
+}
+const first=await regState();
+target(first).payments=[charge(50000,10000)];
+await reg('state',{state:first},200,'PUT');
+const updated=(await a('state')).state;
+assert.equal(target(updated).payments[0].discount,10000);
+assert.equal(target((await d('state')).state).paymentStatus,'partial');
+target(updated).payments.push(charge(40000,3000));
+await save(updated);
+assert.equal(target((await d('state')).state).paymentStatus,'paid');
+assert.equal(target((await d('state')).state).payments,undefined);
+const final=await regState();
+assert.equal(target(final).payments.reduce((s,p)=>s+p.amount,0),90000);
+target(final).payments[0].discount=0;
+await reg('state',{state:final},403,'PUT');
+await reg('treatment-history',{patient:'p',id:'r'},403,'DELETE');
+await a('treatment-history',{patient:'p',id:'r'},200,'DELETE');
+assert(!target((await a('state')).state));
+console.log('PASS receipts, discounts, balance, delete');
 console.log('PASS catalog, pricing, roles, conflicts, card, attachments, privacy');
 }finally{proc.stdin.end();await once(proc,'exit');rmSync(dir,{recursive:true,force:true})}

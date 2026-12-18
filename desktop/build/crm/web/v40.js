@@ -26,7 +26,7 @@ const SM40=(()=>{
  editor.replaceChildren(node('h2',x.id?'Rejani tahrirlash':'Yangi davo rejasi'));
  const fields=line();editor.append(fields);
  const k=choose(fields,'Bo‘lim',kinds,x.kind),n=input(fields,'Davo rejasi',x.name),p=input(fields,'Narx (so‘m)',String(x.price??'')),on=choose(fields,'Holat',['Faol','Nofaol'],x.active===false?'Nofaol':'Faol');
- k.disabled=!!x.id;p.inputMode='numeric';n.maxLength=80;
+ n.dataset.hint='Davo rejasi nomini kiriting';p.dataset.hint='Narxni butun so‘mda kiriting';k.disabled=!!x.id;p.inputMode='numeric';n.maxLength=80;
  editor.append(line(act('Saqlash',async()=>{
  if(!/^\d+$/.test(p.value.trim())||!n.value.trim())throw Error('Nom va butun narxni kiriting.');
  await request('catalog',{version,id:x.id,kind:k.value,name:n.value.trim(),price:Number(p.value),active:on.value==='Faol'});
@@ -34,9 +34,13 @@ const SM40=(()=>{
  },'primary'),act('Yangi reja',()=>edit())));
  }
  edit();results.append(node('h2','Davo rejalari'));
- for(const k of kinds){results.append(node('h3',k));for(const x of list.filter(x=>x.kind===k))results.append(line(node('strong',x.name),node('span',money(x.price)),node('small',x.active?'Faol':'Nofaol'),act('Tahrirlash',()=>{edit(x);editor.scrollIntoView({block:'center'})})));}
+ for(const k of kinds){
+ const items=list.filter(x=>x.kind===k).sort((a,b)=>Number(b.active)-Number(a.active)||a.name.localeCompare(b.name,'uz',{numeric:true}));
+ const group=node('details',null,'group41');group.open=true;
+ group.append(node('summary',k+' · '+items.length));results.append(group);
+ if(!items.length)group.append(node('p','Bu bo‘limda reja yo‘q.'));
+ for(const x of items)group.append(line(node('strong',x.name),node('span',money(x.price)),node('small',x.active?'Faol':'Nofaol'),act('Tahrirlash',()=>{edit(x);editor.scrollIntoView({block:'center'})})));}
  }
- function plus(months){const d=new Date(today+'T12:00:00');const target=new Date(d.getFullYear(),d.getMonth()+months,1,12);target.setDate(Math.min(d.getDate(),new Date(target.getFullYear(),target.getMonth()+1,0).getDate()));return [target.getFullYear(),String(target.getMonth()+1).padStart(2,'0'),String(target.getDate()).padStart(2,'0')].join('-')}
  async function profile(p,tab='Umumiy'){
  const root=el('card40'),turn=++seq;root.replaceChildren(node('small','Yuklanmoqda…'));
  const path='card?patient='+encodeURIComponent(p.id);
@@ -57,9 +61,7 @@ const SM40=(()=>{
  const upcoming=state.bookings.filter(b=>b.patient===p.id&&b.date>=today).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
  if(!upcoming.length)panel.append(node('p','Navbat belgilanmagan'));
  for(const b of upcoming)panel.append(node('p',date(b.date)+' · '+b.time+' · '+b.doctor));
- if(!isDoctor())panel.append(act('Qabulga yozish',()=>{location.hash='calendar';booking.elements.patient.value=p.id;booking.elements.doctor.value=p.registeredDoctor||'';booking.elements.date.value=date(c.recall||today);booking.scrollIntoView()}));
- panel.append(node('h3','Nazorat qabuli · '+date(c.recall)));
- if(clinical)panel.append(line(...[3,6,12].map(m=>act(m+' oy · '+date(plus(m)),()=>save('recall',{date:plus(m)}))),act('Bekor qilish',()=>save('recall',{date:''}))));
+ if(!isDoctor())panel.append(act('Qabulga yozish',()=>{location.hash='calendar';booking.elements.patient.value=p.id;booking.elements.doctor.value=p.registeredDoctor||'';booking.elements.date.value=date(today);booking.scrollIntoView()}));
  }else if(name==='Anamnez'){
  const a=input(panel,'Allergiyalar',c.allergy,'textarea'),b=input(panel,'Surunkali kasalliklar',c.conditions,'textarea'),d=input(panel,'Dorilar',c.medications,'textarea');
  panel.append(act('Saqlash',()=>save('medical',{allergy:a.value,conditions:b.value,medications:d.value}),'primary'));
@@ -72,7 +74,7 @@ const SM40=(()=>{
  const all=[...new Set(rows.flatMap(x=>String(x.tooth||'').split(' ')).filter(Boolean))].sort();
  const t=choose(panel,'Tish',all),out=node('div');panel.append(out);t.onchange=()=>{out.replaceChildren();for(const v of rows.filter(x=>String(x.tooth||'').split(' ').includes(t.value)))out.append(node('p',[date(v.date),v.kind,v.toothDetails?.[t.value]?.plan||v.constructions?.[t.value]||v.brand||v.plan,v.note].filter(Boolean).join(' · ')))};t.onchange();
  }else if(name==='Moliya'){
- for(const [k,fn] of [['Jami',v=>number(v.cost)],['To‘langan',paidTotal],['Qarz',balance]])panel.append(line(node('strong',k),node('span',money(rows.reduce((a,b)=>a+fn(b),0)))));
+ for(const [k,fn] of [['Jami',v=>number(v.cost)],['To‘langan',paidTotal],['Chegirma',SM41.discount],['Qarz',balance]])panel.append(line(node('strong',k),node('span',money(rows.reduce((a,b)=>a+fn(b),0)))));
  for(const v of rows)panel.append(node('p',[date(v.date),v.kind,money(paidTotal(v))+' / '+money(v.cost)].join(' · ')));
  }else if(name==='O‘zgarishlar'){
  for(const e of c.log){const d=new Date(e.at);panel.append(node('p',d.toLocaleString('ru-RU')+' · '+e.by+' · '+e.action))}

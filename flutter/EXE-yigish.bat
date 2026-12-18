@@ -15,7 +15,7 @@ if errorlevel 1 goto failed
 call flutter build windows --release --no-pub
 if errorlevel 1 goto failed
 set "DEST=%CD%\build\windows\x64\runner\Release"
-for %%F in (sm_v40.exe flutter_windows.dll data\app.so runtime\node.exe runtime\crm\dist\server\index.js Serverni-ishga-tushirish.bat) do (
+for %%F in (sm_v42.exe flutter_windows.dll data\app.so runtime\node.exe runtime\crm\dist\server\index.js Serverni-ishga-tushirish.bat) do (
  if not exist "%DEST%\%%F" (
  echo Fayl topilmadi - %%F
  goto failed

@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:sm_v40/main.dart';
-import 'package:sm_v40/clinic.dart';
+import 'package:sm_v42/main.dart';
+import 'package:sm_v42/clinic.dart';
 
 import 'ui_test.dart' show FakeClinic;
 

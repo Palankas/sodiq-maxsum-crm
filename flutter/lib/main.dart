@@ -234,7 +234,7 @@ class _SMState extends State<SM> {
   String get today => iso(DateTime.now());
   String get empty => t('Yozuvlar yo‘q', 'Нет записей', 'No entries');
   String get web =>
-      t('SM v40 to‘liq oynasi', 'Полная версия SM v40', 'Full SM v40');
+      t('SM v42 to‘liq oynasi', 'Полная версия SM v42', 'Full SM v42');
   String get invalid =>
       t('Ma’lumotni tekshiring', 'Проверьте данные', 'Check input');
   Color get brand => switch (c.prefs['theme']) {
@@ -470,7 +470,7 @@ class _SMState extends State<SM> {
                 children: [
                   Center(child: Image.asset('assets/logo.png', width: 82)),
                   Center(child: title('Sodiq Maxsum')),
-                  Center(child: Text(serverUrl ?? 'DENTAL CLINIC   /   v40')),
+                  Center(child: Text(serverUrl ?? 'DENTAL CLINIC   /   v42')),
                   if (serverUrl == null && !mobile)
                     Wrap(
                       alignment: WrapAlignment.center,
@@ -496,15 +496,15 @@ class _SMState extends State<SM> {
                       ],
                     ),
                   if (remote)
-                    TextField(
+                    Tooltip(message: 'Serverning HTTPS manzilini kiriting.', child: TextField(
                       controller: url,
                       decoration: const InputDecoration(
                         labelText: 'HTTPS',
                         hintText: 'https://192.168.1.10:8443',
                       ),
-                    ),
+                    )),
                   if (remote)
-                    TextField(
+                    Tooltip(message: 'Sertifikatning SHA-256 kodini kiriting.', child: TextField(
                       controller: pin,
                       decoration: InputDecoration(
                         labelText: t(
@@ -519,7 +519,7 @@ class _SMState extends State<SM> {
                         ),
                         helperMaxLines: 2,
                       ),
-                    ),
+                    )),
                   if (!ready && !remote)
                     button(Icons.storage, 'Lokal bazani ochish', startLocal)
                   else ...[
@@ -528,27 +528,27 @@ class _SMState extends State<SM> {
                         'Admin uchun yangi parol yarating (12–128 belgi)',
                       )
                     else
-                      TextField(
+                      Tooltip(message: 'Loginni kiriting.', child: TextField(
                         controller: login,
                         decoration: const InputDecoration(labelText: 'Login'),
-                      ),
-                    TextField(
+                      )),
+                    Tooltip(message: 'Parolni kiriting.', child: TextField(
                       controller: password,
                       obscureText: true,
                       decoration: InputDecoration(
                         labelText: t('Parol', 'Пароль', 'Password'),
                       ),
                       onSubmitted: setup ? null : (_) => enter(),
-                    ),
+                    )),
                     if (setup)
-                      TextField(
+                      Tooltip(message: 'Parolni takrorlang.', child: TextField(
                         controller: confirm,
                         obscureText: true,
                         decoration: const InputDecoration(
                           labelText: 'Parolni takrorlang',
                         ),
                         onSubmitted: (_) => enter(),
-                      ),
+                      )),
                     button(
                       Icons.arrow_forward,
                       setup ? save : t('Kirish', 'Войти', 'Sign in'),
@@ -767,11 +767,11 @@ class _SMState extends State<SM> {
             .where(
               (p) =>
                   (!onlyDebt || (dues[p['id']] ?? 0) > 0) &&
-                  ['patientNumber', 'name', 'phone', 'address', 'year'].any(
+                  (matches41(p, query) || ['phone', 'address', 'year'].any(
                     (k) => '${p[k] ?? ""}'.toLowerCase().contains(
                       query.toLowerCase(),
                     ),
-                  ),
+                  )),
             )
             .toList()
           ..sort(
@@ -806,14 +806,14 @@ class _SMState extends State<SM> {
                       ),
                   ],
                 ),
-                TextFormField(
+                Tooltip(message: 'Ism, familiya, ID, manzil, yil yoki telefonni kiriting.', child: TextFormField(
                   initialValue: query,
                   onChanged: (v) => setState(() => query = v.trim()),
                   decoration: InputDecoration(
                     prefixIcon: const Icon(Icons.search),
                     hintText: 'ID, $name, $phone, $year, $address',
                   ),
-                ),
+                )),
                 if (list.isEmpty) Text(empty),
               ],
             ),
@@ -937,7 +937,7 @@ class _SMState extends State<SM> {
                           : null,
                     )
                   else
-                    TextFormField(
+                    Tooltip(message: 'Ma’lumotni kiriting.', child: TextFormField(
                       initialValue: k == 'date'
                           ? displayDate(output[k])
                           : output[k],
@@ -981,6 +981,7 @@ class _SMState extends State<SM> {
                         if (k == 'time' &&
                             !RegExp(r'^([01]\d|2[0-3]):[0-5]\d$').hasMatch(x))
                           return 'HH:mm';
+                        if (k == 'discount' && !RegExp(r'^\d{1,12}$').hasMatch(x)) return invalid;
                         if (k == 'amount' &&
                             (!RegExp(r'^\d{1,12}$').hasMatch(x) ||
                                 amount(x) < 1))
@@ -990,7 +991,7 @@ class _SMState extends State<SM> {
                           return '11–18, 21–28, 31–38, 41–48';
                         return null;
                       },
-                    ),
+                    )),
               ],
             ),
           ),
@@ -1073,6 +1074,34 @@ class _SMState extends State<SM> {
     page = 1;
     selected = null;
   });
+  Future<void> findPatient41(BuildContext ctx, bool booking) async {
+    String filter = '';
+    final person = await showDialog<RowData>(
+      context: ctx,
+      builder: (d) => StatefulBuilder(builder: (ctx, update) {
+        final rows = c.rows('patients').where((p) => matches41(p, filter)).toList();
+        return AlertDialog(
+          title: Text(booking ? addVisit : 'Davolash'),
+          content: SizedBox(width: 440, height: 350, child: Column(children: [
+            Tooltip(message: 'Bemorning ismi, familiyasi yoki ID raqamini kiriting.',
+              child: TextField(autofocus: true,
+                decoration: const InputDecoration(labelText: 'Ism, familiya yoki ID'),
+                onChanged: (v) => update(() => filter = v))),
+            if (rows.isEmpty) Text('Bemor topilmadi'),
+            Expanded(child: ListView.builder(itemCount: rows.length,
+              itemBuilder: (_, i) => ListTile(
+                title: Text("${rows[i]['name']} · ID ${rows[i]['patientNumber']}"),
+                onTap: () => Navigator.pop(d, rows[i]))))
+          ])),
+          actions: [TextButton(onPressed: () => Navigator.pop(d), child: Text(cancel))],
+        );
+      }),
+    );
+    if (person == null || !ctx.mounted) return;
+    if (booking) { book(ctx, person); return; }
+    final kind = await pick40(ctx, person['name'], {for (final k in kinds40) k:k});
+    if (kind != null && ctx.mounted) treatment(ctx, person, kind);
+  }
   Widget calendar(BuildContext ctx) {
     final all =
         [
@@ -1089,6 +1118,8 @@ class _SMState extends State<SM> {
             spacing: 10,
             children: [
               title(visits),
+              if (!c.doctor) button(Icons.event_available, addVisit, () => findPatient41(ctx, true)),
+              if (c.admin || c.doctor) button(Icons.search, 'Davolash', () => findPatient41(ctx, false)),
               IconButton(
                 onPressed: () =>
                     setState(() => day = day.subtract(const Duration(days: 1))),
@@ -1151,6 +1182,8 @@ class _SMState extends State<SM> {
             'patient': r['patient'],
             'kind': r['kind'],
             'amount': amount(item['amount']),
+            'discount': amount(item['discount']),
+            'visit': r,
           });
       }
     }
@@ -1188,12 +1221,25 @@ class _SMState extends State<SM> {
             ],
           ),
         ),
-        if (list.isEmpty) panel(Text(empty)),
+        if (list.isEmpty && !c.rows('records').any((r) => debt(r)>0 && r['date']==iso(day))) panel(Text(empty)),
+        for (final r in c.rows('records'))
+          if (debt(r) > 0 && r['date'] == iso(day) && !list.any((x) => x['visit']['id'] == r['id']))
+            panel(ListTile(dense: true, minVerticalPadding: 2,
+              title: Text(people[r['patient']]?['name'] ?? '—'),
+              subtitle: Text("${r['kind']} · Qarz ${money(debt(r))} UZS"),
+              trailing: IconButton(tooltip: 'To‘lov qo‘shish', icon: const Icon(Icons.add, size: 20),
+                onPressed: () => receipt(ctx, r)),
+            )),
         for (final x in list)
           panel(
-            ListTile(
+            ListTile(dense: true, minVerticalPadding: 2,
               title: Text(people[x['patient']]?['name'] ?? '—'),
-              subtitle: Text("${x['kind']}   ·   ${money(x['amount'])} UZS"),
+              subtitle: Text("${x['kind']} · ${money(x['amount'])} UZS · Chegirma ${money(x['discount'])} UZS"),
+              trailing: IconButton(
+                tooltip: 'To‘lov qo‘shish',
+                icon: const Icon(Icons.add, size: 20),
+                onPressed: debt(x['visit']) == 0 ? null : () => receipt(ctx, x['visit']),
+              ),
               onTap: people[x['patient']] == null
                   ? null
                   : () => open(people[x['patient']]!),
@@ -1243,12 +1289,18 @@ class _SMState extends State<SM> {
   void catalog40(BuildContext ctx) => run(() async {
     final items = await items40();
     if (!ctx.mounted) return;
-    final k = await pick40(ctx, plans40, {
-      'new': '+ Yangi davo rejasi',
-      for (final x in items)
-        x['id']:
-            "${x['active'] ? '' : '○ '}${x['kind']} · ${x['name']} · ${money(amount(x['price']))} UZS",
-    });
+    items.sort((a,b) => a['name'].toString().compareTo(b['name'].toString()));
+    final k = await showDialog<String>(context: ctx, builder: (d) => SimpleDialog(
+      title: Text(plans40), children: [
+        SimpleDialogOption(onPressed: () => Navigator.pop(d, 'new'), child: Text('+ Yangi davo rejasi')),
+        for (final group in kinds40) ...[
+          Padding(padding: const EdgeInsets.all(12), child: title(group)),
+          for (final x in items.where((item) => item['kind'] == group))
+            SimpleDialogOption(onPressed: () => Navigator.pop(d, x['id']),
+              child: Text("${x['active'] ? '' : '○ '}${x['name']} · ${money(amount(x['price']))} UZS")),
+        ],
+      ],
+    ));
     if (k == null || !ctx.mounted) return;
     final old = items.where((e) => e['id'] == k).firstOrNull;
     final data = await form(
@@ -1286,13 +1338,6 @@ class _SMState extends State<SM> {
       const SnackBar(content: Text('Davo rejasi saqlandi')),
     );
   });
-  String afterMonths(int n) {
-    final d = DateTime.now(), last = DateTime(d.year, d.month + n + 1, 0);
-    return iso(
-      DateTime(last.year, last.month, d.day > last.day ? last.day : d.day),
-    );
-  }
-
   Future<void> view40(
     BuildContext context,
     String heading,
@@ -1325,7 +1370,6 @@ class _SMState extends State<SM> {
     final options = {
       'status': 'Bemor holati',
       'next': 'Keyingi qabul',
-      'recall': 'Nazorat qabuli',
       if (clinical) ...{
         'medical': 'Anamnez',
         'plans': plans40,
@@ -1417,19 +1461,6 @@ class _SMState extends State<SM> {
           for (final b in bookings)
             Text("${displayDate(b['date'])}   ${b['time']} · ${b['doctor']}"),
         ]);
-        return;
-      case 'recall':
-        final current = displayDate(r['recall']);
-        if (!clinical) {
-          await view40(ctx, heading, [Text(current.isEmpty ? empty : current)]);
-          return;
-        }
-        final v = await pick40(ctx, '$heading · $current', {
-          for (final n in [3, 6, 12])
-            afterMonths(n): '$n oy · ${displayDate(afterMonths(n))}',
-          '': 'Nazoratni bekor qilish',
-        });
-        if (v != null) await write(op, {'date': v});
         return;
       case 'log':
         await view40(ctx, heading, [
@@ -1652,13 +1683,13 @@ class _SMState extends State<SM> {
   void receipt(BuildContext ctx, RowData r) => run(() async {
     final v = await form(
       ctx,
-      payment,
-      {'date': 'dd.mm.yyyy', 'amount': 'UZS'},
+      "To‘lov qo‘shish · ${r['kind']} · ${displayDate(r['date'])} · Qarz ${money(debt(r))} UZS",
+      {'amount': 'Summa (so‘m)', 'discount': 'Chegirma (so‘m)', 'date': 'dd.mm.yyyy'},
       initial: {'date': today, 'amount': debt(r)},
       requiredKeys: {'date', 'amount'},
     );
     if (v == null) return;
-    if (amount(v['amount']) > debt(r))
+    if (amount(v['amount']) + amount(v['discount']) > debt(r))
       throw Problem(
         t(
           'Summa qarzdan katta',
@@ -1668,7 +1699,7 @@ class _SMState extends State<SM> {
       );
     final s = c.copy();
     final rec = s['records'].firstWhere((x) => x['id'] == r['id']);
-    (rec['payments'] ??= []).add({...v, 'amount': amount(v['amount'])});
+    (rec['payments'] ??= []).add({...v, 'amount': amount(v['amount']), 'discount': amount(v['discount'])});
     await c.save(s);
   });
   void revise(BuildContext ctx, RowData r) => run(() async {
@@ -1724,12 +1755,12 @@ class _SMState extends State<SM> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(d, false),
-            child: Text(cancel),
+            child: Text(t('Yo‘q', 'Нет', 'No')),
           ),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: Colors.red.shade800),
             onPressed: () => Navigator.pop(d, true),
-            child: Text(t('O‘chirish', 'Удалить', 'Delete')),
+            child: Text(t('Ha', 'Да', 'Yes')),
           ),
         ],
       ),
@@ -1854,7 +1885,7 @@ class _SMState extends State<SM> {
                   ],
                   if (!c.doctor)
                     Text(
-                      "$payment   ${money(paid(r))} / ${money(amount(r['cost']))} UZS   ·   ${t('Qarz', 'Долг', 'Debt')}   ${money(debt(r))} UZS",
+                      "$payment   ${money(paid(r))} / ${money(amount(r['cost']))} UZS · Chegirma ${money(discount41(r))} UZS   ·   ${t('Qarz', 'Долг', 'Debt')}   ${money(debt(r))} UZS",
                     )
                   else
                     Text("${r['paymentStatus'] ?? ''}"),

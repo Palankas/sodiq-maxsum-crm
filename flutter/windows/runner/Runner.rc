@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "uz.sodiqmaxsum" "\0"
-            VALUE "FileDescription", "Sodiq Maxsum v40" "\0"
+            VALUE "FileDescription", "Sodiq Maxsum v42" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "sm_v40" "\0"
+            VALUE "InternalName", "sm_v42" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 uz.sodiqmaxsum. All rights reserved." "\0"
-            VALUE "OriginalFilename", "sm_v40.exe" "\0"
-            VALUE "ProductName", "Sodiq Maxsum v40" "\0"
+            VALUE "OriginalFilename", "sm_v42.exe" "\0"
+            VALUE "ProductName", "Sodiq Maxsum v42" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

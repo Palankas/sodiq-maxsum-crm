@@ -252,3 +252,37 @@ html[data-density="compact"] :is(td,th) { padding-block:6px; }
 .grid40 img{width:100%;max-height:320px;object-fit:contain;display:block}
 #card40 button,#plans40 button{white-space:normal;max-width:100%}
 @media print{#card40{display:none!important}}
+
+.suggest41:not([hidden]){display:grid;gap:.35em;max-height:14rem;overflow:auto;margin:0 0 1em;padding:.55em;background:var(--sm-paper,#fff);border:1px solid #91c7f2;border-radius:15px}
+.suggest41 button{text-align:left;white-space:normal;overflow-wrap:anywhere}
+dialog.modal41{width:min(30rem,92vw);max-height:88dvh;overflow:auto;box-sizing:border-box;border:1px solid var(--sm-tint);border-radius:22px;padding:1.25em;overflow-wrap:anywhere}
+.modal41 form label{display:grid;grid-template-columns:1fr;gap:.25em;margin:.7em 0}
+.modal41 .line40{justify-content:flex-end;flex-wrap:wrap}
+.modal41 output{color:#ad233b}
+#plans40 .group41{border:1px solid var(--sm-tint);background:#ffffff75;padding:.75em;border-radius:16px;margin:.75em 0}
+.group41 summary{font-weight:700;cursor:pointer;color:var(--sm-accent-end);padding:.4em}
+#plans40 .group41 .line40{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:.65em;padding:.6em .25em;border-top:1px solid #91c7f266;overflow-wrap:anywhere}
+#plans40 .group41 .line40 strong{min-width:0}
+@media(max-width:850px){#plans40 .group41 .line40{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media print{.suggest41,.modal41,#history button{display:none!important}}
+
+/* Payment tables size columns to their contents, even at large UI scales. */
+#payments :is(#paymentList,#unpaidList) .scroll{max-width:100%;overflow-x:auto}
+#payments :is(#paymentList,#unpaidList) table{width:100%;table-layout:auto;min-width:0}
+#payments :is(#paymentList,#unpaidList) :is(th,td){
+  padding:5px 9px;line-height:1.25;vertical-align:middle;white-space:nowrap;
+  overflow-wrap:normal;font-variant-numeric:tabular-nums
+}
+#payments #paymentList :is(th,td):nth-child(n+4):nth-child(-n+6),
+#payments #unpaidList :is(th,td):nth-child(n+5):nth-child(-n+8){text-align:right}
+#payments :is(#paymentList,#unpaidList) :is(th,td):last-child{width:1%;text-align:center;padding:3px 7px}
+#payments button.payPlus{
+  display:inline-grid;place-items:center;box-sizing:border-box;vertical-align:middle;
+  width:28px;height:28px;min-width:28px;min-height:28px;padding:0;margin:0;
+  border-radius:50%;border:1px solid var(--sm-tint);background:#e4f4ff;
+  color:var(--sm-accent-end);font:600 20px/1 Arial,sans-serif;text-decoration:none
+}
+#payments button.payPlus:enabled:hover{background:var(--sm-accent-end);color:white}
+#payments button.payPlus:focus-visible{outline:2px solid var(--sm-accent-end);outline-offset:1px}
+#payments button.payPlus:disabled{opacity:.45}
+@media(pointer:coarse){#payments button.payPlus{width:36px;height:36px}}

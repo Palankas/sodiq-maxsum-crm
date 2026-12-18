@@ -16,9 +16,9 @@ const databasePath=path.join(dataDir,'clinic.sqlite');
 const existingDb=fs.existsSync(databasePath)&&fs.statSync(databasePath).size>0;
 const db=new DatabaseSync(databasePath);
 const migrated=db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='local_migrations'").get() &&
- db.prepare("SELECT 1 FROM local_migrations WHERE name=?").get('v40-initial-backup');
+ db.prepare("SELECT 1 FROM local_migrations WHERE name=?").get('v42-initial-backup');
 if(existingDb&&!migrated){
- const target=path.join(dataDir,'backups','pre-v40-'+new Date().toISOString().replace(/[:.]/g,'-'));
+ const target=path.join(dataDir,'backups','pre-v42-'+new Date().toISOString().replace(/[:.]/g,'-'));
  fs.mkdirSync(target,{recursive:true,mode:0o700});
  const dest=path.join(target,'clinic.sqlite');
  await backup(db,dest);
@@ -41,7 +41,7 @@ for(const name of fs.readdirSync('drizzle').filter(x=>x.endsWith('.sql')).sort()
   db.prepare('INSERT INTO local_migrations(name) VALUES(?)').run(name);db.exec('COMMIT');
  }catch(e){db.exec('ROLLBACK');throw e;}
 }
-db.prepare('INSERT OR IGNORE INTO local_migrations(name) VALUES(?)').run('v40-initial-backup');
+db.prepare('INSERT OR IGNORE INTO local_migrations(name) VALUES(?)').run('v42-initial-backup');
 const D1={
  prepare(sql){
   const params=[];const op={
@@ -121,9 +121,9 @@ function setupPage(res, message='', status=200){
  input,button{font:inherit;padding:12px;margin:6px 0 16px;border:1px solid #adc3d3;border-radius:8px}
  button{background:#0c5a96;color:#fff;cursor:pointer;font-weight:600;margin-bottom:0}
  .status{color:#9e2638}
- </style><main><h1>Sodiq Maxsum v40</h1><p>Mahalliy administrator hisobi uchun parol yarating. Login <strong>admin</strong>.</p>
- <form method="post"><label for="password">Yangi parol</label><input id="password" name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required autofocus>
- <label for="confirm">Parolni takrorlang</label><input id="confirm" name="confirm" type="password" maxlength="128" autocomplete="new-password" required>
+ </style><main><h1>Sodiq Maxsum v42</h1><p>Mahalliy administrator hisobi uchun parol yarating. Login <strong>admin</strong>.</p>
+ <form method="post"><label for="password">Yangi parol</label><input title="Yangi parolni kiriting." id="password" name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required autofocus>
+ <label for="confirm">Parolni takrorlang</label><input title="Parolni takrorlang." id="confirm" name="confirm" type="password" maxlength="128" autocomplete="new-password" required>
  <p>Parol kamida 12 belgidan iborat bo‘lsin.</p>${message ? '<p class="status" role="alert">'+message+'</p>' : ''}<button type="submit">Admin hisobini yaratish</button></form></main></html>`);
 }
 for(const k of ['TELEGRAM_ADMIN_CHAT_ID','TELEGRAM_BOT_TOKEN','TELEGRAM_TECH_BOT_TOKEN','TELEGRAM_TECH_CHAT_ID','TELEGRAM_TECH_SECOND_CHAT_ID','TELEGRAM_WEBHOOK_SECRET'])if(process.env[k])env[k]=process.env[k];

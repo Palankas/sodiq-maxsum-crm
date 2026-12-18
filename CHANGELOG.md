@@ -1,3 +1,21 @@
+# Sodiq Maxsum CRM 42.0.0 • 18.12.2026
+
+- Bemor kartasidan nazorat qabuli boshqaruvi olib tashlandi. Oddiy qabul va kalendardagi avvalgi eslatmalar saqlandi.
+- To‘lov va qarzdorlik jadvallarida ixcham + tugmasi to‘lov oynasini ochadi. Qarz qolmaganda tugma faol emas.
+- Ustunlar kengligi mazmunga moslashadi. Tor ekranda jadvalni yon tomonga surish mumkin.
+- SQL sxemasi o‘zgarmadi. Mavjud bazaning birinchi ochilishida pre-v42 nusxasi olinadi.
+- Node.js server va interfeys mantiqi taqlidiy testlardan o‘tdi. Windows ishga tushirgichi v41 asosida qayta paketlandi. Windows, haqiqiy brauzer va Flutter qurilmalarida sinov o‘tkazilmadi.
+
+# Sodiq Maxsum CRM 41.0.0 • 17.12.2026
+
+- Qabul va Davolashda ism, familiya qismlari yoki ID orqali qidirish. Bir xil ismli bemorlarni ID bo‘yicha ajrating.
+- Faqat administrator davolash yozuvini «Ha» bilan o‘chiradi. «Yo‘q» amalni bekor qiladi.
+- Kasallik tarixi va To‘lovlarda bitta to‘lov oynasi. Summadan keyin ixtiyoriy chegirma butun so‘mda kiritiladi. Tushumga faqat olingan summa kiradi. To‘lov va chegirma yig‘indisi qarzdan oshmaydi.
+- To‘lov va qarzdorlik jadvallarida qator oxiridagi tugma aynan shu davolash yozuviga bog‘langan. Qarz qolmaganda tugma o‘chiq.
+- Sozlamalarda davo rejalari bo‘limlarga ajratildi. Web oynasida guruhni sarlavhasini bosib yig‘ish mumkin. Maydon izohlari o‘zbekcha.
+- Eski to‘lovlarda discount yo‘qligi nol hisoblanadi. SQL sxemasi o‘zgarmadi. Birinchi ishga tushirishda mavjud SQLite bazasi tekshirilgan pre-v41 nusxaga ko‘chiriladi.
+- Windows paketi uchun avvalgi Go ishga tushirgichiga yangilangan server va web fayllari joylandi. Yangi Go kompilyatsiyasi bajarilmadi. Windows va haqiqiy brauzerda sinov talab qilinadi. Flutter kodi yangilandi, Android va iOS yig‘ilmadi.
+
 # Sodiq Maxsum CRM 40.0.0 • 17.12.2026
 
 ## Davo rejalari
