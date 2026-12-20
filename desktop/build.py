@@ -97,7 +97,7 @@ def main():
                 "scripts/build.mjs", cwd=CRM)
     make_payload(go, runtime)
 
-    output = ROOT / "Sodiq-Maxsum-v42-Windows-x64.exe"
+    output = ROOT / "Sodiq-Maxsum-v43.3.0-Windows-x64.exe"
     env = {**os.environ, "GOOS": "windows", "GOARCH": "amd64", "CGO_ENABLED": "0"}
     checked_run(go, "build", "-buildvcs=false", "-trimpath",
                 "-ldflags", "-s -w -H=windowsgui", "-o", str(output), ".", env=env)

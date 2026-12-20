@@ -2,7 +2,7 @@ const appearanceDefaults = {language:'uz', fontSize:16, theme:'blue', width:'nor
 const allowedChoices = {
   language:['uz','ru','en'], fontSize:Array.from({length:21},(_,index)=>12+index),
   theme:['blue','teal','violet','contrast'], width:['normal','wide'],
-  density:['comfortable','compact']
+  density:['comfortable','compact','dense']
 };
 const botFields = {
   patient:{token:'TELEGRAM_BOT_TOKEN', username:'SM_PATIENT_BOT', chat:'TELEGRAM_ADMIN_CHAT_ID'},
@@ -88,7 +88,7 @@ async function settingsApi(request, env, user, path) {
   if (!(appearance || bots || connection)) return json({ok:false},404);
   if (!appearance && (user.role!=='admin' || (connection && !env.SM_DESKTOP))) return json({ok:false,message:'Faqat administrator.'},403);
   if (request.method==='GET') {
-    if (appearance) return json({ok:true,appearance:{...appearanceDefaults,...env.SM_CONFIG.read(key)}});
+    if (appearance) {const prefs={...appearanceDefaults,...env.SM_CONFIG.read(key)};if(!['uz','ru','en'].includes(prefs.language))prefs.language='uz';return json({ok:true,appearance:prefs});}
     if (bots) return json({ok:true,bots:botSummary(env)});
     return json({ok:true,connection:env.SM_CONFIG.read('connection') || {mode:'local',url:''}});
   }

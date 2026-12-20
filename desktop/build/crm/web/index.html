@@ -1,4 +1,4 @@
-<!doctype html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sodiq Maxsum v42</title><link rel="icon" href="/favicon.ico">
+<!doctype html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sodiq Maxsum v43.3.0</title><link rel="icon" href="/favicon.ico">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#fff;font:1rem "Segoe UI",system-ui,sans-serif;min-height:100vh;background:#333}body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(120deg,#151515bb,#322b2799),url("clinic.webp") center/cover}main{max-width:1500px;margin:auto;padding:24px 3%}h1{margin:0 0 19px;font-size:clamp(26px,4vw,46px)}h1 span{color:#ff8658}nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}button,input,textarea,select{font:inherit;color:inherit;border:1px solid #ffffff60;border-radius:12px;background:#29292955;padding:10px 13px}button{cursor:pointer;font-weight:650}button:hover{filter:brightness(1.15)}button.active,button.primary{background:linear-gradient(#fd895b,#ee572b);color:#21120d;border-color:#ffae8e}article{min-width:0;padding:24px;border:1px solid #ffffff6b;background:#ffffff24;backdrop-filter:blur(15px);border-radius:24px;box-shadow:0 18px 54px #0004}section:not([hidden]){display:grid;grid-template-columns: .92fr 1.08fr;gap:18px}h2{margin:0 0 21px;font-size:1.6875rem}form label{display:grid;grid-template-columns: 145px 1fr;align-items:center;gap:8px;margin-bottom:10px}input,textarea,select{width:100%;min-width:0;color-scheme:dark}option{background:#383433}textarea{resize:vertical}form .primary{width:100%;margin-top:12px}.tools{display:flex;align-items:center;gap:12px;margin-bottom:20px}.tools label{white-space:nowrap;display:flex;gap:6px;align-items:center}.tools input[type=checkbox]{width:20px;accent-color:#fa7547}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #ffffff42}th{background:#fff2}td button{border:0;background:none;padding:0;text-align:left}td button:hover{text-decoration:underline}.scroll{overflow:auto}small,output{display:block;color:#ffe0cf;margin-top:12px}li{padding:10px 0;border-bottom:1px solid #fff4}button:focus-visible,:is(input,textarea,select):focus-visible{outline:2px solid #ffc4a9;outline-offset:2px}@media(max-width:850px){section:not([hidden]){grid-template-columns:1fr}article{padding:16px}}@media(max-width:440px){form label{grid-template-columns:1fr}.tools{flex-wrap:wrap}}
 #debts{appearance:none;flex:none;width:42px;height:24px;padding:0;margin:0;cursor:pointer;border-radius:20px;background:#ffffff29;position:relative}#debts:checked{background:#f66b38;border-color:#ffab88}#debts:before{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:white;transition:transform .15s}#debts:checked:before{transform:translateX(18px)}#search::placeholder{color:#e4dfda}#profile p{white-space:pre-wrap;overflow-wrap:anywhere}#profile h3{border-bottom:1px solid #fff4;padding-bottom:8px}
@@ -81,23 +81,25 @@ SOFTWARE.
  -->
 <div class="sm-sky" aria-hidden="true"><i></i><i></i><i></i></div>
 <article id="staffLogin"><img class="sm-brand" src="/favicon.ico" alt=""><h2>Sodiq Maxsum</h2><p>Xodimlar uchun kirish</p><label id="loginLanguage">Interfeys tili<select id="loginLocale"><option value="uz">O‘zbekcha</option><option value="ru">Русский</option><option value="en">English</option></select></label><p><a id="loginRemote" hidden target="_blank" rel="noopener noreferrer">SM serverini ochish</a></p><form id="loginForm"><label>Login<input name="username" autocomplete="username" required></label><label>Parol<input name="password" type="password" autocomplete="current-password" required></label><button class="primary" type="submit">Kirish<svg class="sm-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button><output id="loginStatus" aria-live="polite"></output></form></article>
-<main hidden id="clinicMain"><header class="clinic-header"><h1><img src="/favicon.ico" class="sm-brand" alt="">Sodiq Maxsum</h1><div id="staffHeader"><strong id="staffIdentity"></strong><button type="button" id="refreshFinance" hidden><svg class="sm-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Yangilash</button><button type="button" id="staffLogout"><svg class="sm-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>Chiqish</button></div><nav aria-label="Bo‘limlar"><button data-tab="registration"><svg class="sm-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21a8 8 0 0 1 13.292-6"/><circle cx="10" cy="8" r="5"/><path d="M19 16v6"/><path d="M22 19h-6"/></svg>Ro‘yxatga olish</button><button class="active" data-tab="patients"><svg class="sm-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></svg>Bemorlar</button><button data-tab="calendar"><svg class="sm-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>Qabul</button><button data-tab="dental"><svg class="sm-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg>Davolash</button><button data-tab="payments"><svg class="sm-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>To‘lovlar</button><button data-tab="expenses"><svg class="sm-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 16H8"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></svg>Chiqimlar</button><button data-tab="reports"><svg class="sm-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></svg>Hisobot</button><button data-tab="settings"><svg class="sm-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 17H5"/><path d="M19 7h-9"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>Sozlamalar</button></nav></header>
+<main hidden id="clinicMain"><header class="clinic-header"><h1><img src="/favicon.ico" class="sm-brand" alt="">Sodiq Maxsum</h1><div id="staffHeader"><strong id="staffIdentity"></strong><button type="button" id="refreshFinance" hidden><svg class="sm-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Yangilash</button><button type="button" id="staffLogout"><svg class="sm-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>Chiqish</button></div><nav aria-label="Bo‘limlar"><button data-tab="registration"><svg class="sm-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21a8 8 0 0 1 13.292-6"/><circle cx="10" cy="8" r="5"/><path d="M19 16v6"/><path d="M22 19h-6"/></svg>Ro‘yxatga olish</button><button class="active" data-tab="patients"><svg class="sm-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></svg>Bemorlar</button><button data-tab="calendar"><svg class="sm-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>Qabul</button><button data-tab="dental"><svg class="sm-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg>Davolash</button><button data-tab="payments"><svg class="sm-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>To‘lovlar</button><button data-tab="expenses"><svg class="sm-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 16H8"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></svg>Chiqimlar</button><button data-tab="reports"><svg class="sm-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></svg>Hisobot</button><button data-tab="settings"><svg class="sm-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 17H5"/><path d="M19 7h-9"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>Sozlamalar</button></nav></header><div id="top43"></div>
 <section id="settings" hidden>
  <nav id="settingsNav" aria-label="Sozlamalar">
+<button type="button" data-settings-tab="backup" data-admin-settings hidden>Zaxira va eslatmalar</button><button type="button" data-settings-tab="rx" data-admin-settings hidden>Tavsiya va retsept</button>
 <button type="button" data-settings-tab="catalog" data-admin-settings hidden>Davo rejalari</button>
   <button type="button" data-settings-tab="appearance">Ekran va til</button>
   <button type="button" data-settings-tab="accounts">Xodimlar</button>
   <button type="button" data-settings-tab="bots" data-admin-settings hidden>Telegram botlari</button>
-  <button type="button" data-settings-tab="connection" data-admin-settings data-desktop-settings hidden>Server</button>
+  <button type="button" data-settings-tab="updates" data-admin-settings data-desktop-settings hidden>Yangilanish</button>
+ <button type="button" data-settings-tab="connection" data-admin-settings data-desktop-settings hidden>Server</button>
  </nav>
- <div data-settings-panel="catalog" hidden id="plans40"></div><div data-settings-panel="appearance">
+ <div id="backup431" data-settings-panel="backup" hidden></div><article data-settings-panel="rx" hidden id="rxSettings"></article><div data-settings-panel="catalog" hidden id="plans40"></div><div data-settings-panel="appearance">
   <article><h2>Ekran va til</h2>
    <form id="appearanceForm">
     <label>Yozuv o‘lchami<input id="fontSize" name="fontSize" type="range" min="12" max="32" step="1" value="16"></label><output id="fontSizeValue" for="fontSize">16 px</output>
     <label>Rang<select name="theme"><option value="blue">Sodiq Maxsum ko‘k</option><option value="teal">Yashil</option><option value="violet">Binafsha</option><option value="contrast">Yuqori kontrast</option></select></label>
     <label>Interfeys tili<select name="language"><option value="uz">O‘zbekcha</option><option value="ru">Русский</option><option value="en">English</option></select></label>
     <label>Ekran kengligi<select name="width"><option value="normal">Standart</option><option value="wide">Keng ekran</option></select></label>
-    <label>Oraliqlar<select name="density"><option value="comfortable">Odatiy</option><option value="compact">Ixcham</option></select></label>
+    <label>Oraliqlar<select name="density"><option value="comfortable">Odatiy</option><option value="compact">Ixcham</option><option value="dense">Juda ixcham</option></select></label>
     <div class="form-actions"><button class="primary">Saqlash</button><button type="button" id="resetAppearance">Standartga qaytarish</button></div>
     <output aria-live="polite"></output>
    </form>
@@ -114,7 +116,7 @@ SOFTWARE.
     <output aria-live="polite"></output>
    </form>
   </article>
-  <section id="staffAccounts" hidden><article><h2 id="accountTitle">Xodim yaratish</h2><form id="accountForm"><input type="hidden" name="originalUsername"><label>Login<input name="username" required minlength="3" maxlength="40" pattern="[a-zA-Z0-9_.\-]+"></label><label>Rol<select name="role"><option value="registrar">Registrator</option><option value="doctor">Vrach</option><option value="admin">Administrator</option></select></label><label>Parol<input name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required></label><div class="form-actions"><button class="primary">Saqlash</button><button type="button" id="cancelAccountEdit" hidden>Bekor qilish</button></div><output id="accountStatus" aria-live="polite"></output></form><p>Xodimni tahrirlash uchun ro‘yxatdagi «Tahrirlash»ni bosing. Yangi parol kamida 12 belgidan iborat; bo‘sh qoldirilsa, avvalgi parol saqlanadi.</p></article><article><h2>Xodimlar</h2><ul id="accountList"></ul></article></section>
+  <section id="staffAccounts" hidden><dialog id="accountDialog" aria-labelledby="accountTitle"><article><h2 id="accountTitle">Xodim yaratish</h2><form id="accountForm"><input type="hidden" name="originalUsername"><label>Login<input name="username" required minlength="3" maxlength="40" pattern="[a-zA-Z0-9_.\-]+"></label><label>Rol<select name="role"><option value="registrar">Registrator</option><option value="doctor">Vrach</option><option value="technician">Texnik</option><option value="admin">Administrator</option></select></label><label>Parol<input name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required></label><div class="form-actions"><button class="primary">Saqlash</button><button type="button" id="cancelAccountEdit" hidden>Bekor qilish</button></div><output id="accountStatus" aria-live="polite"></output></form><p>Xodimni tahrirlash uchun ro‘yxatdagi «Tahrirlash»ni bosing. Yangi parol kamida 12 belgidan iborat; bo‘sh qoldirilsa, avvalgi parol saqlanadi.</p></article></dialog><article><h2>Xodimlar</h2><button type="button" class="primary" id="createAccount">Xodim yaratish</button><output id="accountNotice" aria-live="polite"></output><ul id="accountList"></ul></article></section>
  </div>
  <div data-settings-panel="bots" hidden>
   <article><h2>Bemorlar boti</h2><p class="botIdentity" data-bot-identity="patient" aria-live="polite"></p>
@@ -138,6 +140,17 @@ SOFTWARE.
    </form>
   </article>
  </div>
+ <div data-settings-panel="updates" hidden>
+  <article><h2>Dastur yangilanishi</h2>
+   <p id="updateCurrent"></p>
+   <p>Windows serveridagi CRM va web interfeys yangilanadi. O‘rnatishdan avval bazaning zaxira nusxasi olinadi.</p>
+   <div class="line40"><button type="button" class="primary" id="updateCheck">Yangilanishni tekshirish</button>
+   <button type="button" id="updateBack" hidden>Avvalgi nusxaga qaytish</button></div>
+   <output id="updateStatus" aria-live="polite"></output>
+   <label hidden>Ixtiyoriy .smupdate fayli. Tanlanmasa, GitHub’dan yuklanadi.<input id="updateFile" type="file" accept=".smupdate"></label>
+   <button id="updateInstall" type="button" class="primary" hidden>Yangilash</button>
+  </article>
+ </div>
  <div data-settings-panel="connection" hidden>
   <article><h2>Server ulanishi</h2>
    <form id="connectionForm">
@@ -152,7 +165,7 @@ SOFTWARE.
 </section>
 <section id="registration" hidden><article><h2>Ro‘yxatga olish</h2><form id="card"><datalist id="savedAddresses"></datalist><label>Ism-sharifi<input name="name" required></label><label>Tug‘ilgan yili<input name="year" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="Masalan, 1998"></label><label>Telefon<input name="phone" type="tel" inputmode="numeric" pattern="[+]998( [0-9]{3} [0-9]{2} [0-9]{2}| [0-9]{2} [0-9]{3} [0-9]{2} [0-9]{2})?" value="+998" placeholder="+998 90 123 45 67"></label><label>Passport<input name="passport" pattern="[A-Z]{2}[0-9]{7}" placeholder="AA1234567" title="Ikki bosh lotin harfi va yetti raqam" autocapitalize="characters" spellcheck="false"></label><label>Manzil<input name="address" list="savedAddresses" autocomplete="off"></label><label id="patientDoctorLabel" hidden>Biriktirilgan vrach<select name="registeredDoctor" disabled><option value="">Vrachni tanlang</option></select></label><label>Bemor rasmi <span class="patient-photo-picker"><button type="button" id="addPatientPhoto">Rasm qo‘shish</button><input id="patientPhotoInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden><img id="patientPhotoPreview" alt="Bemor rasmi" hidden><button type="button" id="removePatientPhoto" hidden>Rasmni olib tashlash</button><output id="patientPhotoStatus" aria-live="polite"></output></span></label><div class="form-actions"><button class="primary">Saqlash</button><button type="button" id="new">Yangi karta</button></div><output id="message" aria-live="polite"></output></form></article></section>
 <section id="patients"><article><h2>Bemorlar</h2><div class="tools"><div class="sm-search"><svg class="sm-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input id="search" type="search" aria-label="Bemorlarni qidirish" placeholder="ID, ism, manzil, yil yoki telefon…"></div><label><input type="checkbox" id="debts" role="switch"> Qarzi borlar</label></div><div class="scroll"><table><thead><tr><th>ID</th><th>F.I.O</th><th>Tug‘ilgan yil</th><th>Telefon raqam</th><th>Manzil</th><th id="debtHeading" hidden>Umumiy qarz</th></tr></thead><tbody id="rows"></tbody></table></div><small id="patientDemoNote">Sinov rejimi · Faqat namunaviy ma’lumot kiriting.</small><small id="sharedPatientNote" hidden>Umumiy klinika bazasi · Ro‘yxat avtomatik yangilanadi.</small></article></section>
-<section id="calendar" hidden><article id="recalls40" hidden></article><article id="bookingPanel"><h2>Qabulga yozish</h2><form id="booking"><label>Vrach<select id="bookingDoctor" name="doctor" required><option value="">Vrachni tanlang</option></select></label><label>Bemor<select name="patient" required></select></label><label>Sana<input name="date" type="text" data-date inputmode="numeric" placeholder="kk.oo.yyyy" maxlength="10" required></label><label>Vaqt<input name="time" type="time" required></label><label>Izoh<input name="note"></label><div class="form-actions"><button class="primary">Qabulni saqlash</button><button type="button" id="clearBooking">Tozalash</button></div></form></article><article><h2>Qabullar</h2><label>Sana bo‘yicha <input type="text" data-date inputmode="numeric" placeholder="kk.oo.yyyy" maxlength="10" id="day"></label><ul id="appointments"></ul></article></section>
+<section id="calendar" hidden><article id="bookingPanel"><h2>Qabulga yozish</h2><form id="booking"><label>Vrach<select id="bookingDoctor" name="doctor" required><option value="">Vrachni tanlang</option></select></label><label>Bemor<select name="patient" required></select></label><label>Sana<input name="date" type="text" data-date inputmode="numeric" placeholder="kk.oo.yyyy" maxlength="10" required></label><label>Vaqt<input name="time" type="time" required></label><label>Izoh<input name="note"></label><div class="form-actions"><button class="primary">Qabulni saqlash</button><button type="button" id="clearBooking">Tozalash</button></div></form></article><article><h2>Qabullar</h2><label>Sana bo‘yicha <input type="text" data-date inputmode="numeric" placeholder="kk.oo.yyyy" maxlength="10" id="day"></label><ul id="appointments"></ul></article></section>
 <section id="telegram" hidden><article><h2>Bemorlar boti · @smdental_bot</h2><p>Bemor botdan ism, telefon, xizmat turi va istagan qabul vaqti bilan so‘rov yuboradi. Klinikadagi xodim bu yerda so‘rovni ko‘rib, bemor va qabul yozuviga qo‘shadi.</p><p id="telegramStatus" aria-live="polite">Bot holati tekshirilmoqda…</p><button type="button" id="telegramSetup" class="primary">Botni ulash</button><small>So‘rovlar kelishi uchun dastur oynasini ochiq tuting. Sinov rejimi: faqat namunaviy ma’lumot ishlating.</small><hr><h2>Texnik boti · @smdentallab_bot</h2><p>Ortopediya ish kartasining PDF nusxasi texnikka shu bot orqali yuboriladi.</p><p id="technicianStatus" aria-live="polite">Bot holati tekshirilmoqda…</p><button type="button" id="technicianSetup" class="primary">Laboratoriya botini ulash</button><small>Sinov rejimi · Faqat namunaviy PDF ishlating.</small></article><article><div class="calendar-nav"><h2>Kelgan so‘rovlar</h2><button type="button" id="refreshTelegram">Yangilash</button></div><output id="telegramMessage" aria-live="polite"></output><div id="telegramRequests"></div></article></section>
 <section id="dental" hidden><article><h2>Davolash yozuvi</h2><form id="treatment"><label>Vrach<select name="doctor" id="treatmentDoctor" required><option value="">Vrachni tanlang</option></select></label><label>Bemor<select name="patient" required></select></label><label>Bo‘lim<select name="kind"><option>Terapiya</option><option>Ortopediya</option><option>Implantatsiya</option><option>Xirurgiya</option></select></label><label class="prosthesis">Texnik<select name="lab"><option value="">Belgilanmagan</option><option value="Texnik 1">Texnik 1</option><option value="Texnik 2">Texnik 2</option></select></label><fieldset><legend>Tish formulasi (FDI)</legend><div id="teeth"></div><output id="chosen">Tishni belgilang</output><input type="hidden" name="tooth"></fieldset><div id="constructionFields" hidden></div><div id="implantSizes" hidden></div><div id="toothDetailsFields" hidden></div><label id="brandLabel">Implant turi<select name="brand" required><option value="">Firmani tanlang</option><option>Osstem</option><option>MegaGen</option><option>DIO</option><option>Dentium</option><option>Straumann</option><option>Neobiotech</option></select></label><label id="visitDateLabel"><span id="visitDateTitle">Davolangan sana</span><input name="date" type="text" data-date inputmode="numeric" placeholder="kk.oo.yyyy" maxlength="10" required></label><label class="prosthesis">Qolip olingan<input name="impression" type="text" data-date readonly required></label><label>Narx<input name="cost" type="number" min="0" readonly></label><label>To‘lov<input name="paid" type="number" min="0"></label><label id="initialDateLabel" hidden>To‘lov sanasi<input name="paymentDate" type="text" data-date readonly required disabled></label><label>Qarz<output id="visitDebt">0 so‘m</output></label><label>Izoh<textarea name="note" rows="2"></textarea></label><div class="form-actions"><button class="primary">Yozuvni saqlash</button><button type="button" id="clearTreatment">Tozalash</button></div><button type="button" id="sendToTech" hidden>Texnikka jo‘natish</button><output id="visitStatus" aria-live="polite"></output></form></article><article><h2>Davolash yozuvlari</h2><label>Bo‘lim bo‘yicha <select id="recordKind"><option value="">Barcha bo‘limlar</option><option>Terapiya</option><option>Ortopediya</option><option>Implantatsiya</option><option>Xirurgiya</option></select></label><div id="records"></div></article></section><section id="payments" hidden><article style="grid-column:1/-1"><h2>To‘lovlar</h2><div class="payment-filters"><label>Sana bo‘yicha <input id="paymentDay" data-date readonly placeholder="Barcha sanalar"></label><label>Vrach bo‘yicha <select id="paymentDoctor"><option value="">Barcha vrachlar</option></select></label></div><div id="paymentList"></div><div id="unpaidPanel"><h2 style="margin-top:24px">To‘lanmagan va qisman to‘langan davolashlar</h2><p>Qarzlar joriy qoldiq bo‘yicha hisoblanadi; sana filtri davolash sanasiga qo‘llanadi.</p><div id="unpaidList"></div></div></article></section><section id="expenses" hidden><article><h2>Chiqim kiritish</h2><form id="expenseForm"><label>Sana<input name="date" data-date required></label><label>Summa (so‘m)<input name="amount" type="number" min="1" required></label><label>Nimaga sarflandi?<textarea name="purpose" required></textarea></label><button class="primary">Chiqimni saqlash</button></form></article></section><section id="reports" hidden><article style="grid-column:1/-1"><h2>Hisobot</h2><div class="report-filters"><label>Hisobot davri<select id="reportMode"><option value="day">Kunlik</option><option value="month">Oylik</option><option value="year">Yillik</option></select></label><label id="reportDayLabel">Sana<input id="reportDay" type="date"></label><label id="reportMonthLabel" hidden>Oy<input id="reportMonth" type="month"></label><label id="reportYearLabel" hidden>Yil<input id="reportYear" type="number" min="1900" max="9999" step="1"></label></div><div class="report-actions"><label>Fayl formati<select id="reportFormat"><option value="docx">Word (.docx)</option><option value="xlsx">Excel (.xlsx)</option><option value="pdf">PDF (.pdf)</option></select></label><button type="button" id="reportDownload" class="primary">Yuklab olish</button><button type="button" id="reportPrintButton">Chop etish</button><button type="button" id="reportShare">Ulashish</button></div><output id="reportExportStatus" aria-live="polite"></output><div id="reportSummary" class="report-summary" aria-live="polite"></div><h3>Vrachlar bo‘yicha hisobot</h3><p>Bemor soni davolash sanasi bo‘yicha, tushum esa haqiqiy to‘lov sanasi bo‘yicha hisoblanadi.</p><div class="scroll"><table><thead><tr><th>Vrach</th><th>Davolangan bemorlar</th><th>Davolash yozuvlari</th><th>Topshirilgan pul (so‘m)</th></tr></thead><tbody id="reportDoctors"></tbody><tfoot id="reportDoctorTotal"></tfoot></table></div><h3>Chiqimlar</h3><div class="scroll"><table><thead><tr><th>Sana</th><th>Nimaga sarflandi</th><th>Summa (so‘m)</th></tr></thead><tbody id="reportExpenses"></tbody><tfoot id="reportExpenseTotal"></tfoot></table></div></article></section><section id="profile" hidden><article><h2>Bemor ma’lumotlari</h2><img id="profilePhoto" class="patient-profile-photo" alt="Bemor rasmi" hidden><h3 id="profileName"></h3><div id="profileInfo"></div><div id="card40"></div><h3>Tashrif sanalari</h3><ul id="profileBookings"></ul><button id="editCard" class="primary">Kartani tahrirlash</button><button type="button" id="deletePatient" class="delete-patient">O‘chirish</button></article><article><h2 id="profileHistoryTitle">Kasallik tarixi</h2><div id="history"></div></article></section><dialog id="deletePatientDialog"><h2>Bemorni o‘chirish</h2><p id="deletePrompt"></p><p>Bemor kartasi, qabullari, davolash va to‘lov yozuvlari o‘chiriladi.</p><form method="dialog" class="confirm-actions"><button value="no" autofocus>Yo‘q</button><button value="yes" class="delete-patient">Ha</button></form></dialog><dialog id="attendanceDialog"><h2>Qabul holati</h2><p id="attendanceName"></p><div class="confirm-actions"><button type="button" id="attended" class="primary">Keldi</button><button type="button" id="missed">Kelmadi</button><button type="button" id="cancelAttendance">Yopish</button></div></dialog><dialog id="orthoDialog"><div class="ortho-head"><div><h2>Ortopediya ish kartasi</h2><p id="orthoPatient"></p></div><button type="button" id="orthoClose">Yopish</button></div><form id="orthoForm"><div class="ortho-grid"><div><h3>Tish formulasi</h3><div id="orthoChart"></div><p id="orthoSelected"></p><div id="orthoConstruct"></div></div><div><h3>Texnik ma’lumotlar</h3><label>Tish rangi<input name="shade" placeholder="Masalan A2"></label><label>Texnik / laboratoriya<select name="lab" required><option value="">Texnikni tanlang</option><option value="Texnik 1">Texnik 1</option><option value="Texnik 2">Texnik 2</option></select></label><label>Qo‘shimcha ma’lumot<textarea name="technical" rows="3"></textarea></label><label>Rasmlar<input type="file" id="orthoFiles" accept="image/png,image/jpeg,image/webp" multiple></label><div id="orthoPhotos"></div><p>PDF faqat tanlangan texnikka Telegram bot orqali yuboriladi. Sinov rejimi: faqat namunaviy ma’lumot va rasmlardan foydalaning.</p><div id="orthoDownloads"></div><output id="orthoStatus" aria-live="polite"></output></div></div><div class="form-actions"><button class="primary">Texnikka jo‘natish</button></div></form></dialog></main>
 <style>.patient-photo-picker{display:grid;gap:8px}.patient-photo-picker img,.patient-profile-photo{width:120px;height:120px;object-fit:cover;border:1px solid #aacbdc;border-radius:12px}.patient-photo-picker [hidden],.patient-profile-photo[hidden]{display:none!important}#orthoChart{display:block!important;background:#f9fcfd!important;border:1px solid #c4d9e6;border-radius:14px!important;padding:8px!important;text-align:center}#orthoChart>svg{width:min(100%,350px)!important;height:auto!important;display:block;margin:auto}.ortho-tooth-target{cursor:pointer;outline:none}.ortho-tooth-target:hover .ortho-tooth-outline,.ortho-tooth-target:focus .ortho-tooth-outline{stroke:#126db5;stroke-width:4}.payment-filters,.report-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:12px 0 20px}.payment-filters label,.report-filters label{display:grid;gap:6px;min-width:0}.report-filters label[hidden]{display:none!important}.report-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 24px}.report-summary>div{padding:16px;border:1px solid #b5d3e5;border-radius:12px;background:#ffffff78}.report-summary strong,.report-summary small{display:block}.report-summary strong{margin-top:8px;font-size:1.2rem;overflow-wrap:anywhere}#reports table{min-width:560px;width:100%}#reports tfoot{font-weight:700;background:#cce6f7}#reports th:not(:first-child),#reportDoctors td:not(:first-child),#reportDoctorTotal td:not(:first-child){text-align:right}#reportExpenses td:last-child,#reportExpenseTotal td:last-child{text-align:right}#expenses:not([hidden]){grid-template-columns:minmax(0,680px)}#accountList li{display:flex;align-items:center;justify-content:space-between;gap:12px}#accountList small{display:block;margin-top:4px}#cancelAccountEdit[hidden]{display:none!important}@media(max-width:650px){.payment-filters,.report-filters{grid-template-columns:1fr}.report-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}.record-detail.tooth-heading,.tooth-heading{font-weight:700;margin-top:10px}.tooth-row-detail{padding-left:12px}.attendance-action{white-space:nowrap;flex:none}@media(max-width:600px){#appointments li{flex-wrap:wrap}.attendance-action{margin-left:auto}}.tooth-detail{margin:10px 0;padding:12px;border:1px solid #b5d3e5;border-radius:12px}.tooth-detail label{margin:8px 0}.tooth-detail legend{font-weight:700}.tooth-subtotal{font-weight:650;text-align:right;margin:8px 0 0}.payment-status{display:inline-block;padding:3px 8px;border-radius:7px;font-weight:650;font-size:.9em;color:#334e63;background:#e5edf4}.payment-status.paid,.payment-status.free{background:#d6f3df;color:#17643a}.payment-status.partial{background:#fff0bd;color:#785600}.payment-status.unpaid{background:#fbe0e1;color:#a1192b}#toothDetailsFields[hidden]{display:none!important}#bookingPanel[hidden]{display:none!important}#calendar:has(#bookingPanel[hidden]):not([hidden]){grid-template-columns:1fr}#unpaidList a{color:inherit}#telegram:not([hidden]){grid-template-columns:1fr 1.3fr}#telegramRequests .visit-entry{margin:10px 0}#telegramRequests .request-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#telegramRequests .request-actions button{font-size:.875rem}@media(max-width:850px){#telegram:not([hidden]){grid-template-columns:1fr}}
@@ -190,9 +203,9 @@ SOFTWARE.
   }
 }
 </style>
-<link rel="stylesheet" href="/settings.css">
+<link rel="stylesheet" href="/settings.css"><link rel="stylesheet" href="/desk.css"><script src="/desk.js"></script>
 <div id="reportPrint" hidden></div><script src="ortho-chart.js"></script><script src="ortho-pdf.js"></script><script src="report-export.js"></script>
-<script src="/translations.js"></script><script src="/settings.js"></script><script src="/v40.js"></script><script src="/v41.js"></script>
+<script src="/translations.js"></script><script src="/settings.js"></script><script src="/rx.js"></script><script src="/bridge.js"></script><script src="/v40.js"></script><script src="/v41.js"></script>
 <script>
 const ui=SMSettings.text, el=id=>document.getElementById(id), card=el('card'), booking=el('booking'), treatment=el('treatment');
 const today=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
@@ -200,8 +213,10 @@ const number=v=>Number(v)||0, format=v=>number(v).toLocaleString(SMSettings.loca
 const seed=Array.from({length:8},(_,i)=>[`Demo Bemor ${i+1}`,1990+i,100000*(i+1),i%2*50000]);
 const key='sodiq-maxsum-demo-v1';
 let state={patients:[],bookings:[],records:[],expenses:[],attendance:[]}, selected=null, staffRole=null, staffUsername=null, doctorRoster=[], revision=null, saving=false;
-const roleNames={admin:'Administrator',registrar:'Registrator',doctor:'Vrach'};
+const roleNames={technician:'Texnik',admin:'Administrator',registrar:'Registrator',doctor:'Vrach'};
 const access={admin:['registration','patients','calendar','dental','payments','expenses','reports','profile','settings'],registrar:['registration','patients','calendar','payments','expenses','reports','profile','settings'],doctor:['registration','patients','calendar','dental','profile','settings']};
+for(const role of Object.keys(access))access[role].push('home',...(role==='registrar'?[]:['gallery','lab']),...(role==='admin'?['stock']:[]));
+access.technician=['lab','settings'];
 const allowed=page=>!!access[staffRole]?.includes(page);
 const canFinance=()=>staffRole==='admin'||staffRole==='registrar';
 function nextPatientNumber(){return state.patients.reduce((max,p)=>Math.max(max,Number(p.patientNumber)||0),state.lastPatientNumber||0)+1}
@@ -280,9 +295,7 @@ function syncPatientDoctor(){
  field.value=current;
 }
 function refresh(){
- const reminders=(state.recalls40||[]).filter(b=>!el('day').value||b.date===iso(el('day').value));
- const rc=el('recalls40');rc.hidden=!reminders.length;rc.replaceChildren();
- for(const b of reminders){const a=document.createElement('button');a.type='button';a.textContent='Nazorat · '+date(b.date)+' · '+name(b.patient);a.onclick=()=>location.hash='bemor/'+encodeURIComponent(b.patient);rc.append(a)}
+ if(staffRole==='technician')return;
  syncPatientDoctor();
  const addresses=[...new Set(state.patients.map(p=>p.address?.trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'uz'));
  el('savedAddresses').replaceChildren(...addresses.map(value=>new Option(value,value)));
@@ -299,7 +312,7 @@ for(const a of bookings){
    state.bookings=previous.filter(item=>item!==a);
    if(!await save()){state.bookings=previous;alert((ui('Qabulni o‘chirib bo‘lmadi.')));return}refresh();
  });
- remove.className='delete-appointment';remove.setAttribute('aria-label',(ui('Qabulni o‘chirish')));remove.title=(ui('Qabulni o‘chirish'));if(staffRole==='admin')li.append(remove);
+ smIcon(remove,'trash','Qabulni o‘chirish');remove.className='delete-appointment';remove.setAttribute('aria-label',(ui('Qabulni o‘chirish')));remove.title=(ui('Qabulni o‘chirish'));if(staffRole==='admin')li.append(remove);
  appointments.append(li);
 }
 if(!bookings.length)list('appointments',[]);
@@ -356,7 +369,7 @@ setInterval(refreshDoctorPaymentStatuses,15000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDoctorPaymentStatuses();});
 function paymentBadge(r){const span=document.createElement('span');span.className='payment-status '+(r.paymentStatus||'');span.dataset.paymentRecord=r.id;span.textContent=statusLabel(r);return span;}
 function toothDetailRows(r){
- if(r.toothDetails)return Object.entries(r.toothDetails).flatMap(([tooth,d])=>[[tooth+'-tish','','tooth-heading'],['Shikoyati',d.complaint,'tooth-row-detail'],['Davo rejasi',d.plan,'tooth-row-detail']]);
+ if(r.toothDetails)return Object.entries(r.toothDetails).flatMap(([tooth,d])=>[[tooth+'-tish','','tooth-heading'],['Shikoyati',d.complaint,'tooth-row-detail'],['Davo rejasi',plan431(d.plan),'tooth-row-detail']]);
  return [['Shikoyati',r.complaint],['Davo rejasi',r.plan]];
 }
 function renderRecords(){
@@ -372,11 +385,15 @@ for(const r of state.records.filter(r=>!kind||r.kind===kind).sort((a,b)=>(b.date
  const li=document.createElement('li'),link=document.createElement('a');
  link.href='#bemor/'+encodeURIComponent(r.patient);
  link.textContent=name(r.patient)+' · '+ui(r.kind);
- const fields=[['Vrach',doctorDisplay(r)],['Tish formulasi',r.tooth]];if(staffRole==='doctor')fields.push(['Narx',format(r.cost)+' so‘m']);
+ const fields=[['Vrach',doctorDisplay(r)],['Tish formulasi',Bridge.label(r)]];if(staffRole==='doctor')fields.push(['Narx',format(r.cost)+' so‘m']);
  if(r.kind==='Terapiya'||r.kind==='Xirurgiya')fields.push(...toothDetailRows(r));
- if(r.kind==='Ortopediya')fields.push(['Konstruksiya',r.constructions?Object.entries(r.constructions).map(([t,c])=>t+': '+c).join(', '):r.work],['Texnik',r.lab||'Belgilanmagan']);
+ if(r.kind==='Ortopediya')fields.push(['Konstruksiya',r.constructions?Bridge.entries(r).map(([t,c])=>t+': '+ui(c)).join(', '):r.work],['Texnik',r.lab||'Belgilanmagan']);
  if(r.kind==='Implantatsiya')fields.push(['Implant o‘lchami',r.implantSizes?Object.entries(r.implantSizes).map(([t,v])=>t+': '+v).join(', '):r.work],['Implant firmasi',r.brand]);
- li.append(link);for(const [label,value,style] of fields){const line=document.createElement("div");line.className="record-detail"+(style?" "+style:"");line.textContent=style==="tooth-heading"?label:ui(label)+" · "+(value||"—");if(label==='Narx'&&staffRole==='doctor')line.append(document.createTextNode('  '),paymentBadge(r));li.append(line)}days.get(key).append(li);
+ li.append(link);for(const [label,value,style] of fields){const line=document.createElement("div");line.className="record-detail"+(style?" "+style:"");line.textContent=style==="tooth-heading"?label:ui(label)+" · "+(value||"—");if(label==='Narx'&&staffRole==='doctor')line.append(document.createTextNode('  '),paymentBadge(r));li.append(line)}
+ if(staffRole==='admin'||(staffRole==='doctor'&&r.doctor===staffUsername&&r.doctorSource!=='legacy-random')){
+   const rx=yearButton('Tavsiya va retsept',()=>SMRx.open(r));smIcon(rx,'rx','Tavsiya va retsept',true);rx.className='rxShortcut';li.append(rx);
+ }
+ days.get(key).append(li);
 }
 if(!days.size)host.textContent=(ui('Davolash yozuvlari hali yo‘q.'));
 }
@@ -539,11 +556,15 @@ function attachCalendar(input){
 for(const input of document.querySelectorAll('[data-date]'))attachCalendar(input);
 function collect(form){const values=Object.fromEntries(new FormData(form));for(const field of form.querySelectorAll('[data-date]')){if(field.disabled)continue;const value=iso(field.value);if((field.required||field.value)&&!value){field.setCustomValidity((ui('Haqiqiy sanani kk.oo.yyyy shaklida kiriting.')));field.reportValidity();return null}values[field.name]=value}return values}
 booking.onsubmit=async e=>{e.preventDefault();if(staffRole==='doctor')return;const a=collect(booking);if(!a||!a.doctor)return;state.bookings.push(a);if(!await save()){state.bookings.pop();return;}el('day').value=date(a.date);refresh()};
-const chart=el('teeth'), picked=new Set();
+for(const b of document.querySelectorAll('#settingsNav button'))smIcon(b,b.dataset.settingsTab,b.textContent.trim(),true);
+const chart=el('teeth'), picked=new Set(),mostGroups=[];
 function showTeeth(){treatment.elements.tooth.value=[...picked].sort().join(' ');el('chosen').textContent=treatment.elements.tooth.value||'Tishni belgilang';for(const b of chart.querySelectorAll('button'))b.setAttribute('aria-pressed',picked.has(b.dataset.tooth));visitFields()}
-for(const numbers of [[18,17,16,15,14,13,12,11,21,22,23,24,25,26,27,28],[48,47,46,45,44,43,42,41,31,32,33,34,35,36,37,38]]){
- const row=document.createElement('div');row.className='tooth-row';for(const n of numbers){const b=document.createElement('button');b.type='button';b.dataset.tooth=n;b.innerHTML='<svg viewBox="0 0 24 26" width="24" height="26" aria-hidden="true"><path d="M12 5C8 2 3 4 3 9c0 5 3 7 4 12 .7 3 2.3 3 3 0l1-5c.4-1 1.6-1 2 0l1 5c.7 3 2.3 3 3 0 1-5 4-7 4-12 0-5-5-7-9-4Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>'+n;b.onclick=()=>{const k=String(n);if(picked.has(k))picked.delete(k);else picked.add(k);showTeeth()};row.append(b)}chart.append(row)
+function paintTeeth431(){
+ const patient=treatment.elements.patient.value;
+ const records=state.records.filter(r=>r.patient===patient).sort((a,b)=>String(b.date).localeCompare(a.date));
+ chart.replaceChildren(Desk.formula(records,t=>{if(picked.has(t))picked.delete(t);else picked.add(t);showTeeth()},picked));
 }
+treatment.elements.patient.addEventListener('change',paintTeeth431);
 let lastSavedOrtho=null;
 function updateTechButton(){
  const button=el('sendToTech');
@@ -584,9 +605,11 @@ function updateConstructionFields(){
    }
    row.lastElementChild.disabled=!active;
  }
+ Bridge.editor(host,[...host.children].map(row=>row.dataset.tooth),mostGroups,g=>{g.forEach(t=>picked.add(t));showTeeth()});
+ if(active&&picked.size)el('chosen').textContent=Bridge.label({tooth:[...picked].sort().join(' '),bridges:mostGroups});
 }
 function toothPlanCost(kind,plan){
- const options=procedurePrices[kind]||{},procedures=new Set(String(plan||'').toLowerCase().split(/[,;\n]/).map(x=>x.trim().replace(/^vp dentin$/,'vp dent')));
+ const options=procedurePrices[kind]||{},procedures=new Set(String(plan||'').toLowerCase().split(/[,;\n]/).map(x=>priceKey431(x.trim().replace(/^vp dentin$/,'vp dent'))));
  return [...procedures].reduce((sum,key)=>sum+(Object.hasOwn(options,key)?options[key]:0),0);
 }
 function updateToothDetails(kind){
@@ -605,7 +628,7 @@ function updateToothDetails(kind){
    const preset=document.createElement('select');preset.replaceChildren(...priceOptions(procedurePrices[kind],'Tanlang va rejaga qo‘shing'));
    for(const [title,field] of [['Shikoyati',complaint],['Davolash rejasi',plan],['Reja variantlari',preset]]){const label=document.createElement('label');label.append(ui(title),field);fieldset.append(label);}
    const subtotal=document.createElement('p');subtotal.className='tooth-subtotal';subtotal.textContent='Tish narxi: 0 so‘m';fieldset.append(subtotal);
-   preset.onchange=()=>{const value=preset.value;const existing=plan.value.toLowerCase().split(/[,;\n]/).map(x=>x.trim());if(value&&!existing.includes(value))plan.value=[plan.value.trim(),value].filter(Boolean).join(', ');preset.value='';updatePricing(kind);};
+   preset.onchange=()=>{const value=preset.value;const existing=plan.value.toLowerCase().split(/[,;\n]/).map(x=>x.trim());if(value&&!existing.map(priceKey431).includes(priceKey431(value)))plan.value=[plan.value.trim(),uz431(value)].filter(Boolean).join(', ');preset.value='';updatePricing(kind);};
    host.append(fieldset);
  }
 }
@@ -650,7 +673,7 @@ function openOrtho(record){
  form.reset();el('orthoStatus').textContent='';
  el('orthoPatient').textContent=name(record.patient)+' · '+date(record.date);
  const selectedTeeth=new Set(String(record.tooth||'').split(/\s+/).filter(Boolean));
- const constructions={...record.constructions};
+ const bridges=structuredClone(record.bridges||[]),constructions={...record.constructions};
  const original=JSON.stringify(record.constructions||{});
  for(const t of selectedTeeth)if(!constructions[t])constructions[t]=record.work||'';
  let photos=[...(record.photos||[])], busy=false;
@@ -662,16 +685,24 @@ function openOrtho(record){
  function cost(){return [...selectedTeeth].reduce((sum,t)=>sum+(constructionPrices[constructions[t]]||0),0)}
  function render(){
    chart.replaceChildren();container.replaceChildren();
-   OrthoChart.render(chart,selectedTeeth,t=>{if(selectedTeeth.has(t))selectedTeeth.delete(t);else selectedTeeth.add(t);render();});
+
    el('orthoSelected').textContent=(""+ui("Tanlangan tishlar:")+" ")+([...selectedTeeth].sort().join(', ')||'—');
    for(const t of [...selectedTeeth].sort()){
      const label=document.createElement('label'), select=document.createElement('select');
-     select.required=true;select.replaceChildren(new Option((ui('Konstruksiyani tanlang')),''),...Object.keys(constructionPrices).map(v=>new Option(v,v)));
+     select.required=true;select.replaceChildren(new Option((ui('Konstruksiyani tanlang')),''),...Object.keys(constructionPrices).map(v=>new Option(ui(v),v)));
      if(constructions[t]&&!Object.hasOwn(constructionPrices,constructions[t]))select.add(new Option(constructions[t],constructions[t]));
      select.value=constructions[t]||'';select.onchange=()=>{constructions[t]=select.value};
      label.append('Tish '+t,select);container.append(label);
    }
-
+   Bridge.editor(container,[...selectedTeeth].sort(),bridges,g=>{g.forEach(t=>selectedTeeth.add(t));render()},constructions);
+   OrthoChart.render(chart,selectedTeeth,t=>{
+     if(selectedTeeth.has(t)){
+       if(bridges.some(g=>g.includes(t))){alert('Bu tish most tarkibida. Avval mostni ajrating.');return}
+       selectedTeeth.delete(t);
+     }else selectedTeeth.add(t);
+     render();
+   },bridges);
+   if(bridges.length)el('orthoSelected').textContent=ui('Tanlangan tishlar:')+' '+Bridge.label({tooth:[...selectedTeeth].sort().join(' '),bridges});
  }
  el('orthoFiles').onchange=async e=>{
    busy=true;
@@ -688,7 +719,7 @@ function openOrtho(record){
    e.preventDefault();if(busy)return;if(!selectedTeeth.size){el('orthoStatus').textContent=(ui('Tishni tanlang.'));return}
    const next=Object.fromEntries([...selectedTeeth].sort().map(t=>[t,constructions[t]]));
    const before={...record};
-   Object.assign(record,{tooth:[...selectedTeeth].sort().join(' '),constructions:next,shade:form.elements.shade.value,lab:form.elements.lab.value,technical:form.elements.technical.value,photos});
+   Object.assign(record,{tooth:[...selectedTeeth].sort().join(' '),constructions:next,bridges,shade:form.elements.shade.value,lab:form.elements.lab.value,technical:form.elements.technical.value,photos});
    if(JSON.stringify(next)!==original){if(Object.values(next).every(v=>Object.hasOwn(constructionPrices,v)))record.cost=cost();else {Object.assign(record,before);el('orthoStatus').textContent='Narx hisoblash uchun ro‘yxatdan konstruksiya tanlang.';return}}
    if(!await save()){for(const k of Object.keys(record))delete record[k];Object.assign(record,before);el('orthoStatus').textContent='Saqlanmadi. Rasm hajmini kamaytiring.';return}
    const patient=state.patients.find(p=>p.id===record.patient);
@@ -719,12 +750,12 @@ function openOrtho(record){
 }
 treatment.onsubmit=async e=>{e.preventDefault();visitFields();const r=collect(treatment);if(!r)return;r.doctor=staffRole==='doctor'?staffUsername:el('treatmentDoctor').value;if(!r.doctor){el('visitStatus').textContent=(ui('Vrachni tanlang.'));return;}r.doctorSource='assigned';if(staffRole==='doctor'){delete r.paid;delete r.paymentDate;}if(!picked.size){el('visitStatus').textContent='Tish formulasidan kamida bitta tishni tanlang.';return}if(['Terapiya','Xirurgiya'].includes(r.kind))r.toothDetails=collectToothDetails();
 if(r.kind==='Ortopediya'){
- r.date=r.impression;r.constructions=Object.fromEntries([...picked].sort().map(tooth=>[tooth,r['construction'+tooth]]));
+ r.date=r.impression;if(mostGroups.length)r.bridges=structuredClone(mostGroups);r.constructions=Object.fromEntries([...picked].sort().map(tooth=>[tooth,r['construction'+tooth]]));
  for(const tooth of picked)delete r['construction'+tooth];
 }if(r.kind==='Implantatsiya'){
  r.implantSizes=Object.fromEntries([...picked].sort().map(tooth=>[tooth,r['implantSize'+tooth]]));
  for(const tooth of picked)delete r['implantSize'+tooth];
-}state.records.unshift(r);const stored=await save();if(!stored){state.records=state.records.filter(item=>item!==r);return;}treatment.reset();syncDoctor();if(staffRole==='admin')el('treatmentDoctor').value=r.doctor;visitDefaults();treatment.elements.patient.value=r.patient;treatment.elements.kind.value=r.kind;treatment.elements.date.value=date(today);picked.clear();showTeeth();visitFields();refresh();el('visitStatus').textContent=stored?(ui('Tashrif tarixga qo‘shildi.')):'Tashrif faqat joriy oynada saqlandi.';if(stored&&r.kind==='Ortopediya'){lastSavedOrtho=r;el('visitStatus').textContent='Tashrif saqlandi. Texnikka jo‘natish tugmasidan ish kartasini oching.'}else lastSavedOrtho=null};
+}state.records.unshift(r);const stored=await save();if(!stored){state.records=state.records.filter(item=>item!==r);return;}treatment.reset();syncDoctor();if(staffRole==='admin')el('treatmentDoctor').value=r.doctor;visitDefaults();treatment.elements.patient.value=r.patient;treatment.elements.kind.value=r.kind;treatment.elements.date.value=date(today);picked.clear();mostGroups.length=0;showTeeth();visitFields();refresh();el('visitStatus').textContent=stored?(ui('Tashrif tarixga qo‘shildi.')):'Tashrif faqat joriy oynada saqlandi.';if(stored&&r.kind==='Ortopediya'){lastSavedOrtho=r;el('visitStatus').textContent='Tashrif saqlandi. Texnikka jo‘natish tugmasidan ish kartasini oching.'}else lastSavedOrtho=null};
 el('sendToTech').onclick=()=>{
  const patient=treatment.elements.patient.value;
  if(!patient){el('visitStatus').textContent=(ui('Bemorni tanlang.'));return}
@@ -735,11 +766,12 @@ el('sendToTech').onclick=()=>{
 };
 el('new').onclick=()=>{load(null);card.elements.name.focus()};el('search').oninput=rows;el('debts').onchange=rows;el('day').onchange=refresh;
 el('clearBooking').onclick=()=>{booking.reset();booking.elements.date.value=date(today);booking.elements.patient.focus()};
-el('clearTreatment').onclick=()=>{lastSavedOrtho=null;treatment.reset();syncDoctor();picked.clear();visitDefaults();treatment.elements.date.value=date(today);showTeeth();el('visitStatus').textContent='';treatment.elements.patient.focus()};
+el('clearTreatment').onclick=()=>{lastSavedOrtho=null;treatment.reset();syncDoctor();picked.clear();mostGroups.length=0;visitDefaults();treatment.elements.date.value=date(today);paintTeeth431();showTeeth();el('visitStatus').textContent='';treatment.elements.patient.focus()};
 function show(page){
- if(!allowed(page))page='registration';
- for(const id of ['registration','patients','calendar','dental','payments','expenses','reports','profile','settings'])el(id).hidden=id!==page;
- for(const b of document.querySelectorAll('[data-tab]')){b.hidden=!allowed(b.dataset.tab);const active=b.dataset.tab===page||(page==='profile'&&b.dataset.tab==='patients');b.classList.toggle('active',active);b.setAttribute('aria-pressed',active)}
+ if(!allowed(page))page=staffRole==='technician'?'lab':'home';
+ Desk.showPage(page);
+ for(const id of ['home','lab','gallery','stock','registration','patients','calendar','dental','payments','expenses','reports','profile','settings'])el(id).hidden=id!==page;
+ for(const b of document.querySelectorAll('.clinic-header [data-tab]')){b.hidden=!allowed(b.dataset.tab);const active=b.dataset.tab===page||(page==='profile'&&b.dataset.tab==='patients');b.classList.toggle('active',active);b.setAttribute('aria-pressed',active)}
 }
 async function telegramCall(path,options={}){
  const response=await fetch(path,{credentials:'same-origin',...options,headers:{...(options.body?{'Content-Type':'application/json'}:{}),...(options.headers||{})}});
@@ -888,6 +920,7 @@ function editHistoryVisit(visit){
  form.append(mapped);
  const mapKey=['toothDetails','constructions','implantSizes'].find(key=>visit[key]);
  const toothField=fields.get('tooth').input;
+ const links=structuredClone(visit.bridges||[]);
  const draft=structuredClone(visit[mapKey]||{});
  let rows=new Map();
  function retainRows(){
@@ -911,6 +944,9 @@ function editHistoryVisit(visit){
      });
      else rows.set(tooth,field(box,mapKey==='constructions'?'Konstruksiya':'Implant o‘lchami',existing,mapKey==='constructions'?'construction':'text'));
    }
+   if(mapKey==='constructions')Bridge.editor(mapped,ids,links,g=>{
+     toothField.value=[...new Set([...ids,...g])].sort().join(' ');showHistoryTeeth()
+   });
  }
  toothField.onchange=showHistoryTeeth;
  showHistoryTeeth();
@@ -927,7 +963,7 @@ function editHistoryVisit(visit){
      if(value!==(visit[key]||''))changes[key]=value;
    }
    if(mapKey){
-     showHistoryTeeth();retainRows();
+     showHistoryTeeth();retainRows();if(JSON.stringify(links)!==JSON.stringify(visit.bridges||[]))changes.bridges=links;
      const values=Object.fromEntries([...rows.keys()].map(tooth=>[tooth,draft[tooth]]));
      const old=visit[mapKey];
      if(Object.keys(values).length!==Object.keys(old).length||Object.keys(values).some(tooth=>{
@@ -945,10 +981,25 @@ function editHistoryVisit(visit){
 }
 
 function historyVisitControls(panel,visit){
- if(staffRole!=='admin'&&(staffRole!=='doctor'||visit.doctor!==staffUsername))return;
  const tools=document.createElement('div');
  tools.className='visit-controls';
- tools.append(yearButton('Tahrirlash',()=>editHistoryVisit(visit)));
+ const canEdit=staffRole==='admin'||(staffRole==='doctor'&&visit.doctor===staffUsername);
+ if(staffRole!=='registrar'&&visit.kind==='Ortopediya'){
+   const work=yearButton('Ortopediya ish kartasi',()=>openOrtho(visit));
+   smIcon(work,'work','Ortopediya ish kartasi');tools.append(work);
+ }
+ if(canFinance()){
+   const pay=SM41.action(visit);
+   smIcon(pay,'receipt','To‘lov qo‘shish');
+   if(pay.disabled)pay.title=ui('Qarz qolmagan');
+   tools.append(pay);
+ }
+ if(!canEdit){if(tools.children.length)panel.append(tools);return}
+ if(visit.doctorSource!=='legacy-random'||staffRole==='admin'){
+   const rx=yearButton('Tavsiya va retsept',()=>SMRx.open(visit));
+   smIcon(rx,'rx','Tavsiya va retsept');tools.append(rx);
+ }
+ const pencil=yearButton('Tahrirlash',()=>editHistoryVisit(visit));smIcon(pencil,'edit','Tahrirlash');tools.append(pencil);
  if(staffRole==='admin'){
    const button=yearButton('Davolash yozuvini o‘chirish',async()=>{
      if(saving||!await SM41.confirmDelete(visit))return;
@@ -957,7 +1008,7 @@ function historyVisitControls(panel,visit){
      catch(error){alert(error.message);}
      finally{button.disabled=false;}
    });
-   button.classList.add('delete-patient');
+   smIcon(button,'trash','Davolash yozuvini o‘chirish');button.classList.add('delete-patient');
    tools.append(button);
  }
  panel.append(tools);
@@ -986,21 +1037,27 @@ function visitActions(panel,visit){
    panel.append(box);
  }
  if(staffRole!=='registrar'&&visit.kind==='Ortopediya')editor('Taqilgan sana',[['Taqilgan sana','date',visit.fitted||'',null,false]],value=>visit.fitted=value);
- if(canFinance())panel.append(SM41.action(visit));
+
 }
 function route(scroll=true){
  if(!staffRole)return;const path=location.hash.slice(1);
+ if(staffRole==='technician'&&!path.startsWith('settings')){show('lab');return}
+ if(path.startsWith('rx/')){
+   const r=state.records.find(x=>'rx/'+encodeURIComponent(x.id)===path);
+   if(!r||staffRole==='registrar'){location.hash='patients';return}
+   window.history.replaceState(null,'','#bemor/'+encodeURIComponent(r.patient));route(false);SMRx.open(r);return;
+ }
  if(!path.startsWith('bemor/')){
    const page=path==='staffAccounts'||path.startsWith('settings')?'settings':
-     ['registration','calendar','dental','payments','expenses','reports'].includes(path)?path:'patients';
+     ['home','lab','gallery','stock','patients','registration','calendar','dental','payments','expenses','reports'].includes(path)?path:'home';
    show(page);
-   if(page==='dental')SM40.load().then(()=>visitFields()).catch(e=>el('visitStatus').textContent=e.message);if(page==='settings')SMSettings.open(path==='staffAccounts'?'accounts':path.split('/')[1]);
+   if(page==='dental')paintTeeth431();if(page==='dental')SM40.load().then(()=>visitFields()).catch(e=>el('visitStatus').textContent=e.message);if(page==='settings')SMSettings.open(path==='staffAccounts'?'accounts':path.split('/')[1]);
    return;
  }
  if(!allowed('profile')){show('registration');return;}
  const p=state.patients.find(x=>'bemor/'+encodeURIComponent(x.id)===path);
  if(!p){show('patients');return}
- show('profile');SM40.profile(p).catch(e=>el('card40').textContent=e.message);el('profileName').textContent=p.name;const photo=el('profilePhoto');photo.hidden=!p.photo;if(p.photo)photo.src=p.photo;else photo.removeAttribute('src');el('profileHistoryTitle').textContent=staffRole==='registrar'?(ui('Davolash to‘lovlari')):(ui('Kasallik tarixi'));
+ show('profile');SM40.profile(p,window.smCardTab43||'Umumiy').catch(e=>el('card40').textContent=e.message);window.smCardTab43='';el('profileName').textContent=p.name;const photo=el('profilePhoto');photo.hidden=!p.photo;if(p.photo)photo.src=p.photo;else photo.removeAttribute('src');el('profileHistoryTitle').textContent=staffRole==='registrar'?(ui('Davolash to‘lovlari')):(ui('Kasallik tarixi'));
  details('profileInfo',[['ID',p.patientNumber],['Tug‘ilgan yili',p.year],['Telefon',p.phone],['Passport',p.passport],['Manzil',p.address]]);
  const visits=[...state.records.filter(r=>r.patient===p.id),...state.attendance.filter(a=>a.patient===p.id).map(a=>({...a,kind:'Qabulga kelmadi'}))];
  visits.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
@@ -1013,10 +1070,10 @@ function route(scroll=true){
    fields.id='visit-detail-'+index;panel.append(title,fields);history.append(panel);if(v.kind==='Qabulga kelmadi')continue;
    const rows=[['Vrach',doctorDisplay(v)]];
    if(staffRole!=='registrar'){if(v.toothDetails)rows.push(...toothDetailRows(v));else if(v.complaint||v.plan||!['Ortopediya','Implantatsiya'].includes(v.kind))rows.push(['Shikoyati',v.complaint],['Davolash rejasi',v.plan]);if(v.brand)rows.push(['Implant turi',v.brand]);
-   if(v.tooth)rows.push(['Tish raqami',v.tooth]);
+   if(v.tooth)rows.push(['Tish raqami',Bridge.label(v)]);
    if(v.implantSizes)for(const [tooth,size] of Object.entries(v.implantSizes))rows.push(['Implant o‘lchami · '+tooth,size]);
    if(v.note)rows.push(['Izoh',v.note]);
-   if(v.constructions)for(const [tooth,construction] of Object.entries(v.constructions))rows.push(['Konstruksiya · '+tooth,construction]);
+   if(v.constructions)for(const [tooth,construction] of Bridge.entries(v))rows.push(['Konstruksiya · '+tooth,ui(construction)]);
    if(v.work)rows.push([v.kind==='Implantatsiya'?'Implant o‘lchami':'Konstruksiya',v.work]);
    if(v.kind==='Ortopediya')rows.push(['Qolip olingan sana',date(v.impression)]);
    
@@ -1024,11 +1081,11 @@ function route(scroll=true){
    rows.push(['Narx',format(v.cost)+' so‘m']);if(canFinance())rows.push(['To‘langan',format(paidTotal(v))+' so‘m'],['Chegirma',format(SM41.discount(v))+' so‘m'],['Qarz',format(balance(v))+' so‘m']);
    details(fields.id,rows);if(staffRole==='doctor'){const priceLine=[...fields.children].find(e=>e.querySelector('strong')?.textContent.startsWith('Narx'));if(priceLine)priceLine.append(document.createTextNode('  '),paymentBadge(v));}
    if(staffRole!=='registrar'&&v.kind==='Ortopediya'){
-     panel.append(yearButton('Ortopediya ish kartasi',()=>openOrtho(v)));
+
      for(const photo of v.photos||[]){const img=document.createElement('img');img.src=photo.data;img.alt=photo.name;img.style.cssText='width:120px;height:90px;object-fit:contain;margin:8px';panel.append(img)}
    }
-   historyVisitControls(panel,v);
    visitActions(panel,v);
+   historyVisitControls(panel,v);
  }
  el('deletePatient').hidden=staffRole!=='admin';el('editCard').hidden=staffRole!=='admin';
  el('deletePatient').onclick=()=>{
@@ -1048,14 +1105,15 @@ function route(scroll=true){
  el('editCard').onclick=()=>{load(p);location.hash='registration';show('registration');window.scrollTo(0,0);card.elements.name.focus()};if(scroll)window.scrollTo(0,0);
 }
 
-for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{location.hash=b.dataset.tab;window.scrollTo(0,0)};
+Desk.init();
+for(const b of document.querySelectorAll('.clinic-header [data-tab]'))b.onclick=()=>{location.hash=b.dataset.tab;window.scrollTo(0,0)};
 window.addEventListener('hashchange',async()=>{if((staffRole==='registrar'||staffRole==='doctor')&&!saving){el('clinicMain').inert=true;try{await reloadClinic();refresh();}catch(error){alert(error.message);}finally{el('clinicMain').inert=false;}}route();});
 for(const f of [booking,treatment])f.elements.date.value=date(today);showTeeth();visitFields();load(null);
 async function reloadClinic(){const result=await telegramCall('/api/staff/state');state=result.state;revision=result.version;doctorRoster=result.doctors||[];normalizeState();syncDoctor();}
 let syncingPatientList=false;
 function patientListIdle(){
  return SMSettings.isShared()&&staffRole&&revision&&!saving&&!document.hidden&&
-   !el('clinicMain').inert&&!el('patients').hidden&&!document.querySelector('dialog[open]');
+   !el('clinicMain').inert&&(!el('patients').hidden||!el('home').hidden||staffRole==='technician'&&!el('lab').hidden)&&!document.querySelector('dialog[open]');
 }
 async function syncSharedPatients(){
  if(syncingPatientList||!patientListIdle())return;
@@ -1069,7 +1127,7 @@ async function syncSharedPatients(){
   state=result.state;
   revision=result.version;
   doctorRoster=result.doctors||[];
-  normalizeState();syncDoctor();refresh();
+  normalizeState();syncDoctor();refresh();if(!el('home').hidden)Desk.showPage('home');if(!el('lab').hidden)Desk.showPage('lab');
  }catch{
   // The next interval checks again when the connection returns.
  }finally{syncingPatientList=false;}
@@ -1084,7 +1142,7 @@ function renderStaffLanguage(user){
  }
 }
 async function startStaff(user){
- staffRole=user.role;staffUsername=user.staff_key||user.username;await SMSettings.init(user);await reloadClinic();await SM40.load();
+ staffRole=user.role;staffUsername=user.staff_key||user.username;await SMSettings.init(user);await reloadClinic();if(staffRole==='technician'){renderStaffLanguage(user);el('staffLogin').hidden=true;el('clinicMain').hidden=false;el('top43').hidden=true;el('refreshFinance').hidden=false;route();return}await SM40.load();
  if(!revision){
    if(staffRole!=='admin')throw Error('Avval administrator dasturga kirishi kerak.');
    let legacy=null;try{legacy=JSON.parse(localStorage.getItem(key));}catch{}
@@ -1111,18 +1169,27 @@ el('staffLogout').onclick=async()=>{stopPatientPolling();try{await telegramCall(
 function resetAccountForm(){
  const form=el('accountForm');form.reset();form.elements.originalUsername.value='';form.elements.password.required=true;el('accountTitle').textContent=(ui('Xodim yaratish'));el('cancelAccountEdit').hidden=true;
 }
+const accountDialog=el('accountDialog');
+function openAccount432(){
+ el('cancelAccountEdit').hidden=false;el('accountStatus').textContent='';el('accountNotice').textContent='';
+ if(!accountDialog.open)accountDialog.showModal();
+ accountDialog.scrollTop=0;el('accountForm').elements.username.focus();
+}
+el('createAccount').onclick=()=>{resetAccountForm();openAccount432()};
+accountDialog.onclose=resetAccountForm;
+window.addEventListener('hashchange',()=>{if(accountDialog.open)accountDialog.close()});
 function editAccount(user){
  const form=el('accountForm');form.elements.originalUsername.value=user.username;form.elements.username.value=user.username;form.elements.role.value=user.role;form.elements.password.value='';form.elements.password.required=false;
- el('accountTitle').textContent=user.staff_key.toUpperCase()+' · '+ui('Tahrirlash');el('cancelAccountEdit').hidden=false;el('accountStatus').textContent='';form.elements.username.focus();
+ el('accountTitle').textContent=user.staff_key.toUpperCase()+' · '+ui('Tahrirlash');el('cancelAccountEdit').hidden=false;openAccount432();
 }
-el('cancelAccountEdit').onclick=()=>{resetAccountForm();el('accountStatus').textContent='';};
+el('cancelAccountEdit').onclick=()=>accountDialog.close();
 async function loadAccounts(){
  try{
    const result=await telegramCall('/api/staff/accounts'),host=el('accountList');host.replaceChildren();
    for(const u of result.users){u.staff_key??=u.username;const li=document.createElement('li'),body=document.createElement('div'),title=document.createElement('strong'),meta=document.createElement('small');
      title.textContent=u.staff_key.toUpperCase()+' · '+ui(roleNames[u.role]);meta.textContent=ui('Login')+': '+u.username;body.append(title,meta);li.append(body,yearButton('Tahrirlash',()=>editAccount(u)));host.append(li);}
- }catch(error){el('accountStatus').textContent=error.message;}
+ }catch(error){el('accountNotice').textContent=error.message;}
 }
-el('accountForm').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget,btn=form.querySelector('button');btn.disabled=true;try{const values=Object.fromEntries(new FormData(form));const result=await telegramCall('/api/staff/accounts',{method:'POST',body:JSON.stringify(values)});resetAccountForm();if(result.relogin){location.reload();return;}el('accountStatus').textContent=(ui('Xodim saqlandi.'));await loadAccounts();await reloadClinic();refresh();}catch(error){el('accountStatus').textContent=error.message}finally{btn.disabled=false}};
+el('accountForm').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget,btn=form.querySelector('button');btn.disabled=true;try{const values=Object.fromEntries(new FormData(form));const result=await telegramCall('/api/staff/accounts',{method:'POST',body:JSON.stringify(values)});resetAccountForm();if(result.relogin){location.reload();return;}accountDialog.close();el('accountNotice').textContent=ui('Xodim saqlandi.');await loadAccounts();await reloadClinic();refresh();}catch(error){el('accountStatus').textContent=error.message}finally{btn.disabled=false}};
 (async()=>{try{const user=await telegramCall('/api/staff/me');await startStaff(user);}catch(error){staffRole=null;el('clinicMain').hidden=true;el('staffLogin').hidden=false;}})();
 </script></html>

@@ -6,7 +6,7 @@ async function passwordHash(password,salt){
  const key=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveBits']);
  return hex(await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:100000,hash:'SHA-256'},key,256));
 }
-const roles=['admin','registrar','doctor'];
+const roles=['admin','registrar','doctor','technician'];
 const platform=request=>request.headers.get('oai-authenticated-user-id');
 const originOk=request=>request.headers.get('Origin')===new URL(request.url).origin;
 const sessionToken=request=>request.headers.get('Cookie')?.match(/(?:^|;\s*)sm_staff=([a-f0-9]{64})(?:;|$)/)?.[1];
@@ -73,7 +73,7 @@ async function readClinic(env){
  return {version:head.version,state:JSON.parse(results.map(x=>x.content).join(''))};
 }
 const patientFields=['id','patientNumber','name','year','phone','passport','address','photo','date','telegramRequestId','registeredDoctor'];
-const clinicalFields=['cost','doctor','doctorSource','id','patient','kind','date','tooth','toothDetails','complaint','plan','brand','impression','note','work','constructions','implantSizes','shade','lab','technical','photos','fitted'];
+const clinicalFields=['cost','doctor','doctorSource','id','patient','kind','date','tooth','toothDetails','complaint','plan','brand','impression','note','work','bridges','constructions','implantSizes','shade','lab','technical','photos','fitted'];
 const financialFields=['id','patient','kind','date','doctor','doctorSource','cost','paid','paymentDate','payments'];
 const pick=(obj,keys)=>Object.fromEntries(keys.filter(k=>Object.hasOwn(obj,k)).map(k=>[k,obj[k]]));
 function doctorPatientIds(s,username,shared){
@@ -85,8 +85,6 @@ function doctorPatientIds(s,username,shared){
 function paymentStatus(r){const price=Math.max(0,Number(r.cost)||0),paid=(Number(r.paid)||0)+(r.payments||[]).reduce((sum,p)=>sum+(Number(p.amount)||0)+(Number(p.discount)||0),0);return price===0&&paid===0?'free':paid>=price?'paid':paid>0?'partial':'unpaid';}
 function roleView(s,role,username,shared){
  const view=basicView(s,role,username,shared);
- const ids=new Set(view.patients.map(p=>p.id));
- view.recalls40=(s.extra40?.cards||[]).filter(c=>ids.has(c.id)&&c.recall).map(c=>({patient:c.id,date:c.recall,time:'09:00',note:'Nazorat eslatmasi',recall:true}));
  return view;
 }
 function basicView(s,role,username,shared){
@@ -153,7 +151,7 @@ function combineClinic(current,submitted,role,username,shared){
    const known=new Set(current.bookings.map(b=>b.id));
    for(const b of submitted.bookings)if(!known.has(b.id)){
      if(!ids.has(b.patient)||!b.date||!b.time||typeof b.id!=='string')throw Error('invalid booking');
-     next.bookings.push(pick(b,['id','patient','doctor','date','time','note','telegramRequestId']));known.add(b.id);
+     next.bookings.push(pick(b,['id','patient','doctor','date','time','note','duration','telegramRequestId']));known.add(b.id);
    }
    // Registrators may append receipts to existing visits only. They cannot edit
    // clinical fields, prices, previous receipts, or initial payments.
@@ -195,7 +193,7 @@ function combineClinic(current,submitted,role,username,shared){
      const fields=pick(r,clinicalFields);
      if(known.has(r.id)){
        const old=known.get(r.id);if(old.doctor!==username||old.patient!==r.patient||old.kind!==r.kind)throw Error('invalid record');
-       const edit=pick(fields,['tooth','constructions','shade','lab','technical','photos','fitted']);const changed=JSON.stringify(old.constructions)!==JSON.stringify(edit.constructions);Object.assign(old,edit);if(old.kind==='Ortopediya'&&changed)old.cost=quote40(old,catalog40(current));
+       const edit=pick(fields,['tooth','bridges','constructions','shade','lab','technical','photos','fitted']);const changed=JSON.stringify(old.constructions)!==JSON.stringify(edit.constructions);Object.assign(old,edit);if(old.kind==='Ortopediya'&&changed)old.cost=quote40(old,catalog40(current));
      }else{if(!validToothDetails(fields))throw Error('invalid tooth details');const record={...fields,cost:quote40(fields,catalog40(current)),paid:0,payments:[]};next.records.unshift(record);known.set(r.id,record);}
    }
  }
@@ -209,6 +207,13 @@ async function doctorRoster(env){
  return [...roster.values()];
 }
 async function writeClinic(env,current,next,attachment=null){
+ if(next.extra40?.lab43)next.extra40.lab43=next.extra40.lab43.filter(x=>next.records.some(r=>r.id===x.id&&r.patient===x.patient));
+ if(next.extra40?.estimates43)next.extra40.estimates43=next.extra40.estimates43.filter(x=>next.patients.some(p=>p.id===x.patient));
+ if(next.extra40?.rxDocuments){
+   const active=new Set(next.records.map(r=>JSON.stringify([r.patient,r.id])));
+   const people=new Set(next.patients.map(p=>p.id));
+   next.extra40.rxDocuments=next.extra40.rxDocuments.filter(x=>people.has(x.patient)&&active.has(JSON.stringify([x.patient,x.id])));
+ }
  const serialized=JSON.stringify(next);
  if(serialized.length>8000000)return {error:'Ma’lumotlar hajmi juda katta.',status:413};
  const version=crypto.randomUUID(),inserts=[];
@@ -262,7 +267,15 @@ async function clinicApi(request,env,user){
      if(current.version&&!allowedDoctors.has(booking.doctor))return json({ok:false,message:'Qabul uchun vrachni tanlang.'},400);
    }
 
+   const mins=a=>Number(a.time.slice(0,2))*60+Number(a.time.slice(3,5));
+   for(const a of next.bookings){
+     const old=existingBookings.get(a.id);
+     if(old&&['date','time','doctor','patient','duration'].every(k=>a[k]===old[k]))continue;
+     if(!validFinancialDate(a.date)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(a.time)||![15,30,45,60,90,120].includes(Number(a.duration||30))||mins(a)+Number(a.duration||30)>1440)return json({ok:false,message:'Vaqt yoki davomiylik noto‘g‘ri.'},400);
+     if(next.bookings.some(q=>q!==a&&q.date===a.date&&q.time&&q.status!=='Kelmadi'&&(q.doctor===a.doctor||q.patient===a.patient)&&mins(a)<mins(q)+Number(q.duration||30)&&mins(q)<mins(a)+Number(a.duration||30)))return json({ok:false,message:'Vrach yoki bemorning bu vaqtda boshqa qabuli bor.'},400);
+   }
    for(const record of next.records){
+     if(!Bridge.valid(record))return json({ok:false,message:'Most tishlari va konstruksiyasini tekshiring.'},400);
      const old=existing.get(record.id);
      if(old){if(old.kind===record.kind&&old.tooth===record.tooth&&JSON.stringify(old.constructions)===JSON.stringify(record.constructions)&&old.brand===record.brand)record.cost=old.cost;
  else if(old.kind==='Ortopediya'||old.kind==='Implantatsiya')record.cost=quote40(record,catalog40(current.state));record.doctor=old.doctor;record.doctorSource=old.doctorSource;continue;}
@@ -284,12 +297,12 @@ function reviseTreatment(record,changes,list){
  if(!changes||typeof changes!=='object'||Array.isArray(changes))return null;
  const fields=new Set(['date','tooth','complaint','plan','note']);
  if(record.toothDetails)fields.add('toothDetails');
- if(record.kind==='Ortopediya')for(const key of ['impression','constructions','work'])fields.add(key);
+ if(record.kind==='Ortopediya')for(const key of ['impression','bridges','constructions','work'])fields.add(key);
  if(record.kind==='Implantatsiya')for(const key of ['brand','implantSizes','work'])fields.add(key);
  const next={...record};
  for(const [key,value] of Object.entries(changes)){
    if(!fields.has(key))return null;
-   if(['toothDetails','constructions','implantSizes'].includes(key)){
+   if(key==='bridges'){if(!Array.isArray(value))return null;}else if(['toothDetails','constructions','implantSizes'].includes(key)){
      if(!value||typeof value!=='object'||Array.isArray(value))return null;
    }else if(typeof value!=='string'||value.length>4000)return null;
    if((key==='date'||key==='impression')&&value&&value!==record[key]&&!validFinancialDate(value))return null;
@@ -309,6 +322,7 @@ function reviseTreatment(record,changes,list){
        (key==='constructions'?!list.some(x=>x.kind==='Ortopediya'&&x.active&&x.name===value):!value.trim());
    }))return null;
  }
+ if(!Bridge.valid(next))return null;
  const reprice=next.kind==='Implantatsiya'?changed('tooth'):
    next.kind==='Ortopediya'?changed('constructions'):
    next.toothDetails?teeth.some(t=>next.toothDetails[t]?.plan!==record.toothDetails?.[t]?.plan)||changed('tooth'):changed('plan');
@@ -344,12 +358,37 @@ async function treatmentHistoryApi(request,env,user){
  return json({ok:true,version:result.version,state:roleView(current.state,user.role,user.staff_key,env.SM_SHARED)});
 }
 
+function techState431(s,key){
+ const jobs=s.extra40?.lab43||[];
+ const rows=s.records.filter(r=>r.kind==='Ortopediya'&&jobs.some(j=>j.id===r.id&&j.patient===r.patient&&j.techKey===key&&['Texnikda','Tayyor','Qabul qilindi'].includes(j.stage)));
+ const patients=s.patients.filter(p=>rows.some(r=>r.patient===p.id)).map(p=>pick(p,['id','name','patientNumber']));
+ const records=rows.map(r=>{
+   const out=pick(r,['id','patient','kind','date','impression','tooth','bridges','constructions','work','shade','technical']);
+   out.photos=(r.photos||[]).filter(f=>typeof f?.data==='string'&&/^data:image\/(png|jpeg|webp);base64,/.test(f.data)).map(f=>({data:f.data}));
+   return out
+ });
+ return {...emptyClinic(),patients,records}
+}
+
 async function staffApi(request,env,path){
  if(!platform(request))return json({ok:false,message:'Avval tizimga kiring.'},401);
  if(path==='/api/staff/login')return request.method==='POST'?staffLogin(request,env):json({ok:false},405);
  const user=await staffSession(request,env);
  if(!user)return json({ok:false,message:'Login va parol bilan kiring.'},401);
- if(['/api/staff/catalog','/api/staff/card'].includes(path))return api40(request,env,user,path);
+ if(user.role==='technician'){
+   const key=path.slice('/api/staff/'.length);
+   if(key==='state'&&request.method==='GET'){
+     const current=await readClinic(env);
+     return json({ok:true,version:current.version,state:techState431(current.state,user.staff_key),doctors:[]})
+   }
+   if(!['me','logout','credentials','settings/appearance','state-version','desk'].includes(key))return json({ok:false,message:'Ruxsat yo‘q.'},403);
+ }
+ if(['/api/staff/catalog','/api/staff/card','/api/staff/rx','/api/staff/desk'].includes(path))return api40(request,env,user,path);
+ if(path==='/api/staff/update'){
+   if(user.role!=='admin'||!env.SM_DESKTOP||!env.SM_UPDATE||
+     !(request.method==='GET'||(request.method==='POST'&&originOk(request))))return json({ok:false,message:'Faqat lokal administrator.'},403);
+   return env.SM_UPDATE(request);
+ }
  if(path==='/api/staff/me')return json({ok:true,...user});
  if(path==='/api/staff/logout'&&request.method==='POST'&&originOk(request)){
    await env.DB.prepare('DELETE FROM staff_sessions WHERE token_hash=?').bind(await digest(sessionToken(request))).run();return withCookie({ok:true},cookie('',0));

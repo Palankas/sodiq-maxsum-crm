@@ -27,7 +27,7 @@ import (
 //go:embed build/payload.zip
 var payload []byte
 
-const title = "Sodiq Maxsum v42"
+const title = "Sodiq Maxsum v43.3.0"
 
 func main() {
 	// Use the Windows system scale when creating the native host window.
@@ -107,7 +107,7 @@ func showError(message string) {
 
 func unpack(root string) (string, error) {
 	sum := sha256.Sum256(payload)
-	target := filepath.Join(root, fmt.Sprintf("app-v42-%x", sum[:8]))
+	target := filepath.Join(root, fmt.Sprintf("app-v43-%x", sum[:8]))
 	if _, err := os.Stat(filepath.Join(target, "ready")); err == nil {
 		return target, nil
 	}

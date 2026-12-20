@@ -1,7 +1,7 @@
 name: sm_v42
 description: Sodiq Maxsum Multiplatform
 publish_to: none
-version: 42.0.0+4
+version: 43.3.0+11
 environment:
   sdk: '>=3.13.0 <4.0.0'
 dependencies:

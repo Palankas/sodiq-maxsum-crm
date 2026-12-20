@@ -26,11 +26,25 @@ const OrthoChart=(()=>{
    const on=selected.has(t.n),shape=forms[t.type];
    return '<g transform="translate('+t.x+' '+t.y+')" class="ortho-tooth-target'+(on?' selected':'')+'"'+(interactive?' data-fdi="'+t.n+'" role="button" tabindex="0" aria-label="Tish '+t.n+'" aria-pressed="'+on+'"':'')+'><g transform="rotate('+t.rot+') scale('+t.scale+')"><path class="ortho-tooth-outline" d="'+shape.outer+'" fill="'+(on?'#d62b38':'#dae0e1')+'" stroke="'+(on?'#9b1420':'#7e878b')+'" stroke-width="2.2" stroke-linejoin="round"/><path d="'+shape.grooves+'" fill="none" stroke="'+(on?'#ffadb2':'#8b9294')+'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="0" y="1" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="'+(on?'#fff':'#25383e')+'" stroke="'+(on?'#a31b27':'#edf1f1')+'" stroke-width="2.2" paint-order="stroke">'+t.n+'</text></g>';
  }
- function svg(selected,interactive=false){
-   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'"'+(interactive?' aria-label="FDI tish formulasi"':'')+'><rect width="'+W+'" height="'+H+'" rx="14" fill="#f9fcfd"/>'+teeth.map(t=>group(t,selected,interactive)).join('')+'</svg>';
+ function links(selected,bridges){
+   const out=[];
+   for(const g of bridges){
+     if(!Array.isArray(g)||g.length<2||!g.every(t=>selected.has(t)))continue;
+     const points=g.map(n=>teeth.find(t=>t.n===n));
+     if(points.some(p=>!p))continue;
+     for(let i=1;i<points.length;i++){
+       const a=points[i-1],b=points[i];
+       const seg='M'+a.x+' '+a.y+' L'+b.x+' '+b.y;
+       out.push('<path d="'+seg+'" stroke="white" stroke-width="11"/><path d="'+seg+'" stroke="#0065bd" stroke-width="7"/>');
+     }
+   }
+   return '<g pointer-events="none" stroke-linecap="round">'+out.join('')+'</g>';
  }
- function render(host,selected,onToggle){
-   host.innerHTML=svg(selected,true);
+ function svg(selected,interactive=false,bridges=[]){
+   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'"'+(interactive?' aria-label="FDI tish formulasi"':'')+'><rect width="'+W+'" height="'+H+'" rx="14" fill="#f9fcfd"/>'+teeth.map(t=>group(t,selected,interactive)).join('')+links(selected,bridges)+teeth.filter(t=>bridges.some(g=>g.includes(t.n)&&g.every(n=>selected.has(n)))).map(t=>'<g pointer-events="none"><circle cx="'+t.x+'" cy="'+t.y+'" r="15" fill="#0065bd"/><text x="'+t.x+'" y="'+(t.y+6)+'" font-family="Arial,sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="white">'+t.n+'</text></g>').join('')+'</svg>';
+ }
+ function render(host,selected,onToggle,bridges=[]){
+   host.innerHTML=svg(selected,true,bridges);
    for(const item of host.querySelectorAll('[data-fdi]')){
      const activate=()=>{const n=item.dataset.fdi;onToggle(n);host.querySelector('[data-fdi="'+n+'"]')?.focus({preventScroll:true});};
      item.addEventListener('click',activate);

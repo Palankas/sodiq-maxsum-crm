@@ -1,9 +1,41 @@
-SODIQ MAXSUM CRM v42 • 18.12.2026
+SODIQ MAXSUM CRM v43.3.0 • 21.12.2026
 
 1. ZIPni yangi papkaga to‘liq oching. Avval alohida Windows foydalanuvchisi bilan sun’iy ma’lumotlarda sinang. Windows x64 va Microsoft Edge WebView2 Runtime kerak.
 2. Ishchi bazani ochishdan oldin barcha SM oynalari va serverni yoping. Klinikadagi asosiy kompyuterda %LOCALAPPDATA%\Sodiq Maxsum\data papkasining to‘liq nusxasini olib, himoyalangan joyda saqlang.
-3. Bir kompyuterda sm_v42.exe ni oching. Umumiy tarmoq uchun asosiy kompyuterda faqat Serverni-ishga-tushirish.bat faylini ishga tushiring. Ishonchli Private tarmoqdan foydalaning. Shifokor kompyuteriga yaratilgan SM-Vrach-Ulanish papkasini ko‘chiring va Vrach-Ulanish.bat orqali ulaning. Sertifikat kodini server ekranidagi kod bilan solishtiring.
-4. Eski baza uchun avvalgi Windows hisobidan foydalaning. Eski bemorlar o‘rnida bo‘sh baza yoki yangi parol so‘rovi chiqsa davom etmang, data papkasini tekshiring. Birinchi ochilishda mavjud bazaning qo‘shimcha nusxasi data\backups\pre-v42-... ichida saqlanadi.
-5. Chegirmalar bilan ishlashda v42 web oynasidan foydalaning. Eski mobil dasturlar qarzni chegirmasiz ko‘rsatishi mumkin. Android va iOS uchun yangilangan manba kodi alohida berilgan.
+3. Bir kompyuterda sm_v43_3_0.exe ni oching. Umumiy tarmoq uchun asosiy kompyuterda faqat Serverni-ishga-tushirish.bat faylini ishga tushiring. Ishonchli Private tarmoqdan foydalaning. Shifokor kompyuteriga yaratilgan SM-Vrach-Ulanish papkasini ko‘chiring va Vrach-Ulanish.bat orqali ulaning. Sertifikat kodini server ekranidagi kod bilan solishtiring.
+4. Eski baza uchun avvalgi Windows hisobidan foydalaning. Eski bemorlar o‘rnida bo‘sh baza yoki yangi parol so‘rovi chiqsa davom etmang, data papkasini tekshiring. Birinchi ochilishda mavjud bazaning qo‘shimcha nusxasi data\backups\pre-v431-... ichida saqlanadi.
+5. Chegirmalar bilan ishlashda v43.3.0 web oynasidan foydalaning. Eski mobil dasturlar qarzni chegirmasiz ko‘rsatishi mumkin. Android va iOS uchun yangilangan manba kodi alohida berilgan.
 6. Masalan, 100 000 so‘m qarzga 80 000 so‘m to‘lov va 20 000 so‘m chegirma kiritsangiz, qarz nol, tushum 80 000 so‘m bo‘ladi.
-7. Qaytarish uchun hamma serverlarni yoping, yangi data papkasini alohida saqlang. Mos eski to‘liq nusxani bo‘sh data papkasiga tiklang va v41 ni ishga tushiring. Nusxadan keyingi yozuvlar eski bazada bo‘lmaydi. Turli nusxalarning WAL yoki SHM fayllarini aralashtirmang.
+7. Qaytarish uchun hamma serverlarni yoping, yangi data papkasini alohida saqlang. Mos eski to‘liq nusxani bo‘sh data papkasiga tiklang va avvalgi versiyani ishga tushiring. Nusxadan keyingi yozuvlar eski bazada bo‘lmaydi. Turli nusxalarning WAL yoki SHM fayllarini aralashtirmang.
+
+MOST YARATISH
+Davolash yozuvida Ortopediya bo‘limini oching. Birinchi va oxirgi tishni tanlang, Most yaratish tugmasini bosing. Masalan, 11 va 13 uchun 11-12-13 paydo bo‘ladi. Materialni bir marta tanlang. Narx uch birlik bo‘yicha hisoblanadi. Ajratish tugmasi orqali alohida tishlarga qayting. Mobil shaklda Tish va Mostning oxirgi tishi maydonlarini tanlang.
+
+YANGILASH
+Ushbu versiya yangi Windows ikonkasini o‘z ichiga olgani uchun uni ZIPdan alohida papkaga oching. Klinikada faqat bitta server ishlasin. Eski mijozlar o‘rniga yangilangan web oynalarini qayta oching.
+Asosiy Windows kompyuterida lokal administrator sifatida Sozlamalar → Yangilanish → Yangilanishni tekshirish tugmasini bosing. Yangi paket bo‘lsa, ochiq ishlarni saqlang. Yangilash tugmasini bosing. Xohlasangiz GitHub’dan olingan stable.smupdate faylini tanlang. Tekshiruv uchun ikkala holatda internet kerak.
+Faqat Palankas/sodiq-maxsum-crm main tarmog‘idagi updates/stable.json va unga mos SHA-256 qiymatli paket ishlatiladi. Ushbu repozitoriyga yozish huquqini himoyalang. Yangilangan web oynalarini boshqa kompyuterlarda qayta oching. Avvalgi nusxaga qaytish dastur kodiga tegishli, bemorlar bazasi orqaga qaytmaydi.
+Yangilanishlar CRM web interfeysi va serverning mos ishchi moduliga tegishli. Windows ishga tushirgichi, lokal server qobig‘i, SQLite sxemasi yoki mobil ilovaning o‘zi yangilansa, alohida paket kerak.
+
+TAVSIYA VA RETSEPT
+1. Administrator Sozlamalar → Tavsiya va retsept bo‘limida dori nomlarini, qo‘llash tartibini va tavsiya matnlarini kiritib, Shablonlarni saqlash tugmasini bosadi.
+2. Davolash yozuvi yonidagi Tavsiya va retsept tugmasini bosing. Bemor ismi va tashrif sanasini tekshiring. Qo‘lda kiriting yoki shablonni tanlab bemorga moslang. Retsept yozishda doza, qo‘llash usuli, tezligi va muddatini vrach tekshiradi.
+3. Saqlash yoki Saqlash va chop etish tugmasini bosing. Chop etish oynasidan printer yoki PDFni tanlang. Chop etishni bekor qilganingizda ham hujjat saqlanadi.
+4. Hujjatni shu tugmadan qayta ochib tahrirlang. Har bir tashrifda bitta joriy hujjat saqlanadi. Davolash yozuvi o‘chirilsa, unga biriktirilgan hujjat ham o‘chadi.
+5. Mobil ilovadagi tugmalar klinikaning HTTPS web oynasini ochadi. Brauzerda alohida kirish talab qilinishi mumkin.
+
+BOSH SAHIFA
+Chapdan Bosh sahifani oching. Qabulni tanlang yoki Ctrl+K orqali bemor toping. Qabul qatoridagi pastga qaragan belgi holatni o‘zgartiradi. Qabul davomiyligini tanlash mumkin. Oldingi qabullar uchun davomiylik 30 daqiqa deb olinadi.
+Tishlar ustiga bosing. Ko‘k chiziq mostni bildiradi. Davolash yozuvi, rozilik matni va bemorning qo‘lda chizilgan imzosi shu yerdan ochiladi. Rozilik rasmi sertifikatlangan elektron raqamli imzo hisoblanmaydi.
+Fotogalereyada Oldin va Keyin rasmlarini yuklash uchun avval bemor kartasini oching. Laboratoriya ortopediya yozuvlarini ko‘rsatadi. Texnik nomi, muddat va bosqichni saqlang. Ombordagi kirim va sarf qo‘lda kiritiladi.
+Sozlamalar → Zaxira va eslatmalar bo‘limida administrator kunlik zaxira holatini tekshiradi va Telegram eslatmalarini boshqaradi. Yoqilsa, server ishlayotganida Telegramdan import qilingan va telefon raqami, sanasi hamda vaqti mos qabulga 10–60 daqiqa qolganda eslatma yuboriladi. Faqat bemor roziligidan keyin yoqing. Oddiy CRM yozuvlariga avtomatik xabar yuborilmaydi.
+Mahalliy ovozli kiritish uchun brauzerning o‘zbekcha oflayn ovoz paketi kerak. Telefon uchun Flutter mijozidagi Bosh sahifa klinikaning HTTPS web oynasini ochadi. Alohida kirish kerak bo‘lishi mumkin.
+Server ishlayotgan kunlari kunlik nusxa data/backups/daily-YYYY-MM-DD ichida saqlanadi. Nusxalar avtomatik o‘chirilmaydi. Diskdagi joyni tekshiring, himoyalangan tashqi nusxa ham oling.
+
+LABORATORIYA VA TEXNIK
+Administrator Sozlamalar → Xodimlar orqali Texnik rolini tanlab alohida login yaratadi. Laboratoriyada kerakli ishni oching. Qolip sanasini tekshiring. Texnikni tanlang va topshirilgan sanani kiriting. Saqlash tugmasini bosing. Avvalgi matn ko‘rinishidagi texnik ismlari avtomatik ruxsat bermaydi.
+Texnik o‘z hisobidan Laboratoriyaga kiradi. Ish kartasi va rasmlar tugmasida faqat biriktirilgan ortopedik ish tafsilotlari hamda shu kartaga yuklangan rasmlar ko‘rinadi. Tayyor bo‘lgan sanani tekshirib, Tayyor deb belgilash tugmasini bosing. Bu amal faqat shu ishni olgan texnik uchun. Avvalgi sanalar noma’lum bo‘lsa chiziqcha bilan ko‘rsatiladi.
+Tish rangi oxirgi saqlangan muolaja turiga bog‘liq. Tishni bosish orqali yozuvlarni tekshiring. Ko‘k — ko‘prik (most), ko‘kimtir — qoplama, yashil — terapiya, sariq — kanal, binafsha — implant, pushti — jarrohlik.
+Yangi xodim roli uchun ma’lumotlar bazasi tuzilishi yangilanadi. Faqat yangi serverni ishga tushiring. Eski versiyaga qaytishdan oldin dastur va bazaning mos nusxalarini alohida saqlang.
+
+Laboratoriya → Tayyor → Qabul qilish. Tasdiqlangach, ish «Qabul qilindi» bo‘limiga o‘tadi. Ishni faqat mas’ul vrach yoki administrator qabul qiladi.

@@ -3,9 +3,9 @@ import http from 'node:http';
 import https from 'node:https';
 import fs from 'node:fs';
 import path from 'node:path';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath,pathToFileURL} from 'node:url';
 import {DatabaseSync,backup} from 'node:sqlite';
-import {randomBytes,pbkdf2Sync,createCipheriv,createDecipheriv} from 'node:crypto';
+import {createHash,randomBytes,pbkdf2Sync,createCipheriv,createDecipheriv} from 'node:crypto';
 
 const root=path.dirname(fileURLToPath(import.meta.url));
 process.chdir(root);
@@ -16,9 +16,10 @@ const databasePath=path.join(dataDir,'clinic.sqlite');
 const existingDb=fs.existsSync(databasePath)&&fs.statSync(databasePath).size>0;
 const db=new DatabaseSync(databasePath);
 const migrated=db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='local_migrations'").get() &&
- db.prepare("SELECT 1 FROM local_migrations WHERE name=?").get('v42-initial-backup');
+ db.prepare("SELECT 1 FROM local_migrations WHERE name=?").get('v431-initial');
+let backupVersion;
 if(existingDb&&!migrated){
- const target=path.join(dataDir,'backups','pre-v42-'+new Date().toISOString().replace(/[:.]/g,'-'));
+ const target=path.join(dataDir,'backups','pre-v431-'+new Date().toISOString().replace(/[:.]/g,'-'));
  fs.mkdirSync(target,{recursive:true,mode:0o700});
  const dest=path.join(target,'clinic.sqlite');
  await backup(db,dest);
@@ -27,6 +28,8 @@ if(existingDb&&!migrated){
   if(restored.prepare('PRAGMA integrity_check').get().integrity_check!=='ok')throw Error('Backup integrity check failed');
   const readState=conn=>conn.prepare('SELECT content FROM clinic_state_chunks JOIN clinic_state_head USING(version) ORDER BY part').all().map(x=>x.content).join('');
   if(db.prepare("SELECT 1 FROM sqlite_master WHERE name='clinic_state_head'").get()&&readState(db)!==readState(restored))throw Error('Concurrent change during backup');
+  if(restored.prepare("SELECT 1 FROM sqlite_master WHERE name='clinic_state_head'").get())
+   backupVersion=restored.prepare('SELECT version FROM clinic_state_head WHERE id=1').get()?.version;
  }finally{restored.close()}
  const key=path.join(dataDir,'bot-settings.key');
  if(fs.existsSync(key))fs.copyFileSync(key,path.join(target,'bot-settings.key'),fs.constants.COPYFILE_EXCL);
@@ -41,7 +44,39 @@ for(const name of fs.readdirSync('drizzle').filter(x=>x.endsWith('.sql')).sort()
   db.prepare('INSERT INTO local_migrations(name) VALUES(?)').run(name);db.exec('COMMIT');
  }catch(e){db.exec('ROLLBACK');throw e;}
 }
-db.prepare('INSERT OR IGNORE INTO local_migrations(name) VALUES(?)').run('v42-initial-backup');
+if(!migrated){
+ db.exec('BEGIN IMMEDIATE');
+ try{
+  const old=db.prepare('SELECT version FROM clinic_state_head WHERE id=1').get()?.version;
+  if(old!==backupVersion)throw Error('Backup outdated. Stop other servers and restart.');
+  if(old){
+   const read=db.prepare('SELECT content FROM clinic_state_chunks WHERE version=? ORDER BY part');
+   const data=JSON.parse(read.all(old).map(x=>x.content).join(''));
+   let changed=Object.hasOwn(data,'recalls40');
+   delete data.recalls40;
+   for(const c of data.extra40?.cards??[]){
+    if(Object.hasOwn(c,'recall')){delete c.recall;changed=true}
+    if(c.log?.some(e=>e.action==='Nazorat sanasi')){
+     c.log=c.log.filter(e=>e.action!=='Nazorat sanasi');changed=true;
+    }
+   }
+   if(changed){
+    const version=randomBytes(16).toString('hex'),content=JSON.stringify(data);
+    const insert=db.prepare('INSERT INTO clinic_state_chunks(version,part,content) VALUES(?,?,?)');
+    for(let i=0,part=0;i<content.length;part++){
+     let end=Math.min(i+400000,content.length);
+     if(content.charCodeAt(end-1)>=0xd800&&content.charCodeAt(end-1)<=0xdbff)end--;
+     insert.run(version,part,content.slice(i,end));i=end;
+    }
+    if(read.all(version).map(x=>x.content).join('')!==content)throw Error('Clinic state mismatch');
+    db.prepare('UPDATE clinic_state_head SET version=? WHERE id=1').run(version);
+    db.prepare('DELETE FROM clinic_state_chunks WHERE version=?').run(old);
+   }
+  }
+  db.prepare('INSERT INTO local_migrations(name) VALUES(?)').run('v431-initial');
+  db.exec('COMMIT');
+ }catch(error){db.exec('ROLLBACK');throw error}
+}
 const D1={
  prepare(sql){
   const params=[];const op={
@@ -104,6 +139,54 @@ const config={
  }
 };
 const env={DB:D1,SM_CONFIG:config};
+const localDay43=()=>new Date(Date.now()+18000000).toISOString().slice(0,10);
+let copying43=false;
+env.SM_MANUAL=()=>daily43(true);
+env.SM_RECENT=()=>{
+ const dir=path.join(dataDir,'backups');
+ if(!fs.existsSync(dir))return [];
+ return fs.readdirSync(dir).filter(x=>/^(daily|manual)-/.test(x)&&fs.existsSync(path.join(dir,x,'ready'))&&fs.existsSync(path.join(dir,x,'clinic.sqlite'))).map(x=>{
+  const f=fs.statSync(path.join(dir,x,'clinic.sqlite'));
+  return {manual:x.startsWith('manual-'),at:f.mtimeMs,size:f.size}
+ }).sort((a,b)=>b.at-a.at).slice(0,5)
+};
+async function daily43(manual=false){
+ if(copying43||!db.prepare('SELECT 1 FROM clinic_state_head WHERE id=1').get())return;
+ const day=localDay43(),target=path.join(dataDir,'backups',manual?'manual-'+day+'-'+randomBytes(8).toString('hex'):'daily-'+day);
+ if(fs.existsSync(path.join(target,'ready'))){env.SM_BACKUP_DATE=day;return}
+ copying43=true;
+ try{
+   fs.mkdirSync(target,{recursive:true,mode:0o700});
+   const tmp=path.join(target,'copy.tmp');
+   await backup(db,tmp);
+   const check=new DatabaseSync(tmp,{readOnly:true});
+   try{if(check.prepare('PRAGMA integrity_check').get().integrity_check!=='ok')throw Error()}finally{check.close()}
+   if(fs.existsSync(keyFile))fs.copyFileSync(keyFile,path.join(target,'bot-settings.key'));
+   fs.renameSync(tmp,path.join(target,'clinic.sqlite'));
+   fs.writeFileSync(path.join(target,'ready'),day);if(!manual)env.SM_BACKUP_DATE=day;return true;
+ }finally{copying43=false}
+}
+async function reminders43(){
+ const bot=readBots().values.TELEGRAM_BOT_TOKEN;
+ if(!bot)return;
+ const parts=db.prepare('SELECT content FROM clinic_state_chunks JOIN clinic_state_head USING(version) ORDER BY part').all();
+ if(!parts.length)return;
+ const s=JSON.parse(parts.map(x=>x.content).join(''));
+ if(!s.extra40?.remind43)return;
+ for(const a of s.bookings){
+   if(!a.telegramRequestId||a.status&&a.status!=='Rejada')continue;
+   const left=Date.parse(a.date+'T'+a.time+'+05:00')-Date.now();
+   if(!(left>=600000&&left<=60000*([30,60,120,1440].includes(s.extra40.lead432)?s.extra40.lead432:60)))continue;
+   const key='sent43:'+a.id+':'+a.date+a.time;
+   if(readSetting(key))continue;
+   const req=db.prepare("SELECT * FROM telegram_requests WHERE request_id=? AND status='imported'").get(a.telegramRequestId);
+   const digits=x=>String(x||'').replace(/\D/g,'');
+   if(!req||String(req.chat_id)!==String(req.telegram_user_id)||!/^\d+$/.test(String(req.chat_id))||!digits(req.phone)||digits(req.phone)!==digits(s.patients.find(p=>p.id===a.patient)?.phone)||req.preferred_date!==a.date||req.preferred_time!==a.time)continue;
+   const res=await fetch('https://api.telegram.org/bot'+bot+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:req.chat_id,text:'Sodiq Maxsum · Qabulingiz '+a.date.split('-').reverse().join('.')+' kuni soat '+a.time+' da.'}),signal:AbortSignal.timeout(8000)});
+   if(res.ok&&(await res.json()).ok)writeSetting(key,true);
+ }
+}
+
 let setupPath=db.prepare('SELECT 1 FROM staff_users LIMIT 1').get()
  ? null : '/_desktop/setup/'+randomBytes(24).toString('hex');
 
@@ -121,13 +204,99 @@ function setupPage(res, message='', status=200){
  input,button{font:inherit;padding:12px;margin:6px 0 16px;border:1px solid #adc3d3;border-radius:8px}
  button{background:#0c5a96;color:#fff;cursor:pointer;font-weight:600;margin-bottom:0}
  .status{color:#9e2638}
- </style><main><h1>Sodiq Maxsum v42</h1><p>Mahalliy administrator hisobi uchun parol yarating. Login <strong>admin</strong>.</p>
+ </style><main><h1>Sodiq Maxsum v43.3.0</h1><p>Mahalliy administrator hisobi uchun parol yarating. Login <strong>admin</strong>.</p>
  <form method="post"><label for="password">Yangi parol</label><input title="Yangi parolni kiriting." id="password" name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required autofocus>
  <label for="confirm">Parolni takrorlang</label><input title="Parolni takrorlang." id="confirm" name="confirm" type="password" maxlength="128" autocomplete="new-password" required>
  <p>Parol kamida 12 belgidan iborat bo‘lsin.</p>${message ? '<p class="status" role="alert">'+message+'</p>' : ''}<button type="submit">Admin hisobini yaratish</button></form></main></html>`);
 }
 for(const k of ['TELEGRAM_ADMIN_CHAT_ID','TELEGRAM_BOT_TOKEN','TELEGRAM_TECH_BOT_TOKEN','TELEGRAM_TECH_CHAT_ID','TELEGRAM_TECH_SECOND_CHAT_ID','TELEGRAM_WEBHOOK_SECRET'])if(process.env[k])env[k]=process.env[k];
-const {default:worker}=await import('./dist/server/index.js');
+const channel='https://raw.githubusercontent.com/Palankas/sodiq-maxsum-crm/main/updates/';
+const bundled={version:'43.3.0',build:2026122103};
+const updates=path.join(dataDir,'updates');
+const pointer=path.join(updates,'active.json');
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const good=m=>m?.product==='SM-CRM'&&m.api===1&&Number.isSafeInteger(m.build)&&
+ /^\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(m.version)&&/^[a-f0-9]{64}$/.test(m.sha256)&&
+ Number.isSafeInteger(m.bytes)&&m.bytes>0&&m.bytes<=3000000;
+let worker=(await import('./dist/server/index.js')).default,active=bundled,busyUpdate=false;
+const original=worker;
+let previous=null,warning='';
+const summary=m=>({version:m.version,build:m.build});
+function verifyPackage(m,b){
+ if(!good(m)||b.length!==m.bytes||sha(b)!==m.sha256)throw Error('Package integrity');
+}
+async function loadPackage(m){
+ if(m.build===bundled.build)return original;
+ if(!good(m)||m.build<bundled.build)throw Error('Package version');
+ const f=path.join(updates,m.sha256+'.mjs');
+ verifyPackage(m,fs.readFileSync(f));
+ const candidate=(await import(pathToFileURL(f).href)).default;
+ if(typeof candidate?.fetch!=='function')throw Error('Invalid worker');
+ const probe=await candidate.fetch(new Request('http://127.0.0.1/'),{});
+ if(!probe.ok||!(await probe.text()).includes('id="updateCheck"'))throw Error('Invalid UI');
+ return candidate;
+}
+if(fs.existsSync(pointer)){
+ try{
+  const info=JSON.parse(fs.readFileSync(pointer,'utf8'));
+  if(info.current.build>=bundled.build){
+   worker=await loadPackage(info.current);active=info.current;previous=info.previous;
+  }
+ }catch{warning='Yangilanish ochilmadi. Dastlabki nusxa ishga tushdi.'}
+}
+async function publicFile(name,max){
+ const response=await fetch(channel+name,{redirect:'error',cache:'no-store',signal:AbortSignal.timeout(20000)});
+ if(!response.ok)throw Error('Channel');
+ let bytes=0;const parts=[];
+ for await(const chunk of response.body){
+  bytes+=chunk.length;if(bytes>max)throw Error('Too large');parts.push(chunk);
+ }
+ return Buffer.concat(parts);
+}
+async function updateApi(request){
+ const status=()=>({ok:true,current:summary(active),previous:previous?summary(previous):null,warning});
+ if(request.method==='GET')return Response.json(status(),{headers:{'Cache-Control':'no-store'}});
+ const fail=(message,code=400)=>Response.json({ok:false,message},{status:code});
+ if(busyUpdate)return fail('Yangilanish bajarilmoqda.',409);
+ busyUpdate=true;
+ try{
+  const cmd=await request.json();
+  let m,bytes;
+  if(cmd.op==='rollback'){
+   if(!previous||cmd.build!==previous.build)return fail('Avvalgi nusxa mavjud emas.');
+   m=previous;
+  }else{
+   if(!['check','install'].includes(cmd.op))return fail('Noma’lum amal.');
+   m=JSON.parse((await publicFile('stable.json',4096)).toString());
+   if(!good(m))return fail('Paket mos emas. Yangi Windows paketini tekshiring.');
+   if(cmd.op==='check')return Response.json({...status(),available:m.build>active.build?{...summary(m),sha256:m.sha256,notes:String(m.notes||'').slice(0,400)}:null});
+   if(m.build<=active.build||cmd.build!==m.build||cmd.sha256!==m.sha256)return fail('Yangilanishni qaytadan tekshiring.',409);
+   bytes=cmd.file===undefined?await publicFile('stable.smupdate',m.bytes):Buffer.from(cmd.file,'base64');
+   try{verifyPackage(m,bytes)}catch{return fail('Paket tekshiruvdan o‘tmadi. Dastur o‘zgarmadi.')}
+  }
+  const folder=path.join(dataDir,'backups','before-update-'+randomBytes(10).toString('hex'));
+  fs.mkdirSync(folder,{recursive:true,mode:0o700});
+  const snapshot=path.join(folder,'clinic.sqlite');
+  await backup(db,snapshot);
+  const check=new DatabaseSync(snapshot,{readOnly:true});
+  try{if(check.prepare('PRAGMA integrity_check').get().integrity_check!=='ok')throw Error('Backup')}finally{check.close()}
+  const key=path.join(dataDir,'bot-settings.key');
+  if(fs.existsSync(key))fs.copyFileSync(key,path.join(folder,'bot-settings.key'));
+  fs.mkdirSync(updates,{recursive:true,mode:0o700});
+  const write=(file,b)=>{
+   const temp=file+'.'+randomBytes(8).toString('hex');
+   fs.writeFileSync(temp,b,{flag:'wx',mode:0o600,flush:true});fs.renameSync(temp,file);
+  };
+  if(bytes)write(path.join(updates,m.sha256+'.mjs'),bytes);
+  const next=await loadPackage(m);
+  const prev=cmd.op==='rollback'?null:active;
+  write(pointer,JSON.stringify({current:m,previous:prev}));
+  previous=prev;worker=next;active=m;warning='';
+  return Response.json(status());
+ }catch{return fail('Yangilash bajarilmadi. Internet, GitHub va diskdagi bo‘sh joyni tekshiring.',503)}
+ finally{busyUpdate=false}
+}
+
 let localOrigin;
 async function serve(req,res,origin,desktop){
  const trustedHeaders={'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'};
@@ -169,7 +338,7 @@ async function serve(req,res,origin,desktop){
   headers.set('x-sm-login-source',req.socket.remoteAddress||'unknown');
   const request=new Request(origin+req.url,{method:req.method,headers,body:chunks.length?Buffer.concat(chunks):undefined});
   const bots=readBots();
-  const answer=await worker.fetch(request,{...env,...bots.values,SM_BOT_VERSION:bots.version,SM_DESKTOP:desktop,SM_SHARED:!!networkOrigin});
+  const answer=await worker.fetch(request,{...env,...bots.values,SM_BOT_VERSION:bots.version,SM_DESKTOP:desktop,SM_UPDATE:desktop?updateApi:null,SM_SHARED:!!networkOrigin});
   for(const [k,v] of answer.headers)if(k!=='set-cookie')res.setHeader(k,v);
   const cookies=answer.headers.getSetCookie();
   if(cookies.length)res.setHeader('Set-Cookie',desktop?cookies.map(v=>v.replace(/; Secure(?=;|$)/gi,'')):cookies); // HTTP loopback only
@@ -206,9 +375,12 @@ if(networkOrigin){
 }
 await listening(server,0,'127.0.0.1');
 localOrigin='http://127.0.0.1:'+server.address().port;
+const tick43=()=>{daily43().catch(()=>console.error('Daily backup failed'));reminders43().catch(()=>console.error('Reminder unavailable'))};
+const timer43=setInterval(tick43,60000);timer43.unref();
+await daily43().catch(()=>console.error('Daily backup failed'));
 console.log('SODIQ_READY '+localOrigin+(setupPath||'/'));
 process.stdin.on('end',()=>{
- network?.closeAllConnections();
+ clearInterval(timer43);network?.closeAllConnections();
  network?.close();
  server.closeAllConnections();
  server.close(()=>db.close());

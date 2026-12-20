@@ -41,7 +41,7 @@ const SM41=(()=>{
      const d=make('dialog');d.className='modal41';
      const no=yearButton('Yo‘q',()=>d.close('no')),yes=yearButton('Ha',()=>d.close('yes'));
      no.autofocus=true;yes.className='delete-patient';
-     d.append(make('h2','Davolash yozuvi o‘chirilsinmi?'),make('p',[name(v.patient),date(v.date),v.kind,v.tooth].filter(Boolean).join(' · ')));
+     d.append(make('h2','Davolash yozuvi o‘chirilsinmi?'),make('p',[name(v.patient),date(v.date),v.kind,Bridge.label(v)].filter(Boolean).join(' · ')));
      if(number(v.paid)||v.payments?.length)d.append(make('p','Ushbu yozuvga tegishli to‘lovlar va chegirmalar ham o‘chadi.'));
      const buttons=make('div');buttons.className='line40';buttons.append(no,yes);d.append(buttons);
      d.onclose=()=>{d.remove();resolve(d.returnValue==='yes')};
@@ -53,7 +53,7 @@ const SM41=(()=>{
  function pay(v){
    if(!canFinance()||saving||!state.records.includes(v)||!balance(v))return;
    const d=make('dialog'),f=make('form'),note=make('output'),status=make('p');
-   d.className='modal41';d.append(make('h2','To‘lov qo‘shish'),make('p',[name(v.patient),date(v.date),v.kind,v.tooth,doctorName(v.doctor)].filter(Boolean).join(' · ')),make('p','Qarz · '+format(balance(v))+' so‘m'),f);
+   d.className='modal41';d.append(make('h2','To‘lov qo‘shish'),make('p',[name(v.patient),date(v.date),v.kind,Bridge.label(v),doctorName(v.doctor)].filter(Boolean).join(' · ')),make('p','Qarz · '+format(balance(v))+' so‘m'),f);
    function field(label,key){
      const row=make('label',label),i=make('input');i.name=key;
      if(key==='date'){i.value=date(today);i.required=true;attachCalendar(i)}

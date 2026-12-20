@@ -11,7 +11,7 @@ const SMSettings = (() => {
   let staff;
   let connection = {mode:'local',url:''};
   let language = 'uz';
-  const text = value => SMTranslations[value]?.[language] || value;
+  const text = value => SMTranslations[value]?.[language] || (typeof uz431==='function'?uz431(value):value);
   const locale = () => ({uz:'uz-UZ',ru:'ru-RU',en:'en-GB'})[language];
   const savedLocale = () => {
     try { return localStorage.getItem('sm-login-language'); } catch { return null; }
@@ -19,9 +19,22 @@ const SMSettings = (() => {
   const localize = next => {
     language = next;
     root.lang = next;
-    query('#loginLocale').value = next;
+    const dow=query('#top43 .title43 small');
+    if(dow)dow.textContent=new Intl.DateTimeFormat(locale(),{weekday:'long',timeZone:'Asia/Tashkent'}).format(new Date())+', '+dow.textContent.split(', ').at(-1);
     for (const [node, source] of nodes) node.data = source.replace(source.trim(),text(source.trim()));
     for (const [element,attribute,source] of attributes) element.setAttribute(attribute,text(source));
+
+    for(const item of document.querySelectorAll('[data-ui432]')){
+      const node=[...item.childNodes].find(c=>c.nodeType===3);
+      if(node)node.nodeValue=text(item.dataset.ui432);
+    }
+    const search=query('#top43 input');
+    if(search)search.placeholder=text('Ism, telefon yoki ID bo‘yicha qidirish');
+    for(const b of document.querySelectorAll('.clinic-header [data-tab]')){
+      const label=[...b.childNodes].filter(c=>c.nodeType===3).map(c=>c.nodeValue).join('').trim();
+      if(label){b.title=label;b.setAttribute('aria-label',label)}
+    }
+    query('#loginLocale').value = next;
   };
   const walker = document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
   while(walker.nextNode()){
@@ -54,7 +67,7 @@ const SMSettings = (() => {
   }
   sizeControl.oninput=()=>previewFontSize(sizeControl.value);
   function applyAppearance(next) {
-    appearance = {...defaults,...next};
+    appearance = {...defaults,...next};if(!['uz','ru','en'].includes(appearance.language))appearance.language='uz';
     const controls = query('#appearanceForm').elements;
     for (const [key,value] of Object.entries(appearance)) controls[key].value=String(value);
     previewFontSize(appearance.fontSize);
@@ -106,7 +119,7 @@ const SMSettings = (() => {
     const data=await telegramCall('/api/staff/settings/appearance',{method:'PUT',body:JSON.stringify(next)});
     const localeChanged=appearance.language!==data.appearance.language;
     applyAppearance(data.appearance);
-    if(localeChanged){renderStaffLanguage(staff);refresh();visitFields();}
+    if(localeChanged){renderStaffLanguage(staff);refresh();visitFields();route(false);}
     output.textContent=text('Sozlamalar saqlandi.');
   });
   query('#appearanceForm').onsubmit=event=>{
@@ -159,6 +172,41 @@ const SMSettings = (() => {
   for(const tab of document.querySelectorAll('[data-settings-tab]')){
     tab.onclick=()=>{location.hash='settings/'+tab.dataset.settingsTab;};
   }
+  const checkBtn=query('#updateCheck'),installBtn=query('#updateInstall'),backBtn=query('#updateBack');
+  const file=query('#updateFile'),progress=query('#updateStatus'),description=query('#updateCurrent');
+  const updateControls=[checkBtn,installBtn,backBtn,file];
+  let pending=null,old=null;
+  async function update(op){
+    if(checkBtn.disabled)return;
+    if(op==='install'&&(!pending||!confirm('Ochiq ishlarni saqlang. Yangilanish o‘rnatilsinmi?')))return;
+    if(op==='rollback'&&(!old||!confirm('Avvalgi dasturga qaytilsinmi? Bemorlar bazasi o‘zgarmaydi.')))return;
+    for(const c of updateControls)c.disabled=true;
+    progress.textContent=op==='check'?'GitHub tekshirilmoqda…':op==='status'?'':'Zaxira olinmoqda va dastur yangilanmoqda…';
+    try{
+      const data={op,...(op==='rollback'?old:pending)};
+      if(op==='install'&&file.files.length){
+        const local=file.files[0];
+        if(!local.size||local.size>3000000)throw Error('Fayl hajmi mos emas.');
+        data.file=await new Promise((resolve,reject)=>{
+          const reader=new FileReader();reader.onerror=()=>reject(Error('Fayl ochilmadi.'));
+          reader.onload=()=>resolve(reader.result.split(',')[1]);reader.readAsDataURL(local);
+        });
+      }
+      const answer=await telegramCall('/api/staff/update',op==='status'?{}:{method:'POST',body:JSON.stringify(data)});
+      description.textContent='Joriy versiya · '+answer.current.version+' · '+answer.current.build;
+      pending=answer.available;old=answer.previous;
+      installBtn.hidden=file.parentElement.hidden=!pending;
+      backBtn.hidden=!old;
+      if(pending)progress.textContent='Mavjud · '+pending.version+' · '+pending.build+' — '+pending.notes;
+      else if(op==='check')progress.textContent='Eng so‘nggi yangilanish o‘rnatilgan.';
+      else if(op==='status')progress.textContent=answer.warning||'';
+      else{progress.textContent='Tayyor. Sahifa qayta ochiladi.';location.reload()}
+    }catch(e){progress.textContent=e.message}
+    finally{for(const c of updateControls)c.disabled=false}
+  }
+  checkBtn.onclick=()=>{file.value='';update('check')};
+  installBtn.onclick=()=>update('install');
+  backBtn.onclick=()=>update('rollback');
   async function init(user){
     staff=user;
     admin=user.role==='admin';
@@ -181,6 +229,9 @@ const SMSettings = (() => {
     }
     for(const node of document.querySelectorAll('[data-settings-panel]'))node.hidden=node.dataset.settingsPanel!==selected;
     query('#staffAccounts').hidden=!admin||selected!=='accounts';
+    if(selected==='updates'&&admin&&desktop)update('status');
+    if(selected==='backup'&&admin)Desk.config431(query('#backup431')).catch(e=>query('#backup431').textContent=e.message);
+    if(selected==='rx'&&admin)SMRx.settings();
     if(selected==='catalog'&&admin)SM40.catalog().catch(e=>query('#plans40').textContent=e.message);
     if(selected==='accounts'&&admin)loadAccounts();
     if(selected==='bots')telegramCall('/api/staff/settings/bots').then(renderBots)

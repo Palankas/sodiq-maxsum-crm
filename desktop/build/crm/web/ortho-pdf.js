@@ -39,13 +39,13 @@ async function makeOrthoPdf(r, patientName, patientNumber, dateLabel) {
   const picked=new Set(String(r.tooth||'').split(/\s+/));
   newPage();field('Bemor',patientName);
   room(790);text('Tish formulasi (FDI)',M,y,30,true);y+=20;
-  const chartUrl=URL.createObjectURL(new Blob([OrthoChart.svg(picked)],{type:'image/svg+xml'}));
+  const chartUrl=URL.createObjectURL(new Blob([OrthoChart.svg(picked,false,r.bridges||[])],{type:'image/svg+xml'}));
   try{
     const chartImage=await new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(Error('Tish formulasi PDFga qo‘shilmadi.'));img.src=chartUrl;});
     const chartH=690,chartW=chartH*OrthoChart.width/OrthoChart.height;ctx.drawImage(chartImage,(W-chartW)/2,y,chartW,chartH);y+=chartH+45;
   }finally{URL.revokeObjectURL(chartUrl);}
-  field('Tanlangan tishlar',Array.from(picked).filter(Boolean).join(', '));
-  field('Konstruksiyalar',Object.entries(r.constructions||{}).map(([t,v])=>'Tish '+t+': '+v).join('\n')||r.work);
+  field('Tanlangan tishlar',Bridge.label(r));
+  field('Konstruksiyalar',Bridge.entries(r).map(([t,v])=>(t.includes('-')?'Most ':'Tish ')+t+': '+uz431(v)).join('\n')||r.work);
   field('Tish rangi',r.shade);
   field('Texnik / laboratoriya',r.lab==='Texnik 1'?'Texnik 1':r.lab);
   field('Qolip olingan sana',dateLabel);

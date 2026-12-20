@@ -286,3 +286,84 @@ dialog.modal41{width:min(30rem,92vw);max-height:88dvh;overflow:auto;box-sizing:b
 #payments button.payPlus:focus-visible{outline:2px solid var(--sm-accent-end);outline-offset:1px}
 #payments button.payPlus:disabled{opacity:.45}
 @media(pointer:coarse){#payments button.payPlus{width:36px;height:36px}}
+.tabs421.line40{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:8px;margin:12px 0}
+.tabs421.line40 button,.visit-controls button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;margin:0;border:1px solid #8fc8ff80;background:var(--card,#f5fbff);color:var(--sm-accent-end);border-radius:14px;transition:background .18s,box-shadow .18s}
+.tabs421.line40 button[aria-pressed=true]{background:linear-gradient(125deg,var(--sm-accent),var(--sm-accent-end));box-shadow:0 4px 12px #185fa72a;color:white}
+.tabs421 svg,.visit-controls svg{flex:none;pointer-events:none}
+.tabs421 button:hover,.visit-controls button:hover{box-shadow:0 0 0 2px #248ee57a}
+.visit-controls{justify-content:flex-end;border-top:1px solid #71aeec45;padding-top:10px;position:static}
+.visit-controls button{width:44px;padding:0}
+.visit-controls button.delete-patient{color:#b52240;background:#fff6f8;border-color:#ffcad4}
+.most421:not([hidden]){grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:end;gap:10px;background:#5db7ff15;padding:12px;border-radius:16px}
+.most421 label{flex:1;min-width:7rem}.most421 button{min-height:42px}
+.most421[hidden],.most421+* > [hidden]{display:none!important}
+.sm-brand{border-radius:26%}
+#settingsNav button:not([hidden]){display:inline-flex;gap:.48rem;align-items:center}
+:is(.clinic-header,#settingsNav,.tabs421,.visit-controls,.delete-appointment) svg{stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round;flex:none;pointer-events:none}
+:is(.clinic-header,#settingsNav,.tabs421) button:not(.active,.primary) svg{color:var(--sm-accent-end);filter:drop-shadow(0 2px 2px #258be326)}
+html[data-theme] .visit-controls button.delete-patient{color:#b52240}
+
+/* Patient chart and spacing at the user's chosen font size */
+#clinicMain #profile{font-family:inherit;font-size:1rem;line-height:1.45}
+#clinicMain #profile :is(p,li,label,input,select,textarea,button,a,span,strong,small,h3,summary,output){
+ font-family:inherit;font-size:1rem;line-height:1.45;letter-spacing:normal;overflow-wrap:anywhere}
+#clinicMain #profile h2{font-size:1.18rem;line-height:1.3;margin:0 0 .9em}
+#profile :is(h3,strong){font-weight:650;color:var(--sm-accent-end)}
+#profile #profileName{margin-block:.55rem}
+#profileInfo{border-block:1px solid var(--sm-line);padding-block:.35rem}
+#profileInfo p{display:flex;flex-wrap:wrap;column-gap:.5rem;align-items:baseline;margin:.42rem 0}
+#profileInfo strong{min-width:min(100%,8.6rem)}
+#profile .contact422{border:0;padding:0;margin:0 0 1rem;gap:.6rem}
+#profile .contact422 a{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:1 1 8rem;min-width:0;min-height:44px;box-sizing:border-box;padding:.48rem .7rem;border:1px solid var(--sm-tint);border-radius:13px;background:#fff;color:var(--sm-accent-end);text-decoration:none}
+#profile .contact422 a svg{flex:none}
+#profile .contact422 a[href]:is(:hover,:focus-visible){background:var(--sm-accent-end);color:#fff}
+#profile .contact422 a[aria-disabled=true],#profile .visit-controls button:disabled{opacity:.55;cursor:not-allowed}
+#profile .visit-controls{margin:12px 0 0;gap:8px}
+#profile .visit-controls button{width:44px;min-width:44px;height:44px;padding:0;flex:none}
+#profile .visit-controls button:not(.delete-patient){color:var(--sm-accent-end)}
+#orthoSelected{font-weight:650;color:var(--sm-accent-end);overflow-wrap:anywhere}
+html[data-density="dense"] #clinicMain{padding-block:8px}
+html[data-density="dense"] #clinicMain article{padding:10px;margin-block:5px}
+html[data-density="dense"] #clinicMain :is(td,th){padding-block:4px;line-height:1.24}
+html[data-density="dense"] #clinicMain :is(section,form,nav,.tools,.line40,.tabs421,.most421,.form-actions){gap:5px}
+html[data-density="dense"] #clinicMain :is(.body40,.visit-entry,fieldset,.most421){margin-block:5px;padding:8px}
+html[data-density="dense"] #clinicMain :is(p,h2,h3,.line40,.visit-controls,#profileInfo p,#profileName){margin-block:4px}
+html[data-density="dense"] #clinicMain :is(input:not([type=checkbox],[type=radio],[type=range],[type=file]),select,textarea){padding-block:5px;min-height:32px}
+html[data-density="dense"] #clinicMain :is(nav,.tabs421,.form-actions) button{padding-block:5px;min-height:34px}
+html[data-density="dense"] #clinicMain #profile .visit-controls{padding-top:5px}
+@media(pointer:coarse){html[data-density="dense"] #clinicMain :is(nav,.tabs421,.form-actions) button{min-height:44px}}
+
+/* Keep endpoint captions above their selectors even inside the work card. */
+#orthoForm .most421:not([hidden]),#treatment .most421:not([hidden]),.most421:not([hidden]){
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));align-items:end;gap:.75rem;min-width:0;max-width:100%;box-sizing:border-box}
+#orthoForm .most421 label,#orthoForm #orthoConstruct label,.most421 label,#constructionFields label{
+ display:flex;flex-direction:column;align-items:stretch;gap:.35rem;min-width:0;width:auto;white-space:normal;overflow-wrap:anywhere;line-height:1.4}
+#orthoForm #orthoConstruct label[hidden],#constructionFields label[hidden]{display:none!important}
+#orthoForm .most421 select,.most421 select,#orthoConstruct select,.most421 button{
+ min-width:0;width:100%;height:auto;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;margin:0}
+#orthoForm .most421 button{grid-column:1/-1}
+.rxDialog{width:min(93vw,760px);box-sizing:border-box;max-height:90vh;overflow:auto;padding:clamp(12px,3vw,26px);border:1px solid var(--sm-tint);border-radius:20px;background:var(--sm-paper)}
+.rxDialog::backdrop{background:#092e5570;backdrop-filter:blur(4px)}
+.rxForm,.rxList{display:flex;flex-direction:column;gap:12px;min-width:0}
+.rxForm h3{margin:8px 0 0}
+.rxForm label{display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:0}
+.rxForm :is(input,textarea,select){width:100%;min-width:0;box-sizing:border-box}
+.rxRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;align-items:start;gap:10px;background:#ffffffbd;border-radius:14px;padding:12px;border:1px solid var(--sm-tint)}
+.rxRow button{padding:10px;color:#ae2740}
+.rxActions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.rxPaper{display:none}
+@media(max-width:680px){.rxRow{grid-template-columns:minmax(0,1fr)}.rxRow button{justify-self:end}}
+@media print{
+ body.rxPrinting>:not(.rxPaper),body.rxPrinting::before,body.rxPrinting::after{display:none!important}
+ html body.rxPrinting{display:block!important;background:white!important;padding:0!important;margin:0!important;height:auto!important;overflow:visible!important}
+ body.rxPrinting>.rxPaper{display:block!important;background:white;color:#11263c;font:12pt/1.5 Arial,sans-serif;padding:8mm;overflow-wrap:anywhere}
+ .rxPaper h1{color:#065999;font-size:20pt;border-bottom:2px solid #065999}
+ .rxPaper :is(h2,h3){break-after:avoid;margin:6mm 0 2mm}
+ .rxPaper p{white-space:pre-wrap;margin:2mm 0}
+ .rxPaper div,.rxPaper footer{break-inside:avoid;margin:4mm 0}
+ .rxPaper footer{margin-top:14mm}
+}
+#settings #rxSettings:not([hidden]){display:block;grid-column:1/-1;min-width:0}
+#rxSettings .rxForm{margin-top:1rem}
+button.rxShortcut{display:inline-flex;align-items:center;gap:7px;margin-top:.5rem;color:var(--sm-accent-end)}
+.rxForm output{overflow-wrap:anywhere}

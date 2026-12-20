@@ -21,8 +21,8 @@ with TemporaryDirectory() as tmp,sync_playwright() as pw:
   card=pg.locator('#card40')
   card.get_by_text('Anamnez',exact=True).click();card.locator('textarea').first.fill('Test')
   card.get_by_text('Saqlash',exact=True).click();pg.wait_for_timeout(450)
-  card.get_by_text('Rejalar',exact=True).click();card.locator('input').first.fill('11')
-  card.get_by_text('Rejaga qo‘shish',exact=True).click();card.get_by_text('Bajarildi',exact=True).wait_for()
+  assert card.get_by_text('Rejalar',exact=True).count()==0
+  assert card.locator('.tabs421 button').count()==8
   for name in ['Tish tarixi','Moliya','Hujjatlar','Fotogalereya','Rentgen','O‘zgarishlar','Umumiy']:
    card.get_by_text(name,exact=True).click()
   assert not errors,errors

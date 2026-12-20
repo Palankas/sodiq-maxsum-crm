@@ -27,8 +27,8 @@ function changes40(prev,next,u){
 }
 function quote40(r,list){
  const price=(name,optional=false)=>{
- const n=String(name??'').trim().toLowerCase().replace(/^vp dentin$/,'vp dent');
- const row=list.find(x=>x.kind===r.kind&&x.name.toLowerCase()===n);
+ const n=priceKey431(String(name??'').trim().toLowerCase().replace(/^vp dentin$/,'vp dent'));
+ const row=list.find(x=>x.kind===r.kind&&priceKey431(x.name.toLowerCase())===n);
  if(row?.active)return row.price;
  if(!row&&optional)return 0;
  throw Error('plan');
@@ -50,13 +50,124 @@ async function api40(request,env,u,path){
  if(!get&&b.version!==current.version)return fail('Ma’lumot yangilangan. Qayta yuklang.',409);
  const str=(x,max)=>typeof x==='string'&&x.length<=max;
  let attachment=null;
+ if(path==='/api/staff/desk'){
+   const x=aux40(s);
+   const lab=x.lab43??=[],stock=x.stock43??=[];
+   const technician=u.role==='technician';
+   const work=id=>s.records.find(r=>r.id===id&&r.kind==='Ortopediya'&&(admin||doc&&r.doctor===u.staff_key&&r.doctorSource!=='legacy-random'||technician&&lab.some(j=>j.id===id&&j.patient===r.patient&&j.techKey===u.staff_key&&['Texnikda','Tayyor','Qabul qilindi'].includes(j.stage))));
+   const stages=['Qolip olindi','Texnikda','Tayyor'];
+   const normalize=j=>({...j,stage:({Yangi:stages[0],Sinovda:stages[1],Topshirildi:stages[2]})[j.stage]||j.stage});
+   if(get){
+     const techs=admin||doc?(await env.DB.prepare("SELECT username,COALESCE(staff_key,username) AS staff_key FROM staff_users WHERE role='technician' ORDER BY username").all()).results:[];
+     return json({ok:true,version:current.version,techs,lab:lab.filter(a=>work(a.id)).map(normalize),stock:admin?stock:[],remind:admin&&!!x.remind43,lead:admin?x.lead432||60:null,backup:admin?env.SM_BACKUP_DATE:null,manual:admin&&!!env.SM_MANUAL});
+   }
+   if(b.op==='backup'||b.op==='recent'){
+     if(!admin)return deny();
+     if(!env.SM_MANUAL)return fail();
+     try{
+       if(b.op==='backup'&&!await env.SM_MANUAL())return fail('Zaxira olinmadi. Keyinroq qayta urining.',409);
+       return json({ok:true,history:env.SM_RECENT()});
+     }catch{return fail('Zaxira olinmadi. Diskni tekshiring.',500)}
+   }
+   if(technician&&b.op!=='ready')return deny();
+   const day=new Date(Date.now()+18000000).toISOString().slice(0,10);
+   if(b.op==='ready'){
+     if(!technician||!work(b.id))return deny();
+     const j=lab.find(a=>a.id===b.id&&a.techKey===u.staff_key);
+     if(!j||j.stage!=='Texnikda')return deny();
+     const ready=b.ready||day;
+     if(!validFinancialDate(ready)||ready<j.sent||ready>day)return fail('Tayyor bo‘lgan sanani tekshiring.');
+     j.ready=ready;j.stage='Tayyor';j.completedBy=u.staff_key;
+     event40(s,j.patient,u,'Laboratoriya · Tayyor');
+   }else if(b.op==='receive'){
+     const record=work(b.id);
+     if(!record||(!admin&&!doc))return deny();
+     const job=lab.find(j=>j.id===record.id&&j.patient===record.patient);
+     if(!job||normalize(job).stage!=='Tayyor')return deny();
+     if(job.ready&&job.ready>day)return fail('Tayyor bo‘lgan sanani tekshiring.');
+     job.stage='Qabul qilindi';
+     job.received=day;
+     job.receivedBy=u.staff_key;
+     job.receiver=u.username;
+     event40(s,job.patient,u,'Laboratoriya · Qabul qilindi · '+record.tooth);
+   }else if(b.op==='lab'){
+     const r=work(b.id);if(!r||!admin&&!doc||!stages.slice(0,2).includes(b.stage))return deny();
+     const i=lab.findIndex(v=>v.id===r.id),old=lab[i];
+     if(old&&['Tayyor','Qabul qilindi'].includes(normalize(old).stage))return deny();
+     const impression=b.impression||r.impression||r.date;
+     if(!validFinancialDate(impression)||impression>day||(b.due&&!validFinancialDate(b.due)))return fail('Qolip sanasi yoki muddatni tekshiring.');
+     const entry={id:r.id,patient:r.patient,stage:b.stage,impression,due:b.due||'',tech:'',techKey:'',sent:'',ready:''};
+     if(b.stage==='Texnikda'){
+       const tech=await env.DB.prepare("SELECT username FROM staff_users WHERE COALESCE(staff_key,username)=? AND role='technician'").bind(String(b.techKey||'')).first();
+       if(!tech)return fail('Xodimlar ro‘yxatidan texnikni tanlang.');
+       const sent=b.sent||day;
+       if(!validFinancialDate(sent)||sent<impression||sent>day)return fail('Texnikka berilgan sanani tekshiring.');
+       Object.assign(entry,{techKey:b.techKey,tech:tech.username,sent});
+     }
+     if(i<0)lab.push(entry);else lab[i]=entry;
+     r.impression=impression;
+     event40(s,r.patient,u,'Laboratoriya · '+b.stage);
+   }else if(b.op==='stock'){
+     if(!admin)return deny();
+     if(!Number.isSafeInteger(b.delta)||Math.abs(b.delta)>10000000)return fail();
+     let row=stock.find(v=>v.id===b.id);
+     if(!row){
+       if(b.id||!str(b.name,100)||!b.name.trim()||!str(b.unit,24)||!b.unit.trim()||!Number.isSafeInteger(b.min)||b.min<0||stock.some(v=>v.name.toLowerCase()===b.name.trim().toLowerCase()))return fail('Mahsulot nomi va qiymatlarini tekshiring.');
+       row={id:crypto.randomUUID(),name:b.name.trim(),unit:b.unit.trim(),min:b.min,count:0,log:[]};stock.push(row);
+     }
+     if(row.count+b.delta<0||!Number.isSafeInteger(row.count+b.delta))return fail('Omborda yetarli miqdor yo‘q.');
+     row.count+=b.delta;row.log.unshift({at:Date.now(),by:u.username,delta:b.delta});row.log.splice(100);
+   }else if(b.op==='remind'&&admin&&typeof b.enabled==='boolean'){
+     if(b.lead!==undefined&&![30,60,120,1440].includes(b.lead))return fail();
+     x.remind43=b.enabled;x.lead432=b.lead??x.lead432??60;
+   }
+   else if(b.op==='queue'){
+     const a=s.bookings.find(v=>v.id===b.id);if(!a||doc&&a.doctor!==u.staff_key)return deny();
+     if(!['Rejada','Kutmoqda','Qabulda','Yakunlandi','Kelmadi'].includes(b.stage)||(!admin&&!doc&&!['Rejada','Kutmoqda'].includes(b.stage)))return deny();
+     if(!admin&&!doc&&a.status&&!['Rejada','Kutmoqda'].includes(a.status))return deny();
+     a.status=b.stage;s.attendance=s.attendance.filter(v=>v.booking!==a.id);
+     if(b.stage==='Kelmadi')s.attendance.push({booking:a.id,patient:a.patient,date:a.date});
+   }else return deny();
+ }else
+ if(path==='/api/staff/rx'){
+   if(!admin&&!doc)return deny();
+   const extra=aux40(s),templates=extra.rxTemplates||{drugs:[],advice:[]};
+   function pairs(rows,max,optional=false){
+     if(!Array.isArray(rows)||rows.length>max)return null;
+     const clean=[];
+     for(const row of rows){
+       if(!str(row?.name,120)||!row.name.trim()||!str(row.text,2000)||(!optional&&!row.text.trim()))return null;
+       clean.push({name:row.name.trim(),text:row.text.trim()});
+     }
+     return clean;
+   }
+   if(b.op==='templates'){
+     if(!admin)return deny();
+     if(get)return json({ok:true,version:current.version,templates});
+     const drugs=pairs(b.drugs,150,true),advice=pairs(b.advice,150);
+     if(!drugs||!advice)return fail('Shablon maydonlarini tekshiring.');
+     extra.rxTemplates={drugs,advice};
+   }else{
+     const visit=s.records.find(x=>x.id===b.id&&x.patient===b.patient);
+     const patient=s.patients.find(x=>x.id===b.patient);
+     if(!visit||!patient||doc&&(visit.doctor!==u.staff_key||visit.doctorSource==='legacy-random'||!doctorPatientIds(s,u.staff_key,env.SM_SHARED).has(b.patient)))return deny();
+     const docs=extra.rxDocuments??=[];
+     const idx=docs.findIndex(x=>x.patient===b.patient&&x.id===b.id);
+     if(get)return json({ok:true,version:current.version,templates,document:docs[idx]||null});
+     const drugs=pairs(b.drugs,30);
+     if(!drugs||!str(b.advice,6000)||(!drugs.length&&!b.advice.trim()))return fail('Tavsiyani yoki dori nomi va qo‘llash tartibini yozing.');
+     const entry={id:visit.id,patient:visit.patient,drugs,advice:b.advice.trim(),by:u.staff_key,issued:new Date(Date.now()+5*3600000).toISOString().slice(0,10)};
+     if(idx<0)docs.push(entry);else docs[idx]=entry;
+     event40(s,visit.patient,u,idx<0?'Tavsiya va retsept saqlandi':'Tavsiya va retsept yangilandi');
+   }
+ }else
  if(path==='/api/staff/catalog'){
  const list=structuredClone(catalog40(s));
  if(get)return json({ok:true,version:current.version,items:list.filter(x=>admin||x.active)});
  if(!admin)return deny();
  const item=list.find(x=>x.id===b.id),name=String(b.name||'').trim();
  if((b.id&&!item)||!catalogKinds.includes(b.kind)||item&&item.kind!==b.kind||!name||name.length>80||/[,;\x00-\x1f<>]/.test(name)||['__proto__','constructor','prototype','vp dentin'].includes(name.toLowerCase())||!Number.isSafeInteger(b.price)||b.price<0||b.price>1e11||typeof b.active!=='boolean')return fail();
- if(list.some(x=>x!==item&&x.kind===b.kind&&x.name.toLowerCase()===name.toLowerCase()))return fail('Bu reja bo‘limda mavjud.');
+ if(list.some(x=>x!==item&&x.kind===b.kind&&priceKey431(x.name.toLowerCase())===name.toLowerCase()))return fail('Bu reja bo‘limda mavjud.');
  if(item)Object.assign(item,{name,price:b.price,active:b.active});
  else list.push({id:crypto.randomUUID(),name,kind:b.kind,price:b.price,active:b.active});
  aux40(s).catalog=list;
@@ -68,7 +179,7 @@ async function api40(request,env,u,path){
  if(!(admin||doc)||!c.files.some(x=>x.id===b.file))return deny();
  return json({ok:true,data:env.SM_CONFIG.read('file40:'+b.file)});
  }
- const out=admin||doc?{...c,log:c.log.filter(e=>admin||e.key===u.staff_key)}:{status:c.status,recall:c.recall};
+ const out=admin||doc?{...c,log:c.log.filter(e=>admin||e.key===u.staff_key)}:{status:c.status};
  return json({ok:true,version:current.version,card:out});
  }
  if(!(admin||doc))return deny();
@@ -81,9 +192,6 @@ async function api40(request,env,u,path){
  case 'status':
  if(!['Faol','Davolanmoqda','Yakunlangan','Arxiv'].includes(b.status))return fail();
  c.status=b.status;label='Holat · '+b.status;break;
- case 'recall':
- if(b.date!==''&&!validFinancialDate(b.date))return fail();
- c.recall=b.date;label='Nazorat sanasi';break;
  case 'plan':{
  const x=catalog40(s).find(x=>x.active&&x.id===b.item);
  if(!x||!/^([1-4][1-8])$/.test(b.tooth))return fail();

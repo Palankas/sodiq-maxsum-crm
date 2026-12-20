@@ -28,13 +28,14 @@ class _SMState extends State<SM> {
   final nav = GlobalKey<NavigatorState>();
   bool protect = false, locked = false, alarms = false, authenticating = false;
   String? tooth;
-  Future<void> browser() async {
+  Future<void> browser([String section = '']) async {
+    final address = section.isEmpty ? c.base.origin : '${c.base.origin}/#$section';
     if (mobile) {
-      await device.invokeMethod('web', c.base.origin);
+      await device.invokeMethod('web', address);
     } else {
       await Process.start('rundll32.exe', [
         'url.dll,FileProtocolHandler',
-        c.base.origin,
+        address,
       ]);
     }
   }
@@ -60,7 +61,6 @@ class _SMState extends State<SM> {
     final times = enabled
         ? remindersFor([
             ...c.rows('bookings'),
-            ...c.rows('recalls40'),
           ], DateTime.now())
         : <int>[];
     final ok = await device.invokeMethod<bool>('reminders', times);
@@ -209,11 +209,9 @@ class _SMState extends State<SM> {
   Timer? timer;
   late AppLifecycleListener life;
   final serverUrl = Platform.environment['SM_HTTPS_ORIGIN'];
-  String t(String uz, String ru, String en) => lang == 'ru'
-      ? ru
-      : lang == 'en'
+  String t(String uz, String ru, String en) => lang == 'en'
       ? en
-      : uz;
+      : lang == 'ru' ? ru : uz;
   String get patients => t('Bemorlar', 'Пациенты', 'Patients');
   String get visits => t('Qabullar', 'Приёмы', 'Appointments');
   String get settings => t('Sozlamalar', 'Настройки', 'Settings');
@@ -234,7 +232,7 @@ class _SMState extends State<SM> {
   String get today => iso(DateTime.now());
   String get empty => t('Yozuvlar yo‘q', 'Нет записей', 'No entries');
   String get web =>
-      t('SM v42 to‘liq oynasi', 'Полная версия SM v42', 'Full SM v42');
+      t('SM v43.3.0 to‘liq oynasi', 'Полная версия SM v43.3.0', 'Full SM v43.3.0');
   String get invalid =>
       t('Ma’lumotni tekshiring', 'Проверьте данные', 'Check input');
   Color get brand => switch (c.prefs['theme']) {
@@ -363,7 +361,7 @@ class _SMState extends State<SM> {
     first = false;
     password.clear();
     confirm.clear();
-    lang = c.prefs['language'] ?? 'uz';
+    lang = c.prefs['language'] == 'en' ? 'en' : c.prefs['language'] == 'ru' ? 'ru' : 'uz';
     inside = true;
   });
   @override
@@ -381,7 +379,9 @@ class _SMState extends State<SM> {
       theme: ThemeData(
         colorScheme: colors,
         useMaterial3: true,
-        visualDensity: c.prefs['density'] == 'compact'
+        visualDensity: c.prefs['density'] == 'dense'
+            ? const VisualDensity(horizontal: -3, vertical: -4)
+            : c.prefs['density'] == 'compact'
             ? VisualDensity.compact
             : VisualDensity.standard,
         inputDecorationTheme: InputDecorationTheme(
@@ -428,8 +428,8 @@ class _SMState extends State<SM> {
   }
 
   Widget panel(Widget child) => Container(
-    margin: const EdgeInsets.only(bottom: 12),
-    padding: const EdgeInsets.all(18),
+    margin: EdgeInsets.only(bottom: c.prefs['density'] == 'dense' ? 5 : 12),
+    padding: EdgeInsets.all(c.prefs['density'] == 'dense' ? 9 : 18),
     decoration: BoxDecoration(
       color: Colors.white.withAlpha(232),
       borderRadius: BorderRadius.circular(22),
@@ -470,7 +470,7 @@ class _SMState extends State<SM> {
                 children: [
                   Center(child: Image.asset('assets/logo.png', width: 82)),
                   Center(child: title('Sodiq Maxsum')),
-                  Center(child: Text(serverUrl ?? 'DENTAL CLINIC   /   v42')),
+                  Center(child: Text(serverUrl ?? 'DENTAL CLINIC   /   v43.3.0')),
                   if (serverUrl == null && !mobile)
                     Wrap(
                       alignment: WrapAlignment.center,
@@ -578,6 +578,27 @@ class _SMState extends State<SM> {
   }
 
   Widget desk(BuildContext ctx) {
+    if (c.user['role'] == 'technician') {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Laboratoriya'), actions: [
+          IconButton(icon: const Icon(Icons.logout), tooltip: 'Chiqish',
+            onPressed: () => run(() async {try {await c.logout();} finally {reset();}})),
+        ]),
+        body: ListView(padding: const EdgeInsets.all(16),children: [
+          button(Icons.science_outlined, 'Laboratoriyani ochish', () => run(() => browser('lab'))),
+          const Text('Ishni tayyor deb belgilash uchun laboratoriyani oching.'),
+          for (final r in c.rows('records'))
+            panel(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(c.rows('patients').firstWhere((p) => p['id'] == r['patient'], orElse: () => <String,dynamic>{})['name'] ?? ''),
+              Text(formula421(r)),
+              Text(r['technical'] ?? ''),
+              if (r['shade'] != null) Text("Tish rangi · ${r['shade']}"),
+              for (final f in r['photos'] ?? const [])
+                Image.memory(base64Decode(f['data'].toString().split(',').last),errorBuilder: (_,__,___) => const Text('Rasm ochilmadi')),
+            ])),
+        ]),
+      );
+    }
     final tabs = [patients, visits, settings, if (!c.doctor) payment];
     final icons = [
       Icons.people_outline,
@@ -607,7 +628,11 @@ class _SMState extends State<SM> {
               children: [
                 Image.asset('assets/logo.png', height: 50),
                 if (!narrow) Center(child: title('Sodiq Maxsum')),
-                const SizedBox(height: 28),
+                const SizedBox(height: 16),
+                if (narrow)
+                  IconButton(tooltip: 'Bosh sahifa', icon: const Icon(Icons.dashboard_outlined), onPressed: () => run(() => browser('home')))
+                else
+                  ListTile(title: const Text('Bosh sahifa'), leading: const Icon(Icons.dashboard_outlined), onTap: () => run(() => browser('home'))),
                 for (int i = 0; i < tabs.length; i++)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),
@@ -1106,7 +1131,6 @@ class _SMState extends State<SM> {
     final all =
         [
             ...c.rows('bookings'),
-            ...c.rows('recalls40'),
           ].where((b) => b['date'] == iso(day)).toList()
           ..sort((a, b) => '${a['time']}'.compareTo('${b['time']}'));
     final people = {for (final p in c.rows('patients')) p['id']: p};
@@ -1363,16 +1387,15 @@ class _SMState extends State<SM> {
       ],
     ),
   );
-  void details40(BuildContext ctx, RowData p) => run(() async {
+  void details40(BuildContext ctx, RowData p, [String? selected]) => run(() async {
     final path = '/api/staff/card?patient=${Uri.encodeQueryComponent(p['id'])}';
     final clinical = c.admin || c.doctor;
-    final num = '${p['phone'] ?? ''}'.replaceAll(RegExp(r'\D'), '');
+    final digits = '${p['phone'] ?? ''}'.replaceAll(RegExp(r'\D'), '');
+    final num = digits.length == 9 ? '998$digits' : digits;
     final options = {
-      'status': 'Bemor holati',
       'next': 'Keyingi qabul',
       if (clinical) ...{
         'medical': 'Anamnez',
-        'plans': plans40,
         'gallery': 'Fotogalereya',
         'xray': 'Rentgen arxivi',
         'docs': 'Hujjatlar',
@@ -1403,7 +1426,7 @@ class _SMState extends State<SM> {
     }
 
     if (!ctx.mounted) return;
-    final op = await pick40(ctx, "${p['name']} · ${r['status']}", options);
+    final op = selected ?? await pick40(ctx, "${p['name']}", options);
     if (op == null || !ctx.mounted) return;
     final heading = options[op]!;
     switch (op) {
@@ -1422,17 +1445,6 @@ class _SMState extends State<SM> {
             link,
           ]);
         }
-        return;
-      case 'status':
-        if (!clinical) {
-          await view40(ctx, heading, [Text(r['status'])]);
-          return;
-        }
-        final v = await pick40(ctx, heading, {
-          for (final x in ['Faol', 'Davolanmoqda', 'Yakunlangan', 'Arxiv'])
-            x: x,
-        });
-        if (v != null) await write(op, {'status': v});
         return;
       case 'medical':
         final v = await form(ctx, heading, {
@@ -1484,41 +1496,6 @@ class _SMState extends State<SM> {
               "${displayDate(row['date'])} · ${row['kind']} · ${money(paid(row))} UZS",
             ),
         ]);
-        return;
-      case 'plans':
-        final v = await pick40(ctx, heading, {
-          'new': '+ Yangi reja',
-          for (final x in r['plans'])
-            x['id']:
-                "${x['done'] ? '✓ Bajarilgan' : '○ Rejada'} · ${x['tooth']} · ${x['name']} · ${money(x['price'])} UZS",
-        });
-        if (v == null || !ctx.mounted) return;
-        if (v == 'new') {
-          final items = await items40();
-          if (!ctx.mounted) return;
-          final values = await form(
-            ctx,
-            heading,
-            {'tooth': 'Tish', 'item': 'Muolaja'},
-            initial: {'tooth': tooth},
-            choices: {
-              'item': {
-                for (final i in items)
-                  if (i['active'])
-                    i['id']:
-                        "${i['kind']} · ${i['name']} · ${money(i['price'])}",
-              },
-            },
-            requiredKeys: {'tooth', 'item'},
-          );
-          if (values != null) await write('plan', values);
-        } else {
-          final item = r['plans'].firstWhere((x) => x['id'] == v);
-          final yes = await pick40(ctx, 'Davolash yozuvi alohida saqlanadi', {
-            'ok': item['done'] ? 'Qayta ochish' : 'Bajarildi',
-          });
-          if (yes != null) await write('done', {'id': v});
-        }
         return;
       default:
         final types = op == 'gallery'
@@ -1616,6 +1593,27 @@ class _SMState extends State<SM> {
         }
     }
   });
+  static final arches421 = [
+    '18 17 16 15 14 13 12 11 21 22 23 24 25 26 27 28'.split(' '),
+    '48 47 46 45 44 43 42 41 31 32 33 34 35 36 37 38'.split(' '),
+  ];
+  List<String> span421(String first, String last) {
+    if (last.isEmpty) return [first];
+    for (final arch in arches421) {
+      final i = arch.indexOf(first), j = arch.indexOf(last);
+      if (i < 0 || j < 0 || i == j) continue;
+      return i < j ? arch.sublist(i, j + 1) : arch.sublist(j, i + 1).reversed.toList();
+    }
+    throw Problem('Bitta jag‘dagi ikki xil tishni tanlang.');
+  }
+  String group421(RowData r, String t) {
+    for (final g in r['bridges'] ?? const []) {
+      if (g.contains(t)) return g.join('-');
+    }
+    return t;
+  }
+  String formula421(RowData r) => "${r['tooth'] ?? ''}".split(' ')
+      .map((t) => group421(r, t)).toSet().join(' · ');
   void treatment(BuildContext ctx, RowData p, String kind) => run(() async {
     final items = await items40();
     if (!ctx.mounted) return;
@@ -1632,6 +1630,7 @@ class _SMState extends State<SM> {
         'date': 'dd.mm.yyyy',
         if (c.admin) 'doctor': doctor,
         'tooth': t('Tish', 'Зуб', 'Tooth'),
+        if (ortho) 'bridgeEnd': 'Mostning oxirgi tishi',
         'complaint': t('Shikoyat', 'Жалоба', 'Complaint'),
         if (implant)
           'brand': t('Implant brendi', 'Марка импланта', 'Implant brand'),
@@ -1644,6 +1643,10 @@ class _SMState extends State<SM> {
       },
       choices: {
         'doctor': doctors,
+        if (ortho) 'bridgeEnd': {
+          '': 'Alohida tish',
+          for (final t in arches421.expand((row) => row)) t: t,
+        },
         (implant ? 'brand' : 'plan'): {
           for (final x in plans) x: '$x · ${money(prices[x]!)} UZS',
         },
@@ -1658,13 +1661,16 @@ class _SMState extends State<SM> {
       },
     );
     if (v == null) return;
+    final span = ortho ? span421(v['tooth'], v.remove('bridgeEnd') ?? '') : <String>[];
     final s = c.copy();
     s['records'].insert(0, {
       ...v,
       if (ortho) ...{
         'impression': v['date'],
-        'cost': prices[v['plan']],
-        'constructions': {v['tooth']: v['plan']},
+        'cost': prices[v['plan']]! * span.length,
+        'tooth': span.join(' '),
+        if (span.length > 1) 'bridges': [span],
+        'constructions': {for (final t in span) t: v['plan']},
       } else if (implant) ...{
         'cost': prices[v['brand']],
         'implantSizes': {v['tooth']: v['plan']},
@@ -1750,7 +1756,7 @@ class _SMState extends State<SM> {
           ),
         ),
         content: Text(
-          "${r['kind']} · ${displayDate(r['date'])} · ${r['tooth'] ?? ''}",
+          "${r['kind']} · ${displayDate(r['date'])} · ${formula421(r)}",
         ),
         actions: [
           TextButton(
@@ -1779,7 +1785,7 @@ class _SMState extends State<SM> {
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: 10,
             children: [
-              title("#${p['patientNumber']}   ${p['name']}"),
+              Text("#${p['patientNumber']}   ${p['name']}", style: TextStyle(color: brand, fontWeight: FontWeight.bold)),
               SelectableText(
                 [
                   p['year'],
@@ -1798,6 +1804,27 @@ class _SMState extends State<SM> {
                     chart40,
                     () => details40(ctx, p),
                   ),
+                  button(Icons.person_outline, 'Umumiy', () => view40(ctx,'Umumiy',[
+                    for (final key in ['name','year','phone','address','passport'])
+                      if ((p[key] ?? '').toString().isNotEmpty) Text(p[key].toString()),
+                  ])),
+                  if ("${p['phone'] ?? ''}".replaceAll(RegExp(r'\D'), '').length >= 7) ...[
+                    button(Icons.phone_outlined, 'Qo‘ng‘iroq', () => details40(ctx,p,'dial')),
+                    button(Icons.send_outlined, 'Telegram', () => details40(ctx,p,'tg')),
+                  ],
+                  if (c.admin || c.doctor) ...[
+                    button(Icons.assignment_outlined, 'Anamnez', () => details40(ctx,p,'medical')),
+                    button(Icons.history, 'Tish tarixi', () => view40(ctx,'Tish tarixi',[
+                      for (final r in records)
+                        if (tooth == null || "${r['tooth']}".split(' ').contains(tooth))
+                          Text("${displayDate(r['date'])} · ${formula421(r)} · ${r['kind']} · ${r['plan'] ?? r['constructions']?.values.toSet().join(', ') ?? r['toothDetails']?.values.map((v)=>v['plan']).join(', ') ?? ''}"),
+                    ])),
+                    button(Icons.photo_library_outlined, 'Fotogalereya', () => details40(ctx,p,'gallery')),
+                    button(Icons.image_outlined, 'Rentgen', () => details40(ctx,p,'xray')),
+                    button(Icons.folder_outlined, 'Hujjatlar', () => details40(ctx,p,'docs')),
+                    button(Icons.restore, 'O‘zgarishlar', () => details40(ctx,p,'log')),
+                  ],
+                  if (!c.doctor) button(Icons.payments_outlined, 'Moliya', () => details40(ctx,p,'money')),
                   if (c.admin)
                     IconButton(
                       onPressed: () => editPatient(ctx, p),
@@ -1862,7 +1889,7 @@ class _SMState extends State<SM> {
                 spacing: 8,
                 children: [
                   Text(
-                    "${displayDate(r['date'])}    ${r['kind']}    ${r['tooth'] ?? ''}    ${r['doctor'] ?? ''}",
+                    "${displayDate(r['date'])}    ${r['kind']}    ${formula421(r)}    ${r['doctor'] ?? ''}",
                     style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
                   if (c.admin || c.doctor) ...[
@@ -1879,7 +1906,8 @@ class _SMState extends State<SM> {
                     for (final field in ['constructions', 'implantSizes'])
                       if (r[field] is Map)
                         for (final e in (r[field] as Map).entries)
-                          Text("${e.key} · ${e.value}"),
+                          if (group421(r,e.key).split('-').first == e.key)
+                            Text("${group421(r,e.key)} · ${e.value}"),
                     Text(r['note'] ?? ''),
                     media(ctx, r),
                   ],
@@ -1890,21 +1918,43 @@ class _SMState extends State<SM> {
                   else
                     Text("${r['paymentStatus'] ?? ''}"),
                   Wrap(
-                    spacing: 12,
+                    spacing: 8,
                     children: [
-                      if (!c.doctor && debt(r) > 0)
-                        button(
-                          Icons.payments_outlined,
-                          payment,
-                          () => receipt(ctx, r),
+                      if (c.admin || (c.doctor && r['doctor'] == (c.user['staff_key'] ?? c.user['username'])))
+                        IconButton(
+                          tooltip: 'Tavsiya va retsept',
+                          icon: const Icon(Icons.medical_services_outlined),
+                          onPressed: () => run(() => browser("rx/${Uri.encodeComponent(r['id'])}")),
+                        ),
+                      if ((c.admin || c.doctor) && r['kind'] == 'Ortopediya')
+                        IconButton(
+                          tooltip: 'Ortopediya ish kartasi',
+                          icon: const Icon(Icons.assignment_outlined),
+                          onPressed: () => view40(ctx,'Ortopediya ish kartasi',[
+                            Text(formula421(r)),
+                            for (final e in (r['constructions'] ?? {}).entries)
+                              if (group421(r,e.key).split('-').first == e.key)
+                                Text("${group421(r,e.key)} · ${e.value}"),
+                            for (final k in ['work','shade','lab','technical'])
+                              if ((r[k] ?? '').toString().isNotEmpty) Text(r[k].toString()),
+                            if (r['impression'] != null) Text("Qolip · ${displayDate(r['impression'])}"),
+                          ]),
+                        ),
+                      if (!c.doctor)
+                        IconButton(
+                          tooltip: 'To‘lov qo‘shish',
+                          icon: const Icon(Icons.add_card_outlined),
+                          onPressed: debt(r)>0 ? () => receipt(ctx,r) : null,
                         ),
                       if (c.admin || c.doctor)
                         IconButton(
+                          tooltip: 'Tahrirlash',
                           onPressed: () => revise(ctx, r),
                           icon: const Icon(Icons.edit_outlined),
                         ),
                       if (c.admin)
                         IconButton(
+                          tooltip: 'Davolash yozuvini o‘chirish',
                           onPressed: () => remove(ctx, r),
                           icon: const Icon(
                             Icons.delete_outline,
@@ -1928,6 +1978,7 @@ class _SMState extends State<SM> {
     final roles = {
       'admin': 'Admin',
       'doctor': doctor,
+      'technician': 'Texnik',
       'registrar': t('Registrator', 'Регистратор', 'Registrar'),
     };
     final old = await showDialog<RowData>(
@@ -2006,6 +2057,8 @@ class _SMState extends State<SM> {
             title(settings),
             if (c.admin)
               button(Icons.playlist_add, plans40, () => catalog40(ctx)),
+            if (c.admin)
+              button(Icons.medical_services_outlined, 'Tavsiya va retsept', () => run(() => browser('settings/rx'))),
             if (mobile) ...[
               SwitchListTile(
                 value: protect,
@@ -2087,11 +2140,15 @@ class _SMState extends State<SM> {
               value: c.prefs['width'] == 'wide',
               onChanged: (v) => change('width', v ? 'wide' : 'normal'),
             ),
-            SwitchListTile(
-              title: Text(t('Ixcham', 'Компактный вид', 'Compact')),
-              value: c.prefs['density'] == 'compact',
-              onChanged: (v) =>
-                  change('density', v ? 'compact' : 'comfortable'),
+            DropdownButtonFormField<String>(
+              initialValue: c.prefs['density'] ?? 'comfortable',
+              decoration: const InputDecoration(labelText: 'Oraliqlar'),
+              items: const [
+                DropdownMenuItem(value: 'comfortable', child: Text('Odatiy')),
+                DropdownMenuItem(value: 'compact', child: Text('Ixcham')),
+                DropdownMenuItem(value: 'dense', child: Text('Juda ixcham')),
+              ],
+              onChanged: (v) { if(v != null) change('density', v); },
             ),
             button(
               Icons.check,

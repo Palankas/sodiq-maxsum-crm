@@ -1,6 +1,62 @@
+# SM v43.3.0 · 21.12.2026
+
+- Chap menyu ikonkalarining rangi birxillashtirildi. Tungi rejimda fon, kartalar, jadval, holat belgilari va matn kontrasti yangilandi.
+- Smeta oynasi va yangi smeta yaratish olib tashlandi. Eski smetalar bazada saqlanadi.
+- Laboratoriya ishini texnik tayyor deb belgilagach, mas’ul vrach yoki admin qabul qiladi. Sana va xodim qayd qilinadi. Bu ishning bemorga taqilgan sanasini o‘zgartirmaydi.
+- Windows va web interfeysi. Baza sxemasini ko‘chirish kerak emas. Mobil qurilmalarda to‘liq web oynasidan foydalaning. Windows va mobil qurilmalarda vizual tekshiruv talab etiladi.
+
+# SM v43.2.0 · 21.12.2026
+
+- Yagona shrift o‘lchovlari va chap menyu. Xodimlar uchun alohida yaratish va tahrirlash oynasi.
+- O‘zbek, rus va ingliz tillari. Davo rejalari guruhlari dastlab yopiq.
+- Admin serverda qo‘lda zaxira olishi va oxirgi nusxalarni ko‘rishi mumkin. Nusxalar shu kompyuterda saqlanadi. Ularni alohida himoyalangan diskka ham ko‘chiring.
+- Telegram eslatmalari uchun 30 daqiqa, 1, 2 yoki 24 soat. Server ishlashi va bot ulangan bo‘lishi kerak. Eslatmalarni rozilik bilan yoqing.
+
+# SM v43.1.0 · 21.12.2026
+
+- Bosh sahifa namunaga moslashtirildi. Chap menyu, yangi tish formulasi, davoga qarab ranglar. Vrachlar statistikasi olib tashlandi. Zaxira va eslatmalar sozlamalarga ko‘chirildi.
+- Ruscha interfeys tanlovi o‘zbekchaga o‘tkazildi. Inglizcha tanlov saqlandi. Eski klinik matnlar o‘zgarmaydi.
+- Texnik roli faqat o‘ziga topshirilgan ortopedik ishlar va ularning rasmlarini ko‘radi. Narxlar va boshqa klinik yozuvlarga ruxsat berilmaydi.
+- Qolip olindi → Texnikda → Tayyor. Uch sana alohida ko‘rsatiladi. Tayyorlikni biriktirilgan texnik tasdiqlaydi.
+- Xodimlar jadvali 0006 migratsiyasi bilan yangilanadi. Mavjud bazaning nusxasi avval pre-v431- papkasiga olinadi. Oldingi texnik ismlari saqlanadi, hisoblarni qo‘lda biriktirish kerak.
+- Windows va web, Flutter manbasi. Windows oynasi, mobil mijoz va printer haqiqiy qurilmada tekshirilmagan.
+
+# SM v43.0.0 · 20.12.2026
+
+- Bosh sahifa, bugungi qabullar va holatlar, qidiruv, bemor paneli, tishlar tarixi va tungi rejim.
+- Laboratoriya bosqichlari, smeta va chop etish, Oldin va Keyin fotolari, imzoli rozilik tasviri.
+- Ombor va vrachlar statistikasi administrator uchun. Davomiylik va band vaqtni tekshirish serverda.
+- Telegram eslatmalari odatda o‘chiq. Mahalliy ovozli yozuv mos brauzerda. Kunlik SQLite nusxasi yaxlitlik tekshiruvi bilan.
+- Windows va web uchun yangi interfeys. Mobil Flutter mijozidan web oynasiga havola. Ishchi baza bu yig‘ishda ishlatilmadi. Avvalgi baza birinchi ochilishda pre-v43- papkasiga nusxalanadi.
+- Windows oynasi, mobil qurilma, printer va jonli Telegram xabarlari alohida sinov talab qiladi.
+
+# SM v42.3.0 · 20.12.2026
+
+- Tavsiya va retsept hujjati davolash yozuviga bog‘landi. Vrach o‘z yozuvi bilan ishlaydi. Administrator shablonlarni boshqaradi. Registratorga kirish yopiq.
+- Shablonlarning keyingi tahriri oldin saqlangan hujjatlarni o‘zgartirmaydi. Chop etilganda faqat bemorga beriladigan varaq chiqariladi.
+- Ortopediya ish kartasidagi qat’iy 115 px ustun most maydonlarini siqib qo‘yardi. Maydon nomlari selektor ustiga chiqarildi, tor oynada maydonlar alohida qatorlarga joylashadi.
+- Ma’lumotlar mavjud bazada qo‘shimcha maydonlarda saqlanadi. SQL sxemasi o‘zgarmaydi. Mavjud bazaning birinchi ishga tushirishdagi nusxasi pre-v423- papkasida.
+- Windows va web uchun to‘liq shakl. Flutter mijozlari web shaklini ochadi. Windows oynasi, haqiqiy printer va mobil qurilmalarda sinov talab etiladi.
+
+# SM v42.2.0 · 20.12.2026
+
+- Windows, web va Android logotiplarida oq fon olib tashlandi. iOS bosh ekran belgisi och moviy fonda.
+- Ekran va til bo‘limidagi Oraliqlar sozlamasiga «Juda ixcham» qo‘shildi.
+- Bemor kartasidagi yozuvlar bir xil o‘lchamga keltirildi. Bemor holati yashirildi, telefon va Telegram uchun belgili tugmalar qo‘shildi.
+- Kasallik tarixida ish kartasi, to‘lov, tahrirlash va o‘chirish amallari ruxsatga qarab bitta qatorda chiqadi.
+- Ish kartasi va texnik PDF chizmasida most ko‘k chiziq bilan ulanadi. Masalan, 11-12-13 va 14 alohida konstruksiyalardir. Mostni o‘zgartirish uchun avval Ajratish tugmasini bosing.
+
+# SM v42.1.0 · 20.12.2026
+
+- Bemor kartasidagi bo‘limlar alohida tugmalarga ajratildi. Rejalar yashirildi. Mavjud ma’lumotlar va sozlamalardagi davo rejalari saqlandi.
+- Ikki ildizli logotip, bo‘lim ikonkalari va davolash yozuvining pastida qalam va savat tugmalari. O‘chirish faqat administrator tasdig‘i bilan.
+- Ortopediyada most uchun bosh va oxirgi tish tanlanadi. Masalan, 11-12-13 bitta konstruksiya sifatida ko‘rsatiladi. Narx uch birlik bo‘yicha hisoblanadi.
+- Server bitta mostga turli jag‘lar yoki takrorlangan tishlar kirishini rad etadi.
+
 # Sodiq Maxsum CRM 42.0.0 • 18.12.2026
 
-- Bemor kartasidan nazorat qabuli boshqaruvi olib tashlandi. Oddiy qabul va kalendardagi avvalgi eslatmalar saqlandi.
+- Sozlamalar → Yangilanish. Lokal administrator yangi CRM paketini GitHub orqali tekshirishi, o‘rnatishi va oldingi nusxaga qaytishi mumkin. Zaxira nusxasi har bir o‘rnatishdan oldin olinadi.
+- 18.12.2026 tuzatish. Nazorat qabuli, kalendar eslatmalari va nazorat sanalari olib tashlandi. Oddiy qabullar va bemor yozuvlari saqlanadi.
 - To‘lov va qarzdorlik jadvallarida ixcham + tugmasi to‘lov oynasini ochadi. Qarz qolmaganda tugma faol emas.
 - Ustunlar kengligi mazmunga moslashadi. Tor ekranda jadvalni yon tomonga surish mumkin.
 - SQL sxemasi o‘zgarmadi. Mavjud bazaning birinchi ochilishida pre-v42 nusxasi olinadi.
@@ -30,7 +86,6 @@
 - Moliyaviy jami, to‘langan summa va qarz, tish bo‘yicha tarix, keyingi qabul, telefon va Telegram havolalari qo‘shildi yoki kengaytirildi.
 - Faol, Davolanmoqda, Yakunlangan, Arxiv holatlari mavjud. Arxiv belgisi bemorni o‘chirmaydi.
 - Karta jurnali oxirgi 300 ta hodisani, vaqt, xodim va amal turini ko‘rsatadi. Admin barcha, shifokor o‘zi bajargan amallarni ko‘radi. Jurnal avvalgi qiymatlarning to‘liq nusxasini saqlamaydi.
-- 3, 6 yoki 12 oylik nazorat sanasi bugundan hisoblanadi. Kalendar 09:00 da eslatma ko‘rsatadi. Bu vaqtda shifokor band qilinmaydi. Mobil bildirishnoma uchun sozlamani yoqing.
 
 ## Ma’lumotlar va moslik
 

@@ -309,3 +309,155 @@ detskiy udaleniya|Удаление у ребёнка|Paediatric extraction
   const [source,ru,en]=line.split('|');
   return [source,{ru,en}];
 }));
+
+for(const line of `Bosh sahifa|Главная
+ISH JOYI|РАБОЧЕЕ МЕСТО
+Laboratoriya|Лаборатория
+Fotogalereya|Фотогалерея
+Ombor|Склад
+Texnik|Техник
+Davo rejalari|Планы лечения
+Zaxira va eslatmalar|Копии и напоминания
+Tavsiya va retsept|Рекомендации и рецепт
+Yangilanish|Обновление
+Juda ixcham|Очень компактно
+Zaxira nusxalari|Резервные копии
+Kunlik zaxira|Ежедневная копия
+Kutilmoqda|Ожидание
+Hozir zaxira olish|Создать резервную копию
+Nusxa yaratildi va tekshirildi.|Копия создана и проверена.
+Hozircha nusxa yo‘q.|Копий пока нет.
+Nusxalar serverdagi data/backups papkasida saqlanadi.|Копии хранятся на сервере в папке data/backups.
+Oxirgi 5 ta nusxa|Последние 5 копий
+Qo‘lda|Вручную
+Kunlik|Ежедневно
+Telegram eslatmalari|Напоминания в Telegram
+Faqat bemor roziligi bilan yoqing. Eslatma Telegram orqali tasdiqlangan qabul uchun bir marta yuboriladi.|Включайте только с согласия пациента. Напоминание отправляется один раз для записи, подтверждённой через Telegram.
+Eslatma holati|Статус напоминаний
+Yoqilgan|Включены
+O‘chirilgan|Отключены
+Qabuldan oldin|До приёма
+30 daqiqa|30 минут
+1 soat|1 час
+2 soat|2 часа
+24 soat|24 часа
+Ism, telefon yoki ID bo‘yicha qidirish|Поиск по имени, телефону или ID
+Server ulangan|Сервер подключён
+Bugungi qabullar|Приёмы сегодня
+Kutmoqda|Ожидают
+Yakunlandi|Завершено
+Tayyor ishlar|Готовые работы
+Qabul jadvali|Расписание приёмов
+Barchasi|Все
+Rejada|Запланировано
+Qabulda|На приёме
+Kelmadi|Не явился
+Tishlar|Зубы
+Fotolar|Фотографии
+Hujjatlar|Документы
+Tish formulasi|Зубная формула
+Most|Мост
+Qoplama|Коронка
+Davolangan|Пролечено
+Kanal|Канал
+Implant|Имплантат
+Jarrohlik|Хирургия
+So‘nggi yozuvlar|Последние записи
+Davolash yozuvlari yo‘q.|Записей о лечении нет.
+Davolash yozuvi|Запись о лечении
+Ish kartasi|Карта работы
+To‘liq jadvalni ochish|Открыть расписание
+Bu ro‘yxatda hozircha qabul yo‘q.|В этом списке пока нет приёмов.
+Qolip olindi|Снят оттиск
+Texnikda|У техника
+Tayyor|Готово
+Tayyor deb belgilash|Отметить готовность
+Tayyor bo‘lgan sana|Дата готовности
+Texnikka berilgan sana|Дата передачи технику
+Tayyorlash muddati|Срок изготовления
+Texnikni tanlang|Выберите техника
+Ish kartasidagi rasmlar|Фотографии работы
+Yangi reja|Новый план
+Nofaol|Неактивен
+Faol|Активен
+Yuklanmoqda…|Загрузка…
+Yakshanba|Воскресенье
+Dushanba|Понедельник
+Seshanba|Вторник
+Chorshanba|Среда
+Payshanba|Четверг
+Juma|Пятница
+Shanba|Суббота
+`.trim().split("\n")){const [key,ru]=line.split("|");SMTranslations[key]={...SMTranslations[key],ru}}
+for(const line of `Dastur yangilanishi|Обновление программы
+Yangilanishni tekshirish|Проверить обновления
+Avvalgi nusxaga qaytish|Вернуть предыдущую версию
+Ixtiyoriy .smupdate fayli. Tanlanmasa, GitHub’dan yuklanadi.|Файл .smupdate необязателен. Если не выбран, загрузка выполняется с GitHub.
+Bemorlar boti · @smdental_bot|Бот для пациентов · @smdental_bot
+Bot holati tekshirilmoqda…|Проверка бота…
+Botni ulash|Подключить бота
+Texnik boti · @smdentallab_bot|Бот техника · @smdentallab_bot
+Ortopediya ish kartasining PDF nusxasi texnikka shu bot orqali yuboriladi.|Через этого бота технику отправляется PDF ортопедической карты.
+Laboratoriya botini ulash|Подключить бота лаборатории
+Sinov rejimi · Faqat namunaviy PDF ishlating.|Тестовый режим · Используйте только образцы PDF.
+Kelgan so‘rovlar|Входящие заявки
+Qidiruv orqali bemorni toping yoki yangi karta oching.|Найдите пациента через поиск или создайте карту.
+Ro‘yxatdan o‘tkazish|Регистрация
+Qo‘ng‘iroq|Позвонить
+Qabul holatini o‘zgartirish|Изменить статус приёма
+Bosqich|Этап
+Bemor yoki tish raqami|Пациент или номер зуба
+Ish kartasi va rasmlar|Карта работы и фотографии
+Mos ortopediya ishlari yo‘q.|Нет подходящих ортопедических работ.
+Muddat|Срок
+Rejani tahrirlash|Изменить план
+Yangi davo rejasi|Новый план лечения
+Narx (so‘m)|Цена (сум)
+Holat|Статус
+Bu bo‘limda reja yo‘q.|В этом разделе пока нет планов.
+Keyingi qabullar|Следующие приёмы
+Navbat belgilanmagan|Записей нет
+Allergiyalar|Аллергии
+Surunkali kasalliklar|Хронические заболевания
+Tish (ixtiyoriy)|Зуб (необязательно)
+Fayl · 5 MB gacha|Файл до 5 МБ
+Faylni saqlash|Сохранить файл
+Sana yoki tish bo‘yicha qidirish|Поиск по дате или зубу
+Olib tashlash|Убрать
+Dorilar|Лекарства
+Tavsiyalar|Рекомендации
+Shablonlarni saqlash|Сохранить шаблоны
+Tavsiya nomi|Название рекомендации
+Dori nomi|Название препарата
+Tavsiya matni|Текст рекомендации
+Qo‘llash tartibi (ixtiyoriy)|Способ применения (необязательно)
+Doza, qo‘llash usuli, tezligi va muddati|Доза, способ применения, частота и длительность
++ Dori qo‘shish|+ Добавить препарат
++ Tavsiya qo‘shish|+ Добавить рекомендацию
+Shablonlar yangi hujjatlarga qo‘shiladi. Avval berilgan retseptlar o‘zgarmaydi.|Шаблоны применяются к новым документам. Ранее выданные рецепты не изменятся.
+Dori retsepti|Рецепт
+Bemorga tavsiyalar|Рекомендации пациенту
+Saqlash va chop etish|Сохранить и распечатать
+Material|Материал
+O‘lchov birligi|Единица измерения
+Boshlang‘ich son|Начальное количество
+Minimal qoldiq|Минимальный остаток
+Qo‘shish|Добавить
+Miqdor|Количество
+Harakatlar tarixi|История движения
+Soni|Количество
+Bemor kartasida ochish|Открыть в карте пациента
+Bemor imzosi|Подпись пациента
+Imzoni tozalash|Очистить подпись
+Hujjatlarga saqlash|Сохранить в документы
+Fotogalereya · Oldin va keyin|Фотогалерея · До и после`.split('\n')){const [key,ru]=line.split('|');SMTranslations[key]={...SMTranslations[key],ru}}
+Object.assign(SMTranslations,{
+ 'Qabul qilindi':{ru:'Принято',en:'Received'},
+ 'Qabul qilish':{ru:'Принять работу',en:'Receive work'},
+ 'Qabul qilgan xodim':{ru:'Работу принял',en:'Received by'},
+ 'Tayyor ishni qabul qilasizmi?':{ru:'Принять готовую работу?',en:'Receive the completed work?'},
+ 'Avval taqilgan ish. Qabul sanasi qayd etilmagan.':{ru:'Работа установлена ранее. Дата получения не указана.',en:'Previously fitted. Receipt date unknown.'},
+ 'Texnikka berildi':{ru:'Передано технику',en:'Sent to technician'},
+ 'Tayyor bo‘ldi':{ru:'Готово',en:'Completed'}
+});
+SMTranslations['Taqilgan']={ru:'Установлено',en:'Fitted'};

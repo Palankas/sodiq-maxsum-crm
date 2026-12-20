@@ -43,7 +43,7 @@ class Demo extends FakeClinic {
 }
 
 void main() {
-  testWidgets('v40 catalog, patient plan and status on phone', (tester) async {
+  testWidgets('v40 catalog, patient buttons on phone', (tester) async {
     await tester.binding.setSurfaceSize(const Size(390, 850));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final server = Demo();
@@ -57,26 +57,10 @@ void main() {
     await tester.enterText(find.byType(TextField).first, 'https://example.org');
     await tap(find.text('Kirish'));
     await tap(find.textContaining('Test Patient'));
-    await tap(find.text('Bemor kartasi'));
-    await tap(find.text('Bemor holati'));
-    await tap(find.text('Davolanmoqda'));
-    expect(server.written?['status'], 'Davolanmoqda');
-    await tap(find.text('Bemor kartasi'));
-    await tap(find.text('Davo rejalari'));
-    await tap(find.text('+ Yangi reja'));
-    await tap(
-      find.descendant(of: find.byType(AlertDialog), matching: find.text('21')),
-    );
-    await tap(find.byType(DropdownButtonFormField<String>));
-    await tap(find.textContaining('Demo 40').last);
-    await tap(
-      find.descendant(
-        of: find.byType(AlertDialog),
-        matching: find.text('Saqlash'),
-      ),
-    );
-    expect(server.written?['tooth'], '21');
-    expect(server.written?['item'], 'test');
+    expect(find.text('Bemor holati'), findsNothing);
+    expect(find.text('Umumiy'), findsOneWidget);
+    expect(find.text('Davo rejalari'), findsNothing);
+    expect(find.text('Tish tarixi'), findsOneWidget);
     await tap(find.byIcon(Icons.tune));
     await tap(find.text('Davo rejalari'));
     await tap(find.textContaining('Demo 40'));
